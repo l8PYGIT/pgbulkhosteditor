@@ -20,7 +20,7 @@ A zero-dependency, single-file browser UI for bulk editing, bulk cloning, search
 Open the deployed site at:
 
 ```text
-https://<your-github-username>.github.io/pgbulkhosteditor/
+https://l8pygit.github.io/pgbulkhosteditor/
 ```
 
 1. Enter your PasarGuard Panel Base URL (e.g. `https://panel.example.com` — trailing `/dashboard` paths are stripped automatically).
@@ -36,7 +36,7 @@ https://<your-github-username>.github.io/pgbulkhosteditor/
 Requires only Python 3.10+ (zero third-party pip packages):
 
 ```bash
-git clone https://github.com/<your-github-username>/pgbulkhosteditor.git
+git clone https://github.com/l8PYGIT/pgbulkhosteditor.git
 cd pgbulkhosteditor
 python server.py
 ```
@@ -64,3 +64,7 @@ This repository includes [`.github/workflows/pages.yml`](.github/workflows/pages
 ```bash
 python -m unittest test_app.py -v
 ```
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
