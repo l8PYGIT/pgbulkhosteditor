@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="PasarGuard Bulk Host Editor — Multi-language browser tool to bulk edit, clone, preview diffs, and back up PasarGuard panel hosts">
+  <meta name="description" content="PasarGuard Bulk Host Editor — Zero-credential browser tool to bulk edit, clone, preview diffs, and export hosts JSON for PasarGuard">
   <title>PasarGuard Bulk Host Editor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,11 +180,7 @@
       padding-block: 0.25rem;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
 
     .brand-mark {
       inline-size: 38px;
@@ -241,25 +237,25 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Calm Centered Connect Screen (Initial State) */
-    .connect-stage {
-      max-inline-size: 520px;
+    /* Centered Start Card */
+    .start-stage {
+      max-inline-size: 640px;
       inline-size: 100%;
-      margin: 3.5vh auto 0;
-      padding: 2rem;
+      margin: 2.5vh auto 0;
+      padding: 1.85rem 2rem;
       display: grid;
-      gap: 1.35rem;
+      gap: 1.25rem;
     }
 
-    .connect-header { display: grid; gap: 0.35rem; }
-    .connect-header-row {
+    .start-header { display: grid; gap: 0.35rem; }
+    .start-header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
-    .connect-header h2 { font-size: 1.22rem; font-weight: 700; }
-    .connect-header p { font-size: 0.87rem; color: var(--muted); }
+    .start-header h2 { font-size: 1.2rem; font-weight: 700; }
+    .start-header p { font-size: 0.86rem; color: var(--muted); }
 
     .segmented {
       display: grid;
@@ -288,27 +284,27 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .form-stack { display: grid; gap: 1rem; }
+    .selfhost-note {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
 
+    .form-stack { display: grid; gap: 1rem; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 
     @media (max-width: 780px) {
       .two-col, .three-col { grid-template-columns: 1fr; }
-      .connect-stage { padding: 1.35rem; margin-block-start: 0.5rem; }
-    }
-
-    .divider-text {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-    .divider-text::before, .divider-text::after {
-      content: "";
-      flex: 1;
-      border-block-start: 1px solid var(--border);
+      .start-stage { padding: 1.35rem; margin-block-start: 0.5rem; }
     }
 
     /* Compact Connected Bar */
@@ -360,7 +356,7 @@
     }
 
     input:hover, select:hover, textarea:hover { border-color: var(--muted); }
-    textarea { min-block-size: 150px; resize: vertical; }
+    textarea { min-block-size: 155px; resize: vertical; }
 
     input.ltr, select.ltr, textarea.ltr {
       direction: ltr;
@@ -404,11 +400,7 @@
       transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 110ms var(--ease-out);
     }
 
-    button.icon-only {
-      inline-size: 38px;
-      padding: 0;
-    }
-
+    button.icon-only { inline-size: 38px; padding: 0; }
     button:hover:not(:disabled) { background: var(--surface-subtle); }
     button:active:not(:disabled) { transform: scale(0.98); }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -428,11 +420,7 @@
       background: color-mix(in srgb, var(--danger) 88%, #000000);
     }
 
-    button.ghost {
-      background: transparent;
-      border-color: var(--border);
-      color: var(--text);
-    }
+    button.ghost { background: transparent; border-color: var(--border); color: var(--text); }
     button.ghost:hover:not(:disabled) { background: var(--surface-subtle); }
 
     button.small { min-block-size: 32px; padding: 0.22rem 0.65rem; font-size: 0.78rem; border-radius: 8px; }
@@ -442,7 +430,7 @@
       button:active:not(:disabled) { transform: none; }
     }
 
-    /* Action-Only Status Banner (Hidden at idle startup) */
+    /* Action-Only Status Banner */
     .status-banner {
       padding: 0.65rem 0.9rem;
       border-radius: 12px;
@@ -488,10 +476,7 @@
       list-style-position: inside;
     }
 
-    details.subtle-details[open] summary {
-      color: var(--text);
-      margin-block-end: 0.75rem;
-    }
+    details.subtle-details[open] summary { color: var(--text); margin-block-end: 0.75rem; }
 
     /* Tooltips */
     .tip-btn {
@@ -523,7 +508,7 @@
     }
 
     [popover].tip-popover {
-      max-inline-size: min(320px, 90vw);
+      max-inline-size: min(330px, 90vw);
       padding: 0.7rem 0.9rem;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
@@ -759,10 +744,7 @@
         background: var(--surface-subtle);
         border-radius: 6px;
       }
-      td[data-label]::before {
-        content: attr(data-label) ": ";
-        font-weight: 700;
-      }
+      td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; }
     }
 
     .staging-bar {
@@ -838,7 +820,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Clean Top Navigation with Icons & 3-Language Switcher -->
+    <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
@@ -846,7 +828,7 @@
         </div>
         <div>
           <h1>PasarGuard Bulk Host Editor</h1>
-          <span data-i18n="brandSubtitle">مدیریت گروهی و کلون امن هاست‌ها</span>
+          <span data-i18n="brandSubtitle">ویرایش گروهی و کلون امن هاست‌ها</span>
         </div>
       </div>
 
@@ -897,91 +879,118 @@
       <div class="btn-group">
         <button type="button" id="switch-panel-btn" class="small">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
-          <span data-i18n="switchPanel">تغییر پنل</span>
+          <span data-i18n="switchPanel">تغییر منبع</span>
         </button>
       </div>
     </div>
 
-    <!-- Step 1: Centered Connect Card -->
-    <section id="connect-section" class="surface-card connect-stage" aria-labelledby="auth-heading">
-      <div class="connect-header">
-        <div class="connect-header-row">
-          <h2 id="auth-heading" data-i18n="connectTitle">اتصال به پنل پاسارگارد</h2>
-          <button type="button" class="tip-btn" interestfor="tip-connect" popovertarget="tip-connect" popovertargetaction="show" aria-label="راهنمای اتصال">؟</button>
-          <div id="tip-connect" popover="hint" class="tip-popover" data-i18n="tipConnect">
-            اطلاعات ورود فقط در حافظه مرورگر می‌مانند. اگر پنل CORS بسته دارد، از Swagger دکمه «ورود با JSON» یا پروکسی لوکال server.py استفاده کنید.
+    <!-- Start Stage: Zero-Credential JSON Default on Public GitHub Pages (+ Panel Login Option when Self-Hosted / Local) -->
+    <section id="start-section" class="surface-card start-stage" aria-labelledby="start-heading">
+      <div class="start-header">
+        <div class="start-header-row">
+          <h2 id="start-heading" data-i18n="startJsonTitle">شروع سریع و امن با JSON</h2>
+          <button type="button" class="tip-btn" interestfor="tip-start" popovertarget="tip-start" popovertargetaction="show" aria-label="راهنمای شروع">؟</button>
+          <div id="tip-start" popover="hint" class="tip-popover" data-i18n="tipStart">
+            بدون نیاز به وارد کردن رمز یا توکن پنل: در پنل خود به /docs بروید، خروجی GET /api/hosts را کپی کنید و اینجا پیست یا آپلود کنید. تمام پردازش‌ها داخل مرورگر خودتان انجام می‌شود.
           </div>
         </div>
-        <p data-i18n="connectSubtitle">آدرس پنل و مشخصات ورود را وارد کنید.</p>
+        <p data-i18n="startJsonSubtitle">خروجی <code>GET /api/hosts</code> را از Swagger پنل (<code>/docs</code>) کپی یا فایل آن را انتخاب کنید.</p>
       </div>
 
-      <div class="segmented" role="group" aria-label="روش احراز هویت">
-        <button type="button" id="auth-pill-password" aria-pressed="true" data-i18n="authPassword">نام کاربری و رمز</button>
-        <button type="button" id="auth-pill-token" aria-pressed="false" data-i18n="authToken">توکن یا pg_key_</button>
+      <!-- Mode Switcher (shown only when Panel Login is enabled via server.py or personalized deploy) -->
+      <div class="segmented" id="source-mode-switch" role="group" aria-label="روش بارگذاری" hidden>
+        <button type="button" id="src-pill-json" aria-pressed="true" data-i18n="srcJsonTab">ورود با JSON (پیشنهادی)</button>
+        <button type="button" id="src-pill-panel" aria-pressed="false" data-i18n="srcPanelTab">اتصال به پنل (شخصی‌سازی‌شده)</button>
       </div>
 
-      <form id="connect-form" class="form-stack" aria-labelledby="auth-heading">
-        <input type="hidden" id="auth-mode" name="auth_mode" value="password">
-
+      <!-- Safe JSON Start Form -->
+      <div id="start-json-wrap" class="form-stack">
         <div class="field">
-          <label for="panel-url" data-i18n="panelUrlLabel">آدرس پنل</label>
-          <input type="url" id="panel-url" name="panel_url" class="ltr" required
-                 placeholder="https://panel.example.com"
-                 autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false">
+          <label for="start-json-file" data-i18n="jsonFileLabel">انتخاب فایل JSON (اختیاری)</label>
+          <input type="file" id="start-json-file" accept=".json,application/json">
         </div>
-
-        <div class="two-col" id="password-creds-row">
-          <div class="field" id="username-field">
-            <label for="username" data-i18n="usernameLabel">نام کاربری</label>
-            <input type="text" id="username" name="username" class="ltr"
-                   autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false">
-          </div>
-          <div class="field" id="password-field">
-            <label for="password" data-i18n="passwordLabel">رمز عبور</label>
-            <div class="password-wrap">
-              <input type="password" id="password" name="password" class="ltr" autocomplete="current-password">
-              <button type="button" id="toggle-password-btn" aria-pressed="false" data-i18n="showBtn">نمایش</button>
-            </div>
-          </div>
+        <div class="field">
+          <label for="start-json-textarea" data-i18n="jsonAreaLabel">محتوای JSON (آرایه هاست‌ها)</label>
+          <textarea id="start-json-textarea" class="ltr" placeholder='[{"id": 1, "remark": "Node 1", "address": ["example.com"], ...}]'
+                    autocorrect="off" autocapitalize="none" spellcheck="false"></textarea>
         </div>
-
-        <div class="field" id="token-field" hidden>
-          <label for="bearer-token" data-i18n="tokenLabel">Bearer Token / API Key (pg_key_...)</label>
-          <input type="text" id="bearer-token" name="bearer_token" class="ltr"
-                 placeholder="pg_key_... / eyJ..."
-                 autocorrect="off" autocapitalize="none" spellcheck="false">
-        </div>
-
-        <details class="subtle-details">
-          <summary data-i18n="advancedConnSummary">تنظیمات پیشرفته (پروکسی لوکال / SSL)</summary>
-          <div class="form-stack">
-            <div class="field">
-              <label for="transport-mode" data-i18n="transportLabel">حالت ارسال درخواست</label>
-              <select id="transport-mode" name="transport_mode">
-                <option value="auto" data-i18n="transportAuto">خودکار (تشخیص server.py / مستقیم)</option>
-                <option value="direct" data-i18n="transportDirect">مستقیم از مرورگر</option>
-                <option value="proxy" data-i18n="transportProxy">پروکسی لوکال (server.py)</option>
-              </select>
-            </div>
-            <label style="display:flex; align-items:center; gap:0.5rem; font-weight:500;">
-              <input type="checkbox" id="insecure-ssl" name="insecure_ssl">
-              <span data-i18n="insecureSslLabel">نادیده گرفتن خطای SSL (فقط در پروکسی لوکال)</span>
-            </label>
-          </div>
-        </details>
-
-        <button type="submit" class="primary" id="connect-btn" style="inline-size:100%;">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-          <span data-i18n="connectBtn">اتصال و دریافت هاست‌ها</span>
+        <button type="button" class="primary" id="start-load-json-btn" style="inline-size:100%;">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span data-i18n="startLoadJsonBtn">بارگذاری هاست‌ها و شروع ویرایش</span>
         </button>
-      </form>
 
-      <div class="divider-text" data-i18n="orText">یا</div>
+        <div id="public-pages-note" class="selfhost-note">
+          <span data-i18n="publicPagesNote">برای امنیت کامل، اتصال با رمز/توکن روی نسخه عمومی GitHub Pages غیرفعال است. قابلیت اتصال مستقیم با نصب نسخه شخصی‌سازی‌شده فعال می‌شود.</span>
+          <button type="button" id="open-selfhost-docs-btn" class="small">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span data-i18n="selfHostBtn">نصب نسخه شخصی‌سازی‌شده</span>
+          </button>
+        </div>
+      </div>
 
-      <button type="button" id="connect-offline-btn">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-        <span data-i18n="offlineSwaggerBtn">ورود با JSON (آفلاین / Swagger)</span>
-      </button>
+      <!-- Panel Connect Form (Disabled/Hidden on Public GitHub Pages; Enabled on Local Proxy or ENABLE_PANEL_LOGIN=true) -->
+      <div id="connect-panel-wrap" class="form-stack" hidden>
+        <div class="segmented" role="group" aria-label="روش احراز هویت">
+          <button type="button" id="auth-pill-password" aria-pressed="true" data-i18n="authPassword">نام کاربری و رمز</button>
+          <button type="button" id="auth-pill-token" aria-pressed="false" data-i18n="authToken">توکن یا pg_key_</button>
+        </div>
+
+        <form id="connect-form" class="form-stack">
+          <input type="hidden" id="auth-mode" name="auth_mode" value="password">
+
+          <div class="field">
+            <label for="panel-url" data-i18n="panelUrlLabel">آدرس پنل</label>
+            <input type="url" id="panel-url" name="panel_url" class="ltr" required
+                   placeholder="https://panel.example.com"
+                   autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false">
+          </div>
+
+          <div class="two-col" id="password-creds-row">
+            <div class="field" id="username-field">
+              <label for="username" data-i18n="usernameLabel">نام کاربری</label>
+              <input type="text" id="username" name="username" class="ltr"
+                     autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false">
+            </div>
+            <div class="field" id="password-field">
+              <label for="password" data-i18n="passwordLabel">رمز عبور</label>
+              <div class="password-wrap">
+                <input type="password" id="password" name="password" class="ltr" autocomplete="current-password">
+                <button type="button" id="toggle-password-btn" aria-pressed="false" data-i18n="showBtn">نمایش</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" id="token-field" hidden>
+            <label for="bearer-token" data-i18n="tokenLabel">Bearer Token / API Key (pg_key_...)</label>
+            <input type="text" id="bearer-token" name="bearer_token" class="ltr"
+                   placeholder="pg_key_... / eyJ..."
+                   autocorrect="off" autocapitalize="none" spellcheck="false">
+          </div>
+
+          <details class="subtle-details">
+            <summary data-i18n="advancedConnSummary">تنظیمات پیشرفته (پروکسی لوکال / SSL)</summary>
+            <div class="form-stack">
+              <div class="field">
+                <label for="transport-mode" data-i18n="transportLabel">حالت ارسال درخواست</label>
+                <select id="transport-mode" name="transport_mode">
+                  <option value="auto" data-i18n="transportAuto">خودکار (تشخیص server.py / مستقیم)</option>
+                  <option value="direct" data-i18n="transportDirect">مستقیم از مرورگر</option>
+                  <option value="proxy" data-i18n="transportProxy">پروکسی لوکال (server.py)</option>
+                </select>
+              </div>
+              <label style="display:flex; align-items:center; gap:0.5rem; font-weight:500;">
+                <input type="checkbox" id="insecure-ssl" name="insecure_ssl">
+                <span data-i18n="insecureSslLabel">نادیده گرفتن خطای SSL (فقط در پروکسی لوکال)</span>
+              </label>
+            </div>
+          </details>
+
+          <button type="submit" class="primary" id="connect-btn" style="inline-size:100%;">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            <span data-i18n="connectBtn">اتصال و دریافت هاست‌ها</span>
+          </button>
+        </form>
+      </div>
     </section>
 
     <!-- Action-Only Status Banner (Hidden at idle startup) -->
@@ -1058,12 +1067,12 @@
         </div>
       </section>
 
-      <!-- Zone 2: Minimal Progressive-Disclosure Bulk Editor / Cloner -->
+      <!-- Zone 2: Minimal Bulk Editor / Cloner -->
       <section class="surface-card card-section" aria-labelledby="bulk-heading">
         <div class="card-head">
           <div>
             <h2 id="bulk-heading" data-i18n="bulkTitle">تغییر یا کلون دسته‌جمعی</h2>
-            <p data-i18n="bulkSubtitle">تغییرات ابتدا در پیش‌نویس آماده می‌شوند و فقط بعد از تأیید نهایی به پنل ارسال می‌شوند.</p>
+            <p data-i18n="bulkSubtitle">تغییرات ابتدا در پیش‌نویس آماده می‌شوند و فقط بعد از تأیید نهایی اعمال می‌شوند.</p>
           </div>
         </div>
 
@@ -1329,7 +1338,7 @@
       </section>
     </main>
 
-    <!-- Floating Review & Save Bar -->
+    <!-- Floating Review & Save / Export Bar -->
     <div class="staging-bar" id="staging-bar" hidden>
       <div class="btn-group">
         <span class="pill edited" id="edited-count-pill"></span>
@@ -1337,9 +1346,12 @@
       </div>
       <div class="btn-group">
         <button type="button" id="preview-diff-btn" data-i18n="previewDiffBtn">پیش‌نمایش (Diff)</button>
-        <button type="button" id="export-changes-json-btn" data-i18n="exportJsonBtn">خروجی JSON</button>
+        <button type="button" id="export-changes-json-btn" class="primary">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="exportJsonBtn">خروجی JSON (برای PUT /api/hosts)</span>
+        </button>
         <button type="button" id="reset-all-btn" class="ghost" data-i18n="resetAllBtn">لغو همه</button>
-        <button type="button" class="primary" id="apply-panel-btn">
+        <button type="button" class="primary" id="apply-panel-btn" hidden>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
           <span data-i18n="applyPanelBtn">ذخیره روی پنل</span>
         </button>
@@ -1355,7 +1367,7 @@
     </div>
 
     <div class="tablist" role="tablist" aria-label="Docs sections">
-      <button type="button" role="tab" id="docs-tab-guide" aria-selected="true" data-i18n="docsTabGuide">راهنمای سریع</button>
+      <button type="button" role="tab" id="docs-tab-guide" aria-selected="true" data-i18n="docsTabGuide">استفاده با JSON و نصب شخصی</button>
       <button type="button" role="tab" id="docs-tab-fields" aria-selected="false" data-i18n="docsTabFields">فیلدها و اولویت</button>
       <button type="button" role="tab" id="docs-tab-vars" aria-selected="false" data-i18n="docsTabVars">متغیرهای فرمت</button>
       <button type="button" role="tab" id="docs-tab-errors" aria-selected="false" data-i18n="docsTabErrors">عیب‌یابی</button>
@@ -1365,16 +1377,16 @@
       <div id="docs-panel-guide" role="tabpanel" aria-labelledby="docs-tab-guide">
         <div class="docs-grid">
           <div class="docs-card">
-            <h3 data-i18n="docDirectTitle">حالت مستقیم (GitHub Pages)</h3>
-            <p data-i18n="docDirectBody">درخواست‌ها مستقیماً از مرورگر به پنل HTTPS می‌روند و هیچ سروری در میان نیست.</p>
+            <h3 data-i18n="docOfflineTitle">۱. روش پیش‌فرض (JSON در مرورگر)</h3>
+            <p data-i18n="docOfflineBody">در نسخه عمومی GitHub Pages، برای امنیت کاربران هیچ رمز یا توکنی گرفته نمی‌شود. از Swagger پنل (/docs → GET /api/hosts) آرایه هاست‌ها را کپی کنید، اینجا ویرایش یا کلون کنید و خروجی نهایی را در PUT /api/hosts پیست کنید.</p>
           </div>
           <div class="docs-card">
-            <h3 data-i18n="docProxyTitle">پروکسی لوکال (server.py)</h3>
-            <p data-i18n="docProxyBody">برای پنل‌های پشت کلودفلر یا CORS بسته، python server.py را روی سیستم اجرا و http://127.0.0.1:8787 را باز کنید.</p>
+            <h3 data-i18n="docProxyTitle">۲. نصب شخصی‌سازی‌شده روی سیستم (server.py)</h3>
+            <p data-i18n="docProxyBody">اگر می‌خواهید مستقیم با یوزرنیم/رمز یا کلید pg_key_ وصل شوید، مخزن را کلون و python server.py را اجرا کنید (http://127.0.0.1:8787)؛ فرم اتصال به‌طور خودکار فعال می‌شود.</p>
           </div>
           <div class="docs-card">
-            <h3 data-i18n="docOfflineTitle">حالت JSON آفلاین</h3>
-            <p data-i18n="docOfflineBody">خروجی GET /api/hosts را از Swagger پنل (/docs) اینجا وارد و خروجی تغییرات را در PUT /api/hosts پیست کنید.</p>
+            <h3 data-i18n="docSelfHostPagesTitle">۳. دیپلوی شخصی با GitHub Actions</h3>
+            <p data-i18n="docSelfHostPagesBody">برای داشتن نسخه شخصی‌سازی‌شده روی GitHub Pages خودتان با قابلیت اتصال مستقیم به پنل، ریپو را Fork کنید و در Settings → Variables متغیر ENABLE_PANEL_LOGIN=true را تنظیم کنید.</p>
           </div>
         </div>
       </div>
@@ -1424,11 +1436,11 @@
           </div>
           <div class="docs-card">
             <h3>Cloudflare error 1010</h3>
-            <p data-i18n="errCf">بررسی مرورگر کلودفلر است؛ با اتصال مستقیم مرورگر یا server.py رفع می‌شود.</p>
+            <p data-i18n="errCf">بررسی مرورگر کلودفلر است؛ با اجرای لوکال server.py یا حالت JSON در Swagger حل می‌شود.</p>
           </div>
           <div class="docs-card">
             <h3>401 Invalid Credentials</h3>
-            <p data-i18n="errAuth">کلیدهای pg_key_... با هدر X-Api-Key ارسال می‌شوند و به‌طور خودکار تشخیص داده می‌شوند.</p>
+            <p data-i18n="errAuth">کلیدهای pg_key_... در نسخه شخصی‌سازی‌شده با هدر X-Api-Key ارسال می‌شوند و به‌طور خودکار تشخیص داده می‌شوند.</p>
           </div>
         </div>
       </div>
@@ -1448,14 +1460,14 @@
     <div class="diff-list" id="diff-list"></div>
     <form method="dialog" class="dialog-actions">
       <button value="close" autofocus data-i18n="closeBtn">بستن</button>
-      <button value="apply" class="primary" data-i18n="confirmApplyBtn">تأیید و ارسال به پنل</button>
+      <button value="apply" class="primary" id="diff-apply-btn" data-i18n="confirmExportBtn">کپی / خروجی JSON تغییرات</button>
     </form>
   </dialog>
 
-  <!-- JSON Import / Export Offline Dialog -->
+  <!-- JSON Import / Export Dialog -->
   <dialog id="json-dialog" closedby="any" aria-labelledby="json-dialog-title">
     <div class="dialog-header">
-      <h2 id="json-dialog-title" data-i18n="jsonTitle">ورود و خروجی JSON (آفلاین / Swagger)</h2>
+      <h2 id="json-dialog-title" data-i18n="jsonTitle">ورود و خروجی JSON (Swagger)</h2>
     </div>
     <p class="hint" style="margin-block-end:0.65rem;" data-i18n="jsonHint">
       خروجی GET /api/hosts را از Swagger پنل (/docs) اینجا بگذارید یا خروجی تغییرات را برای PUT /api/hosts بردارید.
@@ -1496,6 +1508,10 @@
     (() => {
       'use strict';
 
+      // Set to 'enabled' automatically during personalized GitHub Actions build when ENABLE_PANEL_LOGIN=true,
+      // or unlocked at runtime when local server.py (/health) is running. Public GitHub Pages defaults to 'local-only'.
+      const PGBHE_PANEL_AUTH_MODE = 'local-only';
+
       // ---------- Tri-lingual I18N (fa / en / ru) ----------
       const I18N = {
         fa: {
@@ -1503,15 +1519,20 @@
           docsUrl: 'https://pasarguard.github.io/fa/panel/host',
           langAria: 'انتخاب زبان',
           themeAria: 'تغییر تم روشن و تیره',
-          brandSubtitle: 'مدیریت گروهی و کلون امن هاست‌ها',
+          brandSubtitle: 'ویرایش گروهی و کلون امن هاست‌ها',
           navDocs: 'راهنما',
           navBackup: 'بکاپ',
           navReload: 'بروزرسانی',
-          switchPanel: 'تغییر پنل',
-          offlineLabel: 'حالت آفلاین JSON',
-          connectTitle: 'اتصال به پنل پاسارگارد',
-          connectSubtitle: 'آدرس پنل و مشخصات ورود را وارد کنید.',
-          tipConnect: 'اطلاعات ورود فقط در حافظه مرورگر می‌مانند. اگر پنل CORS بسته دارد، از Swagger دکمه «ورود با JSON» یا پروکسی لوکال server.py استفاده کنید.',
+          switchPanel: 'تغییر منبع',
+          offlineLabel: 'حالت امن JSON',
+          startJsonTitle: 'شروع سریع و امن با JSON',
+          startJsonSubtitle: 'خروجی GET /api/hosts را از Swagger پنل (/docs) کپی یا فایل آن را انتخاب کنید.',
+          tipStart: 'بدون نیاز به وارد کردن رمز یا توکن پنل: خروجی GET /api/hosts را اینجا بارگذاری کنید، تغییرات گروهی بدهید و خروجی نهایی را در PUT /api/hosts پنل قرار دهید.',
+          srcJsonTab: 'ورود با JSON (پیشنهادی)',
+          srcPanelTab: 'اتصال به پنل (شخصی‌سازی‌شده)',
+          startLoadJsonBtn: 'بارگذاری هاست‌ها و شروع ویرایش',
+          publicPagesNote: 'در نسخه عمومی GitHub Pages برای حفظ امنیت شما، ورود با رمز یا توکن غیرفعال است. قابلیت اتصال مستقیم با نصب نسخه شخصی‌سازی‌شده در دسترس است.',
+          selfHostBtn: 'نصب نسخه شخصی‌سازی‌شده',
           authPassword: 'نام کاربری و رمز',
           authToken: 'توکن یا pg_key_',
           panelUrlLabel: 'آدرس پنل',
@@ -1519,7 +1540,7 @@
           passwordLabel: 'رمز عبور',
           showBtn: 'نمایش',
           hideBtn: 'مخفی',
-          tokenLabel: 'Bearer Token یا API Key (pg_key_...)',
+          tokenLabel: 'Bearer Token / API Key (pg_key_...)',
           advancedConnSummary: 'تنظیمات پیشرفته (پروکسی لوکال / SSL)',
           transportLabel: 'حالت ارسال درخواست',
           transportAuto: 'خودکار (تشخیص server.py / مستقیم)',
@@ -1527,8 +1548,6 @@
           transportProxy: 'پروکسی لوکال (server.py)',
           insecureSslLabel: 'نادیده گرفتن خطای SSL (فقط در پروکسی لوکال)',
           connectBtn: 'اتصال و دریافت هاست‌ها',
-          orText: 'یا',
-          offlineSwaggerBtn: 'ورود با JSON (آفلاین / Swagger)',
           hostsListTitle: 'هاست‌های پنل',
           hostsListSubtitle: 'ردیف‌های دلخواه را انتخاب کنید و در کادر پایین تغییر یا کلون بسازید.',
           bulkDeleteBtn: 'حذف',
@@ -1552,7 +1571,7 @@
           colPriority: 'اولویت',
           colActions: 'عملیات',
           bulkTitle: 'تغییر یا کلون دسته‌جمعی',
-          bulkSubtitle: 'تغییرات ابتدا در پیش‌نویس آماده می‌شوند و فقط بعد از تأیید نهایی به پنل ارسال می‌شوند.',
+          bulkSubtitle: 'تغییرات ابتدا در پیش‌نویس آماده می‌شوند و فقط بعد از تأیید نهایی اعمال می‌شوند.',
           tabEdit: 'ویرایش گروهی',
           tabClone: 'ساخت کلون (کپی جدید)',
           remarkGroup: 'نام هاست (Remark)',
@@ -1606,21 +1625,21 @@
           newInboundLabel: 'جایگزین Inbound',
           stageCloneBtn: 'ساخت کلون در پیش‌نویس',
           previewDiffBtn: 'پیش‌نمایش (Diff)',
-          exportJsonBtn: 'خروجی JSON',
+          exportJsonBtn: 'خروجی JSON (برای PUT /api/hosts)',
           resetAllBtn: 'لغو همه',
           applyPanelBtn: 'ذخیره روی پنل',
           docsTitle: 'مستندات و راهنمای PasarGuard',
           officialDocsLink: 'داکیومنت رسمی پاسارگارد ↗',
-          docsTabGuide: 'راهنمای سریع',
+          docsTabGuide: 'استفاده با JSON و نصب شخصی',
           docsTabFields: 'فیلدها و اولویت',
           docsTabVars: 'متغیرهای فرمت',
           docsTabErrors: 'عیب‌یابی',
-          docDirectTitle: 'حالت مستقیم (GitHub Pages)',
-          docDirectBody: 'درخواست‌ها مستقیماً از مرورگر به پنل HTTPS می‌روند و هیچ سروری در میان نیست.',
-          docProxyTitle: 'پروکسی لوکال (server.py)',
-          docProxyBody: 'برای پنل‌های پشت کلودفلر یا CORS بسته، python server.py را روی سیستم اجرا و http://127.0.0.1:8787 را باز کنید.',
-          docOfflineTitle: 'حالت JSON آفلاین',
-          docOfflineBody: 'خروجی GET /api/hosts را از Swagger پنل (/docs) اینجا وارد و خروجی تغییرات را در PUT /api/hosts پیست کنید.',
+          docOfflineTitle: '۱. روش پیش‌فرض (JSON در مرورگر)',
+          docOfflineBody: 'در نسخه عمومی GitHub Pages هیچ رمز یا توکنی گرفته نمی‌شود. از Swagger پنل (/docs → GET /api/hosts) آرایه هاست‌ها را کپی کنید، اینجا ویرایش/کلون کنید و خروجی را در PUT /api/hosts بگذارید.',
+          docProxyTitle: '۲. نصب شخصی‌سازی‌شده روی سیستم (server.py)',
+          docProxyBody: 'برای اتصال مستقیم با یوزرنیم/رمز یا کلید pg_key_، ریپو را کلون و python server.py را اجرا کنید (http://127.0.0.1:8787)؛ بخش اتصال خودکار فعال می‌شود.',
+          docSelfHostPagesTitle: '۳. دیپلوی شخصی با GitHub Actions',
+          docSelfHostPagesBody: 'برای فعال‌سازی اتصال مستقیم روی نسخه GitHub Pages شخصی خود، ریپو را Fork کنید و در Settings → Variables متغیر ENABLE_PANEL_LOGIN=true را تنظیم کنید.',
           docPriorityNote: 'قانون اولویت: مقدار هاست همیشه Inbound را بازنویسی می‌کند. مقدار null یا خالی از Inbound خوانده می‌شود.',
           docFieldCol: 'فیلد',
           docDescCol: 'توضیح',
@@ -1642,12 +1661,13 @@
           varJalali: 'تاریخ انقضای شمسی',
           varEmoji: 'ایموجی وضعیت کاربر',
           errCors: 'در صفحه HTTPS پنل هم باید HTTPS باشد. در صورت محدودیت CORS از python server.py یا JSON آفلاین استفاده کنید.',
-          errCf: 'بررسی مرورگر کلودفلر است؛ با اتصال مستقیم مرورگر یا server.py رفع می‌شود.',
-          errAuth: 'کلیدهای pg_key_... با هدر X-Api-Key ارسال می‌شوند و به‌طور خودکار تشخیص داده می‌شوند.',
+          errCf: 'بررسی مرورگر کلودفلر است؛ با اجرای لوکال server.py یا حالت JSON در Swagger حل می‌شود.',
+          errAuth: 'کلیدهای pg_key_... در نسخه شخصی‌سازی‌شده با هدر X-Api-Key ارسال می‌شوند و به‌طور خودکار تشخیص داده می‌شوند.',
           closeBtn: 'بستن',
           diffTitle: 'پیش‌نمایش تغییرات',
           confirmApplyBtn: 'تأیید و ارسال به پنل',
-          jsonTitle: 'ورود و خروجی JSON (آفلاین / Swagger)',
+          confirmExportBtn: 'دریافت خروجی JSON تغییرات',
+          jsonTitle: 'ورود و خروجی JSON (Swagger)',
           jsonHint: 'خروجی GET /api/hosts را از Swagger پنل (/docs) اینجا بگذارید یا خروجی تغییرات را برای PUT /api/hosts بردارید.',
           jsonFileLabel: 'یا انتخاب فایل JSON:',
           jsonAreaLabel: 'محتوای JSON:',
@@ -1690,7 +1710,7 @@
           msgBadClonePort: 'پورت کلون باید بین ۱ تا ۶۵۵۳۵ یا null باشد.',
           msgStagedClone: (n) => `${n} کلون جدید به پیش‌نویس اضافه شد.`,
           msgResetAll: 'تمام تغییرات پیش‌نویس لغو شد.',
-          diffSummary: (m, c) => `${m} هاست ویرایش‌شده و ${c} کلون جدید آماده ارسال به PUT /api/hosts است.`,
+          diffSummary: (m, c) => `${m} هاست ویرایش‌شده و ${c} کلون جدید آماده است.`,
           diffEditTitle: (id, r) => `[ویرایش ID ${id}] ${r}`,
           diffCloneTitle: (r) => `[کلون جدید] ${r}`,
           diffField: (f) => `فیلد ${f}:`,
@@ -1698,12 +1718,12 @@
           msgSaving: (n) => `در حال ارسال ${n} هاست به پنل...`,
           msgSaved: (n) => `موفق! ${n} هاست روی پنل ذخیره شد.`,
           msgSaveErr: (m) => `خطا هنگام ذخیره: ${m}`,
-          deletePrompt: (e, c) => `آیا مطمئنید می‌خواهید ${e} هاست از پنل و ${c} کلون پیش‌نویس را حذف کنید؟`,
+          deletePrompt: (e, c) => `آیا مطمئنید می‌خواهید ${e} هاست و ${c} کلون پیش‌نویس را حذف کنید؟`,
           msgDeleting: (n) => `در حال حذف ${n} هاست...`,
-          msgDeleted: 'حذف گروهی انجام شد.',
-          msgDeleteErr: (m) => `خطا در حذف گروهی: ${m}`,
-          msgHttpsMixed: 'روی نسخه HTTPS مرورگر اجازه اتصال به آدرس http:// را نمی‌دهد. از https:// پنل یا server.py استفاده کنید.',
-          msgCorsBlocked: 'اتصال مستقیم مرورگر مسدود شد (CORS یا SSL). از دکمه «JSON آفلاین» یا server.py استفاده کنید.',
+          msgDeleted: 'حذف انجام شد.',
+          msgDeleteErr: (m) => `خطا در حذف: ${m}`,
+          msgHttpsMixed: 'روی نسخه HTTPS مرورگر اجازه اتصال به http:// را نمی‌دهد.',
+          msgCorsBlocked: 'اتصال مستقیم مرورگر مسدود شد (CORS یا SSL). از JSON یا server.py استفاده کنید.',
           msgArrayErr: 'داده هاست‌ها باید یک آرایه JSON معتبر باشد.',
           msgUnknownErr: 'خطای نامشخص از سرور',
         },
@@ -1712,15 +1732,20 @@
           docsUrl: 'https://pasarguard.github.io/en/panel/host',
           langAria: 'Select language',
           themeAria: 'Toggle light and dark theme',
-          brandSubtitle: 'Safe browser bulk host editor & cloner',
+          brandSubtitle: 'Zero-credential browser bulk host editor',
           navDocs: 'Docs',
           navBackup: 'Backup',
           navReload: 'Reload',
-          switchPanel: 'Switch Panel',
-          offlineLabel: 'Offline JSON Mode',
-          connectTitle: 'Connect to PasarGuard',
-          connectSubtitle: 'Enter your panel URL and credentials. Nothing leaves your browser.',
-          tipConnect: 'Credentials stay in browser memory. If your panel blocks CORS, use "Import JSON" from Swagger (/docs) or run server.py locally.',
+          switchPanel: 'Change Source',
+          offlineLabel: 'Safe JSON Mode',
+          startJsonTitle: 'Start Safely with JSON',
+          startJsonSubtitle: 'Paste GET /api/hosts output from your panel Swagger UI (/docs) or upload a JSON file.',
+          tipStart: 'No panel password or token needed on public GitHub Pages: copy GET /api/hosts, edit or clone locally in your browser, and paste the result back into PUT /api/hosts.',
+          srcJsonTab: 'Import JSON (Recommended)',
+          srcPanelTab: 'Connect to Panel (Self-Hosted)',
+          startLoadJsonBtn: 'Load Hosts & Start Editing',
+          publicPagesNote: 'Direct panel/token login is disabled on public GitHub Pages for your security. Deploy a personalized self-hosted copy (server.py or Actions) to enable direct API login.',
+          selfHostBtn: 'Self-Host Guide',
           authPassword: 'Username & Password',
           authToken: 'Token / pg_key_',
           panelUrlLabel: 'Panel URL',
@@ -1736,9 +1761,7 @@
           transportProxy: 'Local Proxy (server.py)',
           insecureSslLabel: 'Ignore SSL verification errors (local proxy only)',
           connectBtn: 'Connect & Load Hosts',
-          orText: 'OR',
-          offlineSwaggerBtn: 'Import JSON (Offline / Swagger)',
-          hostsListTitle: 'Panel Hosts',
+          hostsListTitle: 'Hosts Inventory',
           hostsListSubtitle: 'Select rows below to batch edit or clone in the form underneath.',
           bulkDeleteBtn: 'Delete',
           searchPlaceholder: 'Search remark, address, SNI, or inbound...',
@@ -1761,7 +1784,7 @@
           colPriority: 'Priority',
           colActions: 'Actions',
           bulkTitle: 'Bulk Edit or Clone',
-          bulkSubtitle: 'Changes are staged locally first and only written when you confirm.',
+          bulkSubtitle: 'Changes are staged locally in your browser until you export or apply them.',
           tabEdit: 'Bulk Edit',
           tabClone: 'Bulk Clone',
           remarkGroup: 'Host Remark',
@@ -1815,21 +1838,21 @@
           newInboundLabel: 'Replace Inbound text',
           stageCloneBtn: 'Stage Clones',
           previewDiffBtn: 'Preview Diff',
-          exportJsonBtn: 'Export JSON',
+          exportJsonBtn: 'Export JSON (PUT /api/hosts)',
           resetAllBtn: 'Discard All',
           applyPanelBtn: 'Save to Panel',
           docsTitle: 'PasarGuard Docs & Quick Reference',
           officialDocsLink: 'Official PasarGuard Docs ↗',
-          docsTabGuide: 'Quick Guide',
+          docsTabGuide: 'JSON & Self-Hosting',
           docsTabFields: 'Fields & Precedence',
           docsTabVars: 'Format Variables',
           docsTabErrors: 'Troubleshooting',
-          docDirectTitle: 'Direct Browser Mode (GitHub Pages)',
-          docDirectBody: 'Requests go straight from your browser to your HTTPS panel with zero intermediate backend.',
-          docProxyTitle: 'Local Proxy (server.py)',
-          docProxyBody: 'For panels behind Cloudflare 1010 or strict CORS, run python server.py locally and open http://127.0.0.1:8787.',
-          docOfflineTitle: 'Offline JSON Mode',
-          docOfflineBody: 'Paste GET /api/hosts output from your panel Swagger UI (/docs), edit here, then copy changes back to PUT /api/hosts.',
+          docOfflineTitle: '1. Default Mode (Browser JSON)',
+          docOfflineBody: 'Public GitHub Pages never asks for panel passwords or tokens. Copy GET /api/hosts from Swagger (/docs), edit/clone here safely, then paste the output into PUT /api/hosts.',
+          docProxyTitle: '2. Personalized Local Proxy (server.py)',
+          docProxyBody: 'Want direct username/password or pg_key_ login? Clone the repo and run python server.py (http://127.0.0.1:8787) to unlock panel connection automatically.',
+          docSelfHostPagesTitle: '3. Personalized GitHub Pages Fork',
+          docSelfHostPagesBody: 'Fork this repository, open Settings → Variables, add ENABLE_PANEL_LOGIN=true, and deploy via GitHub Actions for your own private instance.',
           docPriorityNote: 'Override order: Host values override Inbound defaults. Empty or null values fall back to the Inbound.',
           docFieldCol: 'Field',
           docDescCol: 'Description',
@@ -1850,13 +1873,14 @@
           varLeft: 'Remaining traffic',
           varJalali: 'Jalali expiration date',
           varEmoji: 'User status emoji',
-          errCors: 'GitHub Pages requires an HTTPS panel with CORS enabled. Otherwise run python server.py or use Offline JSON.',
-          errCf: 'Cloudflare Bot/Browser Integrity Check triggered. Solved by direct browser mode or local server.py.',
-          errAuth: 'PasarGuard pg_key_... API keys require the X-Api-Key header (handled automatically here).',
+          errCors: 'GitHub Pages requires HTTPS + CORS for direct fetches. Use JSON mode or run python server.py locally.',
+          errCf: 'Cloudflare Browser Integrity Check triggered. Solved by local server.py or Swagger JSON mode.',
+          errAuth: 'PasarGuard pg_key_... API keys use X-Api-Key (handled automatically in personalized self-hosted builds).',
           closeBtn: 'Close',
           diffTitle: 'Preview Staged Changes',
           confirmApplyBtn: 'Confirm & Save to Panel',
-          jsonTitle: 'JSON Import / Export (Offline / Swagger)',
+          confirmExportBtn: 'Export Staged JSON',
+          jsonTitle: 'JSON Import / Export (Swagger)',
           jsonHint: 'Paste GET /api/hosts output from Swagger (/docs) or copy staged payload for PUT /api/hosts.',
           jsonFileLabel: 'Or choose a JSON file:',
           jsonAreaLabel: 'JSON Payload:',
@@ -1899,7 +1923,7 @@
           msgBadClonePort: 'Clone port must be 1–65535 or null.',
           msgStagedClone: (n) => `Staged ${n} new cloned host(s).`,
           msgResetAll: 'All staged changes discarded.',
-          diffSummary: (m, c) => `${m} modified host(s) and ${c} new clone(s) ready for PUT /api/hosts.`,
+          diffSummary: (m, c) => `${m} modified host(s) and ${c} new clone(s) ready.`,
           diffEditTitle: (id, r) => `[Edit ID ${id}] ${r}`,
           diffCloneTitle: (r) => `[New Clone] ${r}`,
           diffField: (f) => `Field ${f}:`,
@@ -1907,12 +1931,12 @@
           msgSaving: (n) => `Saving ${n} host(s) to panel...`,
           msgSaved: (n) => `Success! Synced ${n} host(s) to panel.`,
           msgSaveErr: (m) => `Save failed: ${m}`,
-          deletePrompt: (e, c) => `Delete ${e} panel host(s) and ${c} draft clone(s)? This cannot be undone.`,
+          deletePrompt: (e, c) => `Delete ${e} host(s) and ${c} draft clone(s)? This cannot be undone.`,
           msgDeleting: (n) => `Deleting ${n} host(s)...`,
-          msgDeleted: 'Bulk deletion completed.',
+          msgDeleted: 'Deleted.',
           msgDeleteErr: (m) => `Delete failed: ${m}`,
-          msgHttpsMixed: 'Browsers block direct http:// calls from HTTPS pages. Use an https:// panel URL or local server.py.',
-          msgCorsBlocked: 'Direct browser request blocked (CORS or SSL). Use Offline JSON or local server.py.',
+          msgHttpsMixed: 'Browsers block http:// calls from HTTPS pages.',
+          msgCorsBlocked: 'Direct request blocked (CORS or SSL). Use JSON mode or local server.py.',
           msgArrayErr: 'Hosts payload must be a JSON array.',
           msgUnknownErr: 'Unknown server error',
         },
@@ -1921,15 +1945,20 @@
           docsUrl: 'https://pasarguard.github.io/ru/panel/host',
           langAria: 'Выбор языка',
           themeAria: 'Сменить светлую/тёмную тему',
-          brandSubtitle: 'Массовый редактор и клонирование хостов',
+          brandSubtitle: 'Безопасный массовый редактор хостов',
           navDocs: 'Справка',
           navBackup: 'Бэкап',
           navReload: 'Обновить',
-          switchPanel: 'Сменить панель',
-          offlineLabel: 'Офлайн JSON',
-          connectTitle: 'Подключение к PasarGuard',
-          connectSubtitle: 'Введите URL панели и данные входа. Всё остаётся в браузере.',
-          tipConnect: 'Данные не покидают браузер. При ограничениях CORS используйте импорт JSON из Swagger (/docs) или локальный прокси server.py.',
+          switchPanel: 'Источник',
+          offlineLabel: 'Безопасный режим JSON',
+          startJsonTitle: 'Безопасный старт с JSON',
+          startJsonSubtitle: 'Вставьте ответ GET /api/hosts из Swagger (/docs) или выберите JSON-файл.',
+          tipStart: 'Пароль или токен на публичном GitHub Pages не требуются: загрузите JSON из Swagger, внесите правки и перенесите результат в PUT /api/hosts.',
+          srcJsonTab: 'Импорт JSON (рекомендуется)',
+          srcPanelTab: 'Подключение к панели (своя копия)',
+          startLoadJsonBtn: 'Загрузить хосты и начать',
+          publicPagesNote: 'Прямой вход с паролем или токеном отключён на публичном GitHub Pages ради безопасности. Разверните свою копию (server.py или Actions), чтобы включить прямой вход.',
+          selfHostBtn: 'Установка своей копии',
           authPassword: 'Логин и пароль',
           authToken: 'Токен / pg_key_',
           panelUrlLabel: 'URL панели',
@@ -1940,13 +1969,11 @@
           tokenLabel: 'Bearer Token или API Key (pg_key_...)',
           advancedConnSummary: 'Дополнительно (прокси / SSL)',
           transportLabel: 'Режим подключения',
-          transportAuto: 'Авто (определение server.py / напрямую)',
+          transportAuto: 'Авто (server.py / напрямую)',
           transportDirect: 'Напрямую из браузера',
           transportProxy: 'Локальный прокси (server.py)',
           insecureSslLabel: 'Игнорировать ошибки SSL (только локальный прокси)',
           connectBtn: 'Подключиться и загрузить',
-          orText: 'ИЛИ',
-          offlineSwaggerBtn: 'Импорт JSON (Офлайн / Swagger)',
           hostsListTitle: 'Хосты панели',
           hostsListSubtitle: 'Отметьте нужные строки и примените массовые изменения ниже.',
           bulkDeleteBtn: 'Удалить',
@@ -1970,7 +1997,7 @@
           colPriority: 'Приоритет',
           colActions: 'Действия',
           bulkTitle: 'Массовое редактирование и клонирование',
-          bulkSubtitle: 'Правки сначала сохраняются в черновик и отправляются только после подтверждения.',
+          bulkSubtitle: 'Правки сначала сохраняются в черновик и экспортируются по вашему подтверждению.',
           tabEdit: 'Редактировать',
           tabClone: 'Клонировать',
           remarkGroup: 'Имя хоста (Remark)',
@@ -2024,21 +2051,21 @@
           newInboundLabel: 'Заменить в Inbound',
           stageCloneBtn: 'Создать клоны в черновике',
           previewDiffBtn: 'Предпросмотр (Diff)',
-          exportJsonBtn: 'Экспорт JSON',
+          exportJsonBtn: 'Экспорт JSON (PUT /api/hosts)',
           resetAllBtn: 'Сбросить всё',
           applyPanelBtn: 'Сохранить в панель',
           docsTitle: 'Документация и справка PasarGuard',
           officialDocsLink: 'Официальная документация ↗',
-          docsTabGuide: 'Краткий гид',
+          docsTabGuide: 'JSON и своя копия',
           docsTabFields: 'Поля и приоритет',
           docsTabVars: 'Переменные',
           docsTabErrors: 'Ошибки',
-          docDirectTitle: 'Прямой режим (GitHub Pages)',
-          docDirectBody: 'Запросы идут напрямую из браузера на ваш HTTPS-сервер панели без посредников.',
-          docProxyTitle: 'Локальный прокси (server.py)',
-          docProxyBody: 'При ошибках Cloudflare 1010 или CORS запустите python server.py локально и откройте http://127.0.0.1:8787.',
-          docOfflineTitle: 'Офлайн-режим JSON',
-          docOfflineBody: 'Скопируйте вывод GET /api/hosts из Swagger (/docs), внесите правки здесь и отправьте результат через PUT /api/hosts.',
+          docOfflineTitle: '1. Основной режим (JSON в браузере)',
+          docOfflineBody: 'На публичном GitHub Pages пароли и токены не запрашиваются. Скопируйте GET /api/hosts из Swagger (/docs), отредактируйте здесь и вставьте результат в PUT /api/hosts.',
+          docProxyTitle: '2. Локальная установка (server.py)',
+          docProxyBody: 'Для прямого входа по логину/паролю или ключу pg_key_ запустите python server.py локально (http://127.0.0.1:8787) — форма входа откроется автоматически.',
+          docSelfHostPagesTitle: '3. Своя копия на GitHub Actions',
+          docSelfHostPagesBody: 'Сделайте Fork репозитория, в Settings → Variables добавьте ENABLE_PANEL_LOGIN=true и задеплойте на свой GitHub Pages.',
           docPriorityNote: 'Приоритет: настройки хоста переопределяют Inbound. Пустые значения или null берутся из Inbound.',
           docFieldCol: 'Поле',
           docDescCol: 'Описание',
@@ -2059,13 +2086,14 @@
           varLeft: 'Остаток трафика',
           varJalali: 'Дата истечения (Джалали)',
           varEmoji: 'Эмодзи статуса пользователя',
-          errCors: 'На GitHub Pages панель должна работать по HTTPS с включённым CORS. Иначе используйте server.py или офлайн JSON.',
-          errCf: 'Сработала защита браузера Cloudflare. Решается прямым режимом или локальным server.py.',
-          errAuth: 'Ключи pg_key_... используют заголовок X-Api-Key и определяются автоматически.',
+          errCors: 'На GitHub Pages для прямых запросов нужны HTTPS и CORS. Используйте режим JSON или локальный server.py.',
+          errCf: 'Сработала защита Cloudflare. Решается локальным server.py или режимом JSON в Swagger.',
+          errAuth: 'Ключи pg_key_... используют заголовок X-Api-Key и поддерживаются при своей установке.',
           closeBtn: 'Закрыть',
           diffTitle: 'Предпросмотр изменений',
           confirmApplyBtn: 'Подтвердить и сохранить',
-          jsonTitle: 'Импорт и экспорт JSON (Офлайн / Swagger)',
+          confirmExportBtn: 'Экспорт JSON изменений',
+          jsonTitle: 'Импорт и экспорт JSON (Swagger)',
           jsonHint: 'Вставьте ответ GET /api/hosts из Swagger (/docs) или скопируйте готовый JSON для PUT /api/hosts.',
           jsonFileLabel: 'Или выберите JSON-файл:',
           jsonAreaLabel: 'Содержимое JSON:',
@@ -2108,7 +2136,7 @@
           msgBadClonePort: 'Порт клона должен быть от 1 до 65535 или null.',
           msgStagedClone: (n) => `Добавлено клонов в черновик: ${n}.`,
           msgResetAll: 'Все черновые изменения отменены.',
-          diffSummary: (m, c) => `Изменено: ${m}, новых клонов: ${c} — готово для PUT /api/hosts.`,
+          diffSummary: (m, c) => `Изменено: ${m}, новых клонов: ${c}.`,
           diffEditTitle: (id, r) => `[Правка ID ${id}] ${r}`,
           diffCloneTitle: (r) => `[Новый клон] ${r}`,
           diffField: (f) => `Поле ${f}:`,
@@ -2116,12 +2144,12 @@
           msgSaving: (n) => `Отправка ${n} хостов на панель...`,
           msgSaved: (n) => `Готово! Сохранено хостов: ${n}.`,
           msgSaveErr: (m) => `Ошибка сохранения: ${m}`,
-          deletePrompt: (e, c) => `Удалить ${e} хостов с панели и ${c} черновых клонов? Действие необратимо.`,
+          deletePrompt: (e, c) => `Удалить ${e} хостов и ${c} черновых клонов? Действие необратимо.`,
           msgDeleting: (n) => `Удаление ${n} хостов...`,
-          msgDeleted: 'Массовое удаление выполнено.',
+          msgDeleted: 'Удалено.',
           msgDeleteErr: (m) => `Ошибка удаления: ${m}`,
-          msgHttpsMixed: 'Браузеры блокируют http:// запросы с HTTPS-страниц. Используйте https:// или локальный server.py.',
-          msgCorsBlocked: 'Прямой запрос заблокирован (CORS или SSL). Используйте офлайн JSON или server.py.',
+          msgHttpsMixed: 'Браузеры блокируют http:// запросы с HTTPS-страниц.',
+          msgCorsBlocked: 'Прямой запрос заблокирован (CORS или SSL). Используйте JSON или локальный server.py.',
           msgArrayErr: 'JSON должен содержать массив хостов.',
           msgUnknownErr: 'Неизвестная ошибка сервера',
         },
@@ -2200,10 +2228,11 @@
         token: '',
         insecureSsl: false,
         proxyAvailable: false,
+        panelLoginEnabled: PGBHE_PANEL_AUTH_MODE === 'enabled',
         rows: [],
         selectedKeys: new Set(),
         nextClientId: 1,
-        showingConnectOverride: false,
+        showingStartOverride: false,
       };
 
       try {
@@ -2220,7 +2249,18 @@
       const themeIconSun = el('theme-icon-sun');
       const officialDocsLink = el('official-docs-link');
 
-      const connectSection = el('connect-section');
+      const startSection = el('start-section');
+      const sourceModeSwitch = el('source-mode-switch');
+      const srcPillJson = el('src-pill-json');
+      const srcPillPanel = el('src-pill-panel');
+      const startJsonWrap = el('start-json-wrap');
+      const connectPanelWrap = el('connect-panel-wrap');
+      const startJsonFile = el('start-json-file');
+      const startJsonTextarea = el('start-json-textarea');
+      const startLoadJsonBtn = el('start-load-json-btn');
+      const publicPagesNote = el('public-pages-note');
+      const openSelfhostDocsBtn = el('open-selfhost-docs-btn');
+
       const connectedBar = el('connected-bar');
       const connectedPanelLabel = el('connected-panel-label');
       const hostCountsText = el('host-counts-text');
@@ -2241,7 +2281,6 @@
       const bearerTokenInput = el('bearer-token');
       const insecureSslCheckbox = el('insecure-ssl');
       const connectBtn = el('connect-btn');
-      const connectOfflineBtn = el('connect-offline-btn');
 
       const backupBtn = el('backup-btn');
       const reloadBtn = el('reload-btn');
@@ -2277,6 +2316,7 @@
       const diffDialog = el('diff-dialog');
       const diffDialogSummary = el('diff-dialog-summary');
       const diffList = el('diff-list');
+      const diffApplyBtn = el('diff-apply-btn');
       const jsonDialog = el('json-dialog');
       const jsonImportFile = el('json-import-file');
       const jsonIoTextarea = el('json-io-textarea');
@@ -2317,6 +2357,7 @@
         });
 
         togglePasswordBtn.textContent = passwordInput.type === 'text' ? dict.hideBtn : dict.showBtn;
+        syncPanelAuthAvailability();
         populateInboundFilter();
         syncLayoutVisibility();
         if (state.rows.length > 0) renderAll();
@@ -2324,6 +2365,31 @@
       }
 
       langSelect.addEventListener('change', () => applyLanguage(langSelect.value));
+
+      // ---------- Panel Login Enable/Disable Policy ----------
+      function setStartSourceMode(mode) {
+        if (!state.panelLoginEnabled) mode = 'json';
+        const isPanel = mode === 'panel';
+        srcPillJson.setAttribute('aria-pressed', String(!isPanel));
+        srcPillPanel.setAttribute('aria-pressed', String(isPanel));
+        startJsonWrap.hidden = isPanel;
+        connectPanelWrap.hidden = !isPanel;
+      }
+
+      function syncPanelAuthAvailability() {
+        const dict = t();
+        sourceModeSwitch.hidden = !state.panelLoginEnabled;
+        publicPagesNote.hidden = state.panelLoginEnabled;
+        if (!state.panelLoginEnabled) {
+          setStartSourceMode('json');
+        }
+        const canWritePanel = state.panelLoginEnabled && Boolean(state.token && state.baseUrl);
+        applyPanelBtn.hidden = !canWritePanel;
+        diffApplyBtn.textContent = canWritePanel ? dict.confirmApplyBtn : dict.confirmExportBtn;
+      }
+
+      srcPillJson.addEventListener('click', () => setStartSourceMode('json'));
+      srcPillPanel.addEventListener('click', () => setStartSourceMode('panel'));
 
       // ---------- Helpers ----------
       function deepClone(obj) {
@@ -2391,17 +2457,20 @@
         workspace.hidden = !hasData;
         backupBtn.hidden = !hasData;
         backupBtn.disabled = !hasData;
-        reloadBtn.hidden = !(hasData && state.token && state.baseUrl);
-        reloadBtn.disabled = !(state.token && state.baseUrl);
 
-        if (hasData && !state.showingConnectOverride) {
-          connectSection.hidden = true;
+        const hasPanelSession = state.panelLoginEnabled && Boolean(state.token && state.baseUrl);
+        reloadBtn.hidden = !(hasData && hasPanelSession);
+        reloadBtn.disabled = !hasPanelSession;
+
+        if (hasData && !state.showingStartOverride) {
+          startSection.hidden = true;
           connectedBar.hidden = false;
-          connectedPanelLabel.textContent = state.baseUrl ? state.baseUrl : t().offlineLabel;
+          connectedPanelLabel.textContent = hasPanelSession ? state.baseUrl : t().offlineLabel;
         } else {
-          connectSection.hidden = false;
+          startSection.hidden = false;
           connectedBar.hidden = !hasData;
         }
+        syncPanelAuthAvailability();
       }
 
       async function detectLocalProxy() {
@@ -2415,6 +2484,11 @@
           const res = await fetch('/health', { signal: controller.signal, cache: 'no-store' });
           const data = res.ok ? await res.json() : null;
           state.proxyAvailable = Boolean(data && data.status === 'ok');
+          if (state.proxyAvailable) {
+            state.panelLoginEnabled = true;
+            syncPanelAuthAvailability();
+            setStartSourceMode('panel');
+          }
         } catch {
           state.proxyAvailable = false;
         } finally {
@@ -2423,6 +2497,9 @@
       }
 
       async function apiRequest({ method, path, body = null, bodyType = 'json', useAuth = true }) {
+        if (!state.panelLoginEnabled) {
+          throw new Error(t().publicPagesNote);
+        }
         const headers = buildAuthHeaders(useAuth);
         const mode = resolveTransportMode();
 
@@ -2496,7 +2573,7 @@
           isDirty: false,
         }));
         state.selectedKeys.clear();
-        state.showingConnectOverride = false;
+        state.showingStartOverride = false;
         populateInboundFilter();
         syncLayoutVisibility();
         renderAll();
@@ -2553,7 +2630,7 @@
       authPillToken.addEventListener('click', () => setAuthMode('token'));
 
       switchPanelBtn.addEventListener('click', () => {
-        state.showingConnectOverride = !state.showingConnectOverride;
+        state.showingStartOverride = !state.showingStartOverride;
         syncLayoutVisibility();
       });
 
@@ -2592,15 +2669,21 @@
             }
           });
         });
+
+        return activate;
       }
 
       setupTabGroup(['tab-edit', 'tab-clone'], ['panel-edit', 'panel-clone']);
-      setupTabGroup(
+      const activateDocsTab = setupTabGroup(
         ['docs-tab-guide', 'docs-tab-fields', 'docs-tab-vars', 'docs-tab-errors'],
         ['docs-panel-guide', 'docs-panel-fields', 'docs-panel-vars', 'docs-panel-errors'],
       );
 
       openDocsBtn.addEventListener('click', () => docsDialog.showModal());
+      openSelfhostDocsBtn.addEventListener('click', () => {
+        activateDocsTab(el('docs-tab-guide'));
+        docsDialog.showModal();
+      });
 
       // ---------- Progressive Disclosure Form Visibility ----------
       function syncEditFieldVisibility() {
@@ -2628,7 +2711,26 @@
         .forEach((id) => el(id).addEventListener('change', syncEditFieldVisibility));
       syncEditFieldVisibility();
 
-      // ---------- Load & Connect ----------
+      // ---------- Start Screen Safe JSON Actions ----------
+      startJsonFile.addEventListener('change', async () => {
+        const file = startJsonFile.files && startJsonFile.files[0];
+        if (!file) return;
+        startJsonTextarea.value = await file.text();
+      });
+
+      startLoadJsonBtn.addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(startJsonTextarea.value);
+          state.baseUrl = '';
+          state.token = '';
+          loadHostsArray(parsed);
+          setStatus(t().msgJsonLoaded(state.rows.length), 'success');
+        } catch (err) {
+          setStatus(t().msgJsonErr(err.message), 'error');
+        }
+      });
+
+      // ---------- Load & Connect (Enabled on Self-Hosted / Local Proxy) ----------
       async function loadHostsFromPanel() {
         setStatus(t().msgFetching, 'info');
         const hosts = await apiRequest({ method: 'GET', path: '/api/hosts' });
@@ -2638,7 +2740,7 @@
 
       connectForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (!connectForm.reportValidity()) return;
+        if (!state.panelLoginEnabled || !connectForm.reportValidity()) return;
 
         try {
           state.baseUrl = normalizeBaseUrl(panelUrlInput.value);
@@ -2709,25 +2811,21 @@
         URL.revokeObjectURL(url);
       }
 
-      // ---------- JSON Offline Dialog ----------
-      function openJsonModal() {
-        if (!jsonIoTextarea.value.trim() && state.rows.length > 0) {
-          const changes = getChangesPayload();
-          if (changes.length > 0) {
-            jsonIoTextarea.value = JSON.stringify(changes, null, 2);
-          }
-        }
-        jsonDialog.showModal();
-      }
-
+      // ---------- JSON Import/Export Modal ----------
       function openJsonDialogWithChanges() {
         const changes = getChangesPayload();
         jsonIoTextarea.value = changes.length ? JSON.stringify(changes, null, 2) : '';
         jsonDialog.showModal();
       }
 
-      jsonIoBtn.addEventListener('click', openJsonModal);
-      connectOfflineBtn.addEventListener('click', openJsonModal);
+      jsonIoBtn.addEventListener('click', () => {
+        if (!jsonIoTextarea.value.trim() && state.rows.length > 0) {
+          const changes = getChangesPayload();
+          if (changes.length > 0) jsonIoTextarea.value = JSON.stringify(changes, null, 2);
+        }
+        jsonDialog.showModal();
+      });
+
       exportChangesJsonBtn.addEventListener('click', openJsonDialogWithChanges);
 
       jsonImportFile.addEventListener('change', async () => {
@@ -2739,6 +2837,8 @@
       jsonLoadBtn.addEventListener('click', () => {
         try {
           const parsed = JSON.parse(jsonIoTextarea.value);
+          state.baseUrl = '';
+          state.token = '';
           loadHostsArray(parsed);
           jsonDialog.close();
           setStatus(t().msgJsonLoaded(state.rows.length), 'success');
@@ -2957,7 +3057,11 @@
 
       function updateSelectionSummary() {
         selectedPill.textContent = t().selectedCount(state.selectedKeys.size);
-        bulkDeleteBtn.disabled = state.selectedKeys.size === 0 || !state.token;
+        const hasDeletable = Array.from(state.selectedKeys).some((key) => {
+          const r = state.rows.find((row) => row.key === key);
+          return r && (r.isNew || (state.panelLoginEnabled && state.token));
+        });
+        bulkDeleteBtn.disabled = !hasDeletable;
 
         const filtered = getFilteredRows();
         const checkedCount = filtered.filter((r) => state.selectedKeys.has(r.key)).length;
@@ -2971,7 +3075,7 @@
         editedCountPill.textContent = t().editedCount(editedCount);
         newCountPill.textContent = t().newCount(newCount);
         stagingBar.hidden = editedCount === 0 && newCount === 0;
-        applyPanelBtn.disabled = !state.token || !state.baseUrl;
+        syncPanelAuthAvailability();
         hostCountsText.textContent = state.rows.length
           ? t().hostCountSummary(state.rows.length, getFilteredRows().length)
           : '';
@@ -3272,7 +3376,7 @@
         const action = diffDialog.returnValue;
         diffDialog.returnValue = '';
         if (action === 'apply') {
-          if (state.token && state.baseUrl) await applyChangesToPanel();
+          if (state.panelLoginEnabled && state.token && state.baseUrl) await applyChangesToPanel();
           else openJsonDialogWithChanges();
         }
       });
@@ -3296,7 +3400,7 @@
           setStatus(t().msgNoChanges, 'info');
           return;
         }
-        if (!state.token || !state.baseUrl) {
+        if (!state.panelLoginEnabled || !state.token || !state.baseUrl) {
           openJsonDialogWithChanges();
           return;
         }
@@ -3332,7 +3436,9 @@
         if (action !== 'delete') return;
 
         const selected = state.rows.filter((r) => state.selectedKeys.has(r.key));
-        const existingIds = selected.filter((r) => !r.isNew && r.host.id != null).map((r) => r.host.id);
+        const existingIds = (state.panelLoginEnabled && state.token)
+          ? selected.filter((r) => !r.isNew && r.host.id != null).map((r) => r.host.id)
+          : [];
 
         try {
           if (existingIds.length > 0) {
@@ -3344,7 +3450,7 @@
             });
             await loadHostsFromPanel();
           } else {
-            state.rows = state.rows.filter((r) => !state.selectedKeys.has(r.key));
+            state.rows = state.rows.filter((r) => !(state.selectedKeys.has(r.key) && r.isNew));
             state.selectedKeys.clear();
             syncLayoutVisibility();
             renderAll();

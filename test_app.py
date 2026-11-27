@@ -351,6 +351,7 @@ class BulkHostEditorTests(unittest.TestCase):
         self.assertIn('id="docs-dialog"', html)
         self.assertIn("Vazirmatn", html)
         self.assertIn('id="lang-select"', html)
+        self.assertIn("const PGBHE_PANEL_AUTH_MODE = 'local-only';", html)
         self.assertIn('popover="hint"', html)
         self.assertIn("detectLocalProxy", html)
         self.assertIn("normalizeBaseUrl", html)
