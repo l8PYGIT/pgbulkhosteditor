@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="PasarGuard Bulk Host Editor — ابزار ساده و مینیمال برای ویرایش گروهی و کلون هاست‌های پنل پاسارگارد">
+  <meta name="description" content="PasarGuard Bulk Host Editor — Multi-language browser tool to bulk edit, clone, preview diffs, and back up PasarGuard panel hosts">
   <title>PasarGuard Bulk Host Editor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap">
   <style>
     :root {
       color-scheme: light dark;
 
-      --font-sans: "Vazirmatn", "IRANSansX", system-ui, -apple-system, sans-serif;
+      --font-sans: "Vazirmatn", "Inter", system-ui, -apple-system, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -115,6 +115,10 @@
       scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     }
 
+    :root:not([lang="fa"]) {
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
     :root[data-theme="dark"] { color-scheme: dark; }
     :root[data-theme="light"] { color-scheme: light; }
 
@@ -135,6 +139,17 @@
     h1, h2, h3, caption { text-wrap: balance; line-height: 1.35; margin: 0; }
     p { text-wrap: pretty; margin: 0; }
 
+    svg.icon {
+      inline-size: 17px;
+      block-size: 17px;
+      flex: none;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     code {
       font-family: var(--font-mono);
       font-size-adjust: from-font;
@@ -152,10 +167,10 @@
       margin-inline: auto;
       padding: 1.25rem 1.25rem 4rem;
       display: grid;
-      gap: 1.5rem;
+      gap: 1.45rem;
     }
 
-    /* Minimal Top Navigation */
+    /* Minimal Top Header */
     header.topbar {
       display: flex;
       flex-wrap: wrap;
@@ -172,14 +187,11 @@
     }
 
     .brand-mark {
-      inline-size: 36px;
-      block-size: 36px;
+      inline-size: 38px;
+      block-size: 38px;
       border-radius: 10px;
       background: var(--accent);
       color: #ffffff;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.85rem;
       display: grid;
       place-items: center;
       flex: none;
@@ -192,8 +204,34 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding-inline: 0.6rem 0.4rem;
+      min-block-size: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .lang-pill select {
+      border: none;
+      background: transparent;
+      min-block-size: 34px;
+      padding: 0.15rem 0.25rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      inline-size: auto;
+      cursor: pointer;
+    }
+
+    .lang-pill select:focus-visible { outline: none; }
+    .lang-pill:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* Clean Surface Card */
     .surface-card {
@@ -205,28 +243,23 @@
 
     /* Calm Centered Connect Screen (Initial State) */
     .connect-stage {
-      max-inline-size: 540px;
+      max-inline-size: 520px;
       inline-size: 100%;
-      margin: 2.5vh auto 0;
+      margin: 3.5vh auto 0;
       padding: 2rem;
       display: grid;
       gap: 1.35rem;
     }
 
-    .connect-header {
-      display: grid;
-      gap: 0.35rem;
-    }
-
+    .connect-header { display: grid; gap: 0.35rem; }
     .connect-header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
-
-    .connect-header h2 { font-size: 1.25rem; font-weight: 700; }
-    .connect-header p { font-size: 0.88rem; color: var(--muted); }
+    .connect-header h2 { font-size: 1.22rem; font-weight: 700; }
+    .connect-header p { font-size: 0.87rem; color: var(--muted); }
 
     .segmented {
       display: grid;
@@ -255,22 +288,10 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .form-stack {
-      display: grid;
-      gap: 1rem;
-    }
+    .form-stack { display: grid; gap: 1rem; }
 
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-    }
-
-    .three-col {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 
     @media (max-width: 780px) {
       .two-col, .three-col { grid-template-columns: 1fr; }
@@ -290,7 +311,7 @@
       border-block-start: 1px solid var(--border);
     }
 
-    /* Compact Connected Bar (Replaces Connect Screen when Loaded) */
+    /* Compact Connected Bar */
     .session-bar {
       padding: 0.75rem 1.15rem;
       display: flex;
@@ -318,7 +339,6 @@
 
     /* Form Controls */
     .field { display: grid; gap: 0.35rem; align-content: start; min-inline-size: 0; }
-    .label-line { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; }
     label { font-size: 0.82rem; font-weight: 600; color: var(--text); }
 
     input[type="text"],
@@ -368,10 +388,10 @@
     /* Buttons */
     button {
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      min-block-size: 40px;
-      padding: 0.45rem 0.95rem;
+      min-block-size: 38px;
+      padding: 0.42rem 0.85rem;
       border-radius: 10px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
@@ -380,8 +400,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
+      gap: 0.42rem;
       transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 110ms var(--ease-out);
+    }
+
+    button.icon-only {
+      inline-size: 38px;
+      padding: 0;
     }
 
     button:hover:not(:disabled) { background: var(--surface-subtle); }
@@ -392,6 +417,7 @@
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
+      min-block-size: 42px;
     }
     button.primary:hover:not(:disabled) {
       background: color-mix(in srgb, var(--accent) 88%, #000000);
@@ -404,13 +430,10 @@
 
     button.ghost {
       background: transparent;
-      border-color: transparent;
-      color: var(--muted);
-    }
-    button.ghost:hover:not(:disabled) {
-      background: var(--surface-subtle);
+      border-color: var(--border);
       color: var(--text);
     }
+    button.ghost:hover:not(:disabled) { background: var(--surface-subtle); }
 
     button.small { min-block-size: 32px; padding: 0.22rem 0.65rem; font-size: 0.78rem; border-radius: 8px; }
 
@@ -419,19 +442,19 @@
       button:active:not(:disabled) { transform: none; }
     }
 
-    /* Status Notice */
+    /* Action-Only Status Banner (Hidden at idle startup) */
     .status-banner {
       padding: 0.65rem 0.9rem;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface-subtle);
+      background: var(--surface);
       font-size: 0.84rem;
       color: var(--text);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.65rem;
+      box-shadow: var(--shadow-sm);
     }
 
     .status-banner[data-kind="success"] {
@@ -470,7 +493,7 @@
       margin-block-end: 0.75rem;
     }
 
-    /* Minimal Tooltip Button (3 strategic triggers only) */
+    /* Tooltips */
     .tip-btn {
       min-block-size: 20px;
       inline-size: 20px;
@@ -537,17 +560,9 @@
       }
     }
 
-    /* Clean Workspace Sections */
-    .workspace {
-      display: grid;
-      gap: 1.5rem;
-    }
-
-    .card-section {
-      padding: 1.35rem 1.5rem;
-      display: grid;
-      gap: 1.15rem;
-    }
+    /* Workspace */
+    .workspace { display: grid; gap: 1.5rem; }
+    .card-section { padding: 1.35rem 1.5rem; display: grid; gap: 1.15rem; }
 
     .card-head {
       display: flex;
@@ -608,7 +623,6 @@
       gap: 0.5rem;
     }
 
-    /* Table Toolbar & Table */
     .filter-row {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr auto;
@@ -745,29 +759,12 @@
         background: var(--surface-subtle);
         border-radius: 6px;
       }
-      table {
-        --label-select: "انتخاب";
-        --label-id: "ID";
-        --label-status: "وضعیت";
-        --label-address: "آدرس";
-        --label-port: "پورت";
-        --label-inbound: "Inbound";
-        --label-sni: "SNI";
-        --label-priority: "اولویت";
-        --label-actions: "عملیات";
+      td[data-label]::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
       }
-      td:nth-of-type(1)::before { content: var(--label-select) ": "; font-weight: 700; }
-      td:nth-of-type(2)::before { content: var(--label-id) ": "; font-weight: 700; }
-      td:nth-of-type(3)::before { content: var(--label-status) ": "; font-weight: 700; }
-      td:nth-of-type(4)::before { content: var(--label-address) ": "; font-weight: 700; }
-      td:nth-of-type(5)::before { content: var(--label-port) ": "; font-weight: 700; }
-      td:nth-of-type(6)::before { content: var(--label-inbound) ": "; font-weight: 700; }
-      td:nth-of-type(7)::before { content: var(--label-sni) ": "; font-weight: 700; }
-      td:nth-of-type(8)::before { content: var(--label-priority) ": "; font-weight: 700; }
-      td:nth-of-type(9)::before { content: var(--label-actions) ": "; font-weight: 700; }
     }
 
-    /* Floating Review & Apply Bar */
     .staging-bar {
       position: sticky;
       inset-block-end: 1rem;
@@ -841,60 +838,93 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Clean Compact Top Bar -->
+    <!-- Clean Top Navigation with Icons & 3-Language Switcher -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">PG</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><line x1="7" y1="7" x2="7.01" y2="7"/><line x1="7" y1="17" x2="7.01" y2="17"/></svg>
+        </div>
         <div>
           <h1>PasarGuard Bulk Host Editor</h1>
-          <span>مدیریت گروهی و کلون امن هاست‌ها روی مرورگر</span>
+          <span data-i18n="brandSubtitle">مدیریت گروهی و کلون امن هاست‌ها</span>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <button type="button" id="open-docs-btn" class="ghost">راهنما و داکیومنت</button>
-        <button type="button" id="json-io-btn" class="ghost">JSON آفلاین</button>
-        <button type="button" id="backup-btn" class="ghost" hidden disabled>بکاپ</button>
-        <button type="button" id="reload-btn" class="ghost" hidden disabled>بروزرسانی</button>
-        <button type="button" id="theme-toggle-btn" class="ghost" aria-pressed="false">تم روشن/تیره</button>
+        <div class="lang-pill" title="Language / زبان / Язык">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <select id="lang-select" aria-label="انتخاب زبان">
+            <option value="fa">فارسی</option>
+            <option value="en">English</option>
+            <option value="ru">Русский</option>
+          </select>
+        </div>
+
+        <button type="button" id="open-docs-btn" class="ghost">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span data-i18n="navDocs">راهنما</span>
+        </button>
+
+        <button type="button" id="json-io-btn" class="ghost">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg>
+          <span>JSON</span>
+        </button>
+
+        <button type="button" id="backup-btn" class="ghost" hidden disabled>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="navBackup">بکاپ</span>
+        </button>
+
+        <button type="button" id="reload-btn" class="ghost" hidden disabled>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span data-i18n="navReload">بروزرسانی</span>
+        </button>
+
+        <button type="button" id="theme-toggle-btn" class="ghost icon-only" aria-pressed="false" aria-label="تغییر تم روشن و تیره">
+          <svg id="theme-icon-moon" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="theme-icon-sun" class="icon" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
       </div>
     </header>
 
-    <!-- Compact Connected Strip (visible only after hosts are loaded) -->
+    <!-- Compact Connected Strip -->
     <div id="connected-bar" class="surface-card session-bar" hidden>
       <div class="session-info">
         <span class="dot-live" aria-hidden="true"></span>
-        <strong id="connected-panel-label">حالت آفلاین JSON</strong>
+        <strong id="connected-panel-label"></strong>
         <span class="hint" id="host-counts-text"></span>
       </div>
       <div class="btn-group">
-        <button type="button" id="switch-panel-btn" class="small">تغییر پنل / اتصال</button>
+        <button type="button" id="switch-panel-btn" class="small">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+          <span data-i18n="switchPanel">تغییر پنل</span>
+        </button>
       </div>
     </div>
 
-    <!-- Step 1: Calm Centered Connect Card (collapses once loaded) -->
+    <!-- Step 1: Centered Connect Card -->
     <section id="connect-section" class="surface-card connect-stage" aria-labelledby="auth-heading">
       <div class="connect-header">
         <div class="connect-header-row">
-          <h2 id="auth-heading">اتصال به پنل پاسارگارد</h2>
-          <button type="button" class="tip-btn" interestfor="tip-connect" popovertarget="tip-connect" popovertargetaction="show" aria-label="راهنمای اتصال و CORS">؟</button>
-          <div id="tip-connect" popover="hint" class="tip-popover">
-            روی GitHub Pages مرورگر مستقیماً به پنل <code>https://</code> وصل می‌شود. اگر پنل CORS یا کلودفلر محدودکننده دارد، فایل <code>server.py</code> را لوکال اجرا کنید یا با «ورود با JSON» ادامه دهید.
+          <h2 id="auth-heading" data-i18n="connectTitle">اتصال به پنل پاسارگارد</h2>
+          <button type="button" class="tip-btn" interestfor="tip-connect" popovertarget="tip-connect" popovertargetaction="show" aria-label="راهنمای اتصال">؟</button>
+          <div id="tip-connect" popover="hint" class="tip-popover" data-i18n="tipConnect">
+            اطلاعات ورود فقط در حافظه مرورگر می‌مانند. اگر پنل CORS بسته دارد، از Swagger دکمه «ورود با JSON» یا پروکسی لوکال server.py استفاده کنید.
           </div>
         </div>
-        <p>آدرس پنل و اطلاعات ورود را وارد کنید. اطلاعات فقط در حافظه مرورگر شما می‌مانند.</p>
+        <p data-i18n="connectSubtitle">آدرس پنل و مشخصات ورود را وارد کنید.</p>
       </div>
 
-      <div class="segmented" role="group" aria-label="انتخاب روش احراز هویت">
-        <button type="button" id="auth-pill-password" aria-pressed="true">نام کاربری و رمز</button>
-        <button type="button" id="auth-pill-token" aria-pressed="false">توکن یا pg_key_</button>
+      <div class="segmented" role="group" aria-label="روش احراز هویت">
+        <button type="button" id="auth-pill-password" aria-pressed="true" data-i18n="authPassword">نام کاربری و رمز</button>
+        <button type="button" id="auth-pill-token" aria-pressed="false" data-i18n="authToken">توکن یا pg_key_</button>
       </div>
 
       <form id="connect-form" class="form-stack" aria-labelledby="auth-heading">
         <input type="hidden" id="auth-mode" name="auth_mode" value="password">
 
         <div class="field">
-          <label for="panel-url">آدرس پنل <span aria-hidden="true">*</span></label>
+          <label for="panel-url" data-i18n="panelUrlLabel">آدرس پنل</label>
           <input type="url" id="panel-url" name="panel_url" class="ltr" required
                  placeholder="https://panel.example.com"
                  autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false">
@@ -902,115 +932,125 @@
 
         <div class="two-col" id="password-creds-row">
           <div class="field" id="username-field">
-            <label for="username">نام کاربری ادمین</label>
+            <label for="username" data-i18n="usernameLabel">نام کاربری</label>
             <input type="text" id="username" name="username" class="ltr"
                    autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false">
           </div>
           <div class="field" id="password-field">
-            <label for="password">رمز عبور</label>
+            <label for="password" data-i18n="passwordLabel">رمز عبور</label>
             <div class="password-wrap">
               <input type="password" id="password" name="password" class="ltr" autocomplete="current-password">
-              <button type="button" id="toggle-password-btn" aria-pressed="false" aria-label="نمایش رمز عبور">نمایش</button>
+              <button type="button" id="toggle-password-btn" aria-pressed="false" data-i18n="showBtn">نمایش</button>
             </div>
           </div>
         </div>
 
         <div class="field" id="token-field" hidden>
-          <label for="bearer-token">Bearer Token یا API Key (<code>pg_key_...</code>)</label>
+          <label for="bearer-token" data-i18n="tokenLabel">Bearer Token / API Key (pg_key_...)</label>
           <input type="text" id="bearer-token" name="bearer_token" class="ltr"
-                 placeholder="pg_key_... یا eyJ..."
+                 placeholder="pg_key_... / eyJ..."
                  autocorrect="off" autocapitalize="none" spellcheck="false">
         </div>
 
         <details class="subtle-details">
-          <summary>تنظیمات اتصال پیشرفته (پروکسی لوکال / SSL)</summary>
+          <summary data-i18n="advancedConnSummary">تنظیمات پیشرفته (پروکسی لوکال / SSL)</summary>
           <div class="form-stack">
             <div class="field">
-              <label for="transport-mode">حالت ارسال درخواست</label>
+              <label for="transport-mode" data-i18n="transportLabel">حالت ارسال درخواست</label>
               <select id="transport-mode" name="transport_mode">
-                <option value="auto">خودکار (تشخیص server.py لوکال / مستقیم)</option>
-                <option value="direct">مستقیم از مرورگر (GitHub Pages)</option>
-                <option value="proxy">پروکسی لوکال (server.py)</option>
+                <option value="auto" data-i18n="transportAuto">خودکار (تشخیص server.py / مستقیم)</option>
+                <option value="direct" data-i18n="transportDirect">مستقیم از مرورگر</option>
+                <option value="proxy" data-i18n="transportProxy">پروکسی لوکال (server.py)</option>
               </select>
             </div>
             <label style="display:flex; align-items:center; gap:0.5rem; font-weight:500;">
               <input type="checkbox" id="insecure-ssl" name="insecure_ssl">
-              <span>نادیده گرفتن خطای SSL (فقط هنگام استفاده از پروکسی لوکال)</span>
+              <span data-i18n="insecureSslLabel">نادیده گرفتن خطای SSL (فقط در پروکسی لوکال)</span>
             </label>
           </div>
         </details>
 
-        <button type="submit" class="primary" id="connect-btn" style="inline-size:100%;">اتصال و دریافت هاست‌ها</button>
+        <button type="submit" class="primary" id="connect-btn" style="inline-size:100%;">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          <span data-i18n="connectBtn">اتصال و دریافت هاست‌ها</span>
+        </button>
       </form>
 
-      <div class="divider-text">یا بدون اتصال مستقیم</div>
+      <div class="divider-text" data-i18n="orText">یا</div>
 
-      <button type="button" id="connect-offline-btn">ورود با JSON کپی‌شده از Swagger (/docs)</button>
+      <button type="button" id="connect-offline-btn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        <span data-i18n="offlineSwaggerBtn">ورود با JSON (آفلاین / Swagger)</span>
+      </button>
     </section>
 
-    <!-- Single Global Status Banner -->
-    <div id="status-banner" class="status-banner" role="status" aria-live="polite">
-      <span id="status-text">در حال بررسی حالت اتصال...</span>
-      <span id="status-sub" class="hint"></span>
+    <!-- Action-Only Status Banner (Hidden at idle startup) -->
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
+      <span id="status-text"></span>
+      <button type="button" id="status-close-btn" class="ghost icon-only small" aria-label="بستن اعلان">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
 
     <!-- Main Workspace (Hidden until hosts are loaded) -->
     <main id="workspace" class="workspace" hidden>
-      <!-- Zone 1: Clean Host Table -->
+      <!-- Zone 1: Host Table -->
       <section class="surface-card card-section" aria-labelledby="list-heading">
         <div class="card-head">
           <div>
-            <h2 id="list-heading">هاست‌های پنل</h2>
-            <p>ردیف‌های مورد نظر را انتخاب کنید؛ سپس در باکس پایین ویرایش یا کلون بسازید.</p>
+            <h2 id="list-heading" data-i18n="hostsListTitle">هاست‌های پنل</h2>
+            <p data-i18n="hostsListSubtitle">ردیف‌های دلخواه را انتخاب کنید و در کادر پایین تغییر یا کلون بسازید.</p>
           </div>
           <div class="btn-group">
-            <span class="pill" id="selected-pill">انتخاب‌شده: ۰</span>
-            <button type="button" class="danger small" id="bulk-delete-btn" disabled>حذف انتخاب‌شده‌ها</button>
+            <span class="pill" id="selected-pill"></span>
+            <button type="button" class="danger small" id="bulk-delete-btn" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+              <span data-i18n="bulkDeleteBtn">حذف</span>
+            </button>
           </div>
         </div>
 
         <search>
           <form id="filter-form" class="filter-row">
-            <input type="search" id="search-input" name="q" placeholder="جستجو در نام، آدرس، SNI یا Inbound..."
-                   aria-label="جستجوی هاست‌ها"
+            <input type="search" id="search-input" name="q"
+                   data-i18n-placeholder="searchPlaceholder"
+                   placeholder="جستجو در نام، آدرس، SNI یا Inbound..."
                    autocorrect="off" autocapitalize="none" spellcheck="false">
-            <select id="inbound-filter" name="inbound_filter" aria-label="فیلتر Inbound">
-              <option value="">همه Inboundها</option>
+            <select id="inbound-filter" name="inbound_filter"></select>
+            <select id="state-filter" name="state_filter">
+              <option value="all" data-i18n="filterAll">همه وضعیت‌ها</option>
+              <option value="enabled" data-i18n="filterEnabled">فقط فعال</option>
+              <option value="disabled" data-i18n="filterDisabled">فقط غیرفعال</option>
+              <option value="changed" data-i18n="filterChanged">تغییریافته / جدید</option>
             </select>
-            <select id="state-filter" name="state_filter" aria-label="فیلتر وضعیت">
-              <option value="all">همه وضعیت‌ها</option>
-              <option value="enabled">فقط فعال</option>
-              <option value="disabled">فقط غیرفعال</option>
-              <option value="changed">تغییریافته / جدید</option>
-            </select>
-            <button type="button" id="clear-filters-btn">پاک کردن</button>
+            <button type="button" id="clear-filters-btn" data-i18n="clearFiltersBtn">پاک کردن</button>
           </form>
         </search>
 
         <div class="selection-bar">
           <div class="btn-group">
-            <button type="button" class="small" id="select-filtered-btn">انتخاب همه</button>
-            <button type="button" class="small" id="clear-selection-btn">لغو انتخاب</button>
-            <button type="button" class="small" id="invert-selection-btn">معکوس</button>
+            <button type="button" class="small" id="select-filtered-btn" data-i18n="selectAllBtn">انتخاب همه</button>
+            <button type="button" class="small" id="clear-selection-btn" data-i18n="clearSelBtn">لغو انتخاب</button>
+            <button type="button" class="small" id="invert-selection-btn" data-i18n="invertSelBtn">معکوس</button>
           </div>
-          <span class="hint">زرد = ویرایش پیش‌نویس · سبز = کلون جدید</span>
+          <span class="hint" data-i18n="colorLegend">زرد = ویرایش پیش‌نویس · سبز = کلون جدید</span>
         </div>
 
         <div tabindex="0" role="region" aria-labelledby="hosts-table-caption" class="table-wrapper">
           <table>
-            <caption id="hosts-table-caption">لیست هاست‌های بارگذاری‌شده</caption>
+            <caption id="hosts-table-caption" data-i18n="tableCaption">لیست هاست‌های بارگذاری‌شده</caption>
             <thead>
               <tr>
                 <th scope="col"><input type="checkbox" id="header-select-all" aria-label="انتخاب همه ردیف‌های قابل مشاهده"></th>
                 <th scope="col">ID</th>
-                <th scope="col">وضعیت</th>
-                <th scope="col">نام (Remark)</th>
-                <th scope="col">آدرس (Address)</th>
-                <th scope="col">پورت</th>
+                <th scope="col" data-i18n="colStatus">وضعیت</th>
+                <th scope="col" data-i18n="colRemark">نام (Remark)</th>
+                <th scope="col" data-i18n="colAddress">آدرس (Address)</th>
+                <th scope="col" data-i18n="colPort">پورت</th>
                 <th scope="col">Inbound</th>
                 <th scope="col">SNI</th>
-                <th scope="col">اولویت</th>
-                <th scope="col">عملیات</th>
+                <th scope="col" data-i18n="colPriority">اولویت</th>
+                <th scope="col" data-i18n="colActions">عملیات</th>
               </tr>
             </thead>
             <tbody id="hosts-tbody"></tbody>
@@ -1022,52 +1062,50 @@
       <section class="surface-card card-section" aria-labelledby="bulk-heading">
         <div class="card-head">
           <div>
-            <h2 id="bulk-heading">تغییر یا کلون دسته‌جمعی</h2>
-            <p>تغییرات ابتدا در پیش‌نویس ذخیره می‌شوند و تا قبل از تأیید نهایی به پنل ارسال نمی‌شوند.</p>
+            <h2 id="bulk-heading" data-i18n="bulkTitle">تغییر یا کلون دسته‌جمعی</h2>
+            <p data-i18n="bulkSubtitle">تغییرات ابتدا در پیش‌نویس آماده می‌شوند و فقط بعد از تأیید نهایی به پنل ارسال می‌شوند.</p>
           </div>
         </div>
 
-        <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="نوع عملیات گروهی">
-          <button type="button" role="tab" id="tab-edit" aria-selected="true" focusgroupstart>ویرایش گروهی</button>
-          <button type="button" role="tab" id="tab-clone" aria-selected="false">ساخت کلون (کپی جدید)</button>
+        <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="عملیات گروهی">
+          <button type="button" role="tab" id="tab-edit" aria-selected="true" focusgroupstart data-i18n="tabEdit">ویرایش گروهی</button>
+          <button type="button" role="tab" id="tab-clone" aria-selected="false" data-i18n="tabClone">ساخت کلون (کپی جدید)</button>
         </div>
 
-        <!-- Minimal Edit Panel -->
+        <!-- Edit Panel -->
         <div id="panel-edit" role="tabpanel" aria-labelledby="tab-edit">
           <form id="bulk-edit-form" class="form-stack">
             <div class="three-col">
               <!-- Remark Group -->
               <div class="op-group">
-                <div class="op-group-title">
-                  <span>نام هاست (Remark)</span>
-                </div>
+                <div class="op-group-title"><span data-i18n="remarkGroup">نام هاست (Remark)</span></div>
                 <div class="field">
-                  <select id="edit-remark-mode" aria-label="حالت تغییر نام">
-                    <option value="keep">تغییر نده</option>
-                    <option value="replace">جایگزینی متن (Find ← Replace)</option>
-                    <option value="affix">افزودن پیشوند / پسوند</option>
+                  <select id="edit-remark-mode">
+                    <option value="keep" data-i18n="keep">تغییر نده</option>
+                    <option value="replace" data-i18n="remarkReplaceOpt">جایگزینی متن (Find ← Replace)</option>
+                    <option value="affix" data-i18n="remarkAffixOpt">افزودن پیشوند / پسوند</option>
                   </select>
                 </div>
                 <div class="two-col" id="edit-remark-replace-wrap" hidden>
                   <div class="field">
-                    <label for="edit-remark-find">پیدا کن</label>
+                    <label for="edit-remark-find" data-i18n="findLabel">پیدا کن</label>
                     <input type="text" id="edit-remark-find" class="ltr" placeholder="(tun2)"
                            autocorrect="off" autocapitalize="none" spellcheck="false">
                   </div>
                   <div class="field">
-                    <label for="edit-remark-replace">جایگزین</label>
+                    <label for="edit-remark-replace" data-i18n="replaceLabel">جایگزین</label>
                     <input type="text" id="edit-remark-replace" class="ltr" placeholder="(Server 2)"
                            autocorrect="off" autocapitalize="none" spellcheck="false">
                   </div>
                 </div>
                 <div class="two-col" id="edit-remark-affix-wrap" hidden>
                   <div class="field">
-                    <label for="edit-remark-prefix">پیشوند</label>
+                    <label for="edit-remark-prefix" data-i18n="prefixLabel">پیشوند</label>
                     <input type="text" id="edit-remark-prefix" class="ltr"
                            autocorrect="off" autocapitalize="none" spellcheck="false">
                   </div>
                   <div class="field">
-                    <label for="edit-remark-suffix">پسوند</label>
+                    <label for="edit-remark-suffix" data-i18n="suffixLabel">پسوند</label>
                     <input type="text" id="edit-remark-suffix" class="ltr"
                            autocorrect="off" autocapitalize="none" spellcheck="false">
                   </div>
@@ -1077,34 +1115,34 @@
               <!-- Address Group -->
               <div class="op-group">
                 <div class="op-group-title">
-                  <span>آدرس (Address)</span>
-                  <button type="button" class="tip-btn" interestfor="tip-address" popovertarget="tip-address" popovertargetaction="show" aria-label="راهنمای متغیرها و آدرس">؟</button>
-                  <div id="tip-address" popover="hint" class="tip-popover">
-                    می‌توانید دامنه، IP یا متغیرهایی مثل <code>{TUN1DOMAIN}</code> و <code>{SERVER_IP}</code> بگذارید. چند آدرس را با کاما جدا کنید.
+                  <span data-i18n="addressGroup">آدرس (Address)</span>
+                  <button type="button" class="tip-btn" interestfor="tip-address" popovertarget="tip-address" popovertargetaction="show" aria-label="راهنمای آدرس">؟</button>
+                  <div id="tip-address" popover="hint" class="tip-popover" data-i18n="tipAddress">
+                    می‌توانید دامنه، IP یا متغیرهایی مثل {TUN1DOMAIN} و {SERVER_IP} بگذارید. چند آدرس را با کاما جدا کنید.
                   </div>
                 </div>
                 <div class="field">
-                  <select id="edit-address-mode" aria-label="حالت تغییر آدرس">
-                    <option value="keep">تغییر نده</option>
-                    <option value="set">جایگزینی کل آدرس</option>
-                    <option value="replace_text">جایگزینی متن داخل آدرس</option>
-                    <option value="add">افزودن به لیست آدرس‌ها</option>
-                    <option value="remove">حذف از لیست آدرس‌ها</option>
+                  <select id="edit-address-mode">
+                    <option value="keep" data-i18n="keep">تغییر نده</option>
+                    <option value="set" data-i18n="addrSetOpt">جایگزینی کل آدرس</option>
+                    <option value="replace_text" data-i18n="addrRepOpt">جایگزینی متن داخل آدرس</option>
+                    <option value="add" data-i18n="addrAddOpt">افزودن به لیست آدرس‌ها</option>
+                    <option value="remove" data-i18n="addrRemOpt">حذف از لیست آدرس‌ها</option>
                   </select>
                 </div>
                 <div class="field" id="edit-address-val-wrap" hidden>
-                  <label for="edit-address-val">مقدار آدرس</label>
+                  <label for="edit-address-val" data-i18n="addrValLabel">مقدار آدرس</label>
                   <input type="text" id="edit-address-val" class="ltr" placeholder="{TUN1DOMAIN}"
                          autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
                 <div class="two-col" id="edit-address-rep-wrap" hidden>
                   <div class="field">
-                    <label for="edit-address-find">متن قبلی</label>
+                    <label for="edit-address-find" data-i18n="oldTextLabel">متن قبلی</label>
                     <input type="text" id="edit-address-find" class="ltr"
                            autocorrect="off" autocapitalize="none" spellcheck="false">
                   </div>
                   <div class="field">
-                    <label for="edit-address-replace">متن جدید</label>
+                    <label for="edit-address-replace" data-i18n="newTextLabel">متن جدید</label>
                     <input type="text" id="edit-address-replace" class="ltr"
                            autocorrect="off" autocapitalize="none" spellcheck="false">
                   </div>
@@ -1114,238 +1152,247 @@
               <!-- Port & Status Group -->
               <div class="op-group">
                 <div class="op-group-title">
-                  <span>پورت و وضعیت</span>
-                  <button type="button" class="tip-btn" interestfor="tip-port" popovertarget="tip-port" popovertargetaction="show" aria-label="راهنمای پورت و Inbound">؟</button>
-                  <div id="tip-port" popover="hint" class="tip-popover">
-                    گزینه <code>null</code> (⚙️) باعث می‌شود هاست پورت را خودکار از Inbound به ارث ببرد.
+                  <span data-i18n="portStatusGroup">پورت و وضعیت</span>
+                  <button type="button" class="tip-btn" interestfor="tip-port" popovertarget="tip-port" popovertargetaction="show" aria-label="راهنمای پورت">؟</button>
+                  <div id="tip-port" popover="hint" class="tip-popover" data-i18n="tipPort">
+                    گزینه null (⚙️) باعث می‌شود هاست پورت را خودکار از Inbound به ارث ببرد.
                   </div>
                 </div>
                 <div class="field">
-                  <select id="edit-port-mode" aria-label="حالت تغییر پورت">
-                    <option value="keep">پورت: تغییر نده</option>
-                    <option value="set">تنظیم پورت عددی</option>
-                    <option value="null">پیش‌فرض اینباند (null / ⚙️)</option>
+                  <select id="edit-port-mode">
+                    <option value="keep" data-i18n="portKeep">پورت: تغییر نده</option>
+                    <option value="set" data-i18n="portSet">تنظیم پورت عددی</option>
+                    <option value="null" data-i18n="portNull">پیش‌فرض اینباند (null / ⚙️)</option>
                   </select>
                 </div>
                 <div class="field" id="edit-port-val-wrap" hidden>
-                  <label for="edit-port-val">شماره پورت (1 تا 65535)</label>
+                  <label for="edit-port-val" data-i18n="portValLabel">شماره پورت (1 تا 65535)</label>
                   <input type="text" id="edit-port-val" class="ltr" inputmode="numeric" pattern="\d{1,5}">
                 </div>
                 <div class="field">
-                  <select id="edit-disabled" aria-label="تغییر وضعیت فعال بودن">
-                    <option value="keep">وضعیت: تغییر نده</option>
-                    <option value="false">فعال کن (Enable)</option>
-                    <option value="true">غیرفعال کن (Disable)</option>
+                  <select id="edit-disabled">
+                    <option value="keep" data-i18n="statusKeep">وضعیت: تغییر نده</option>
+                    <option value="false" data-i18n="statusEnable">فعال کن (Enable)</option>
+                    <option value="true" data-i18n="statusDisable">غیرفعال کن (Disable)</option>
                   </select>
                 </div>
               </div>
             </div>
 
             <details class="subtle-details">
-              <summary>تنظیمات پیشرفته (Inbound Tag، SNI، Host، Path، AllowInsecure)</summary>
+              <summary data-i18n="advancedEditSummary">تنظیمات پیشرفته (Inbound Tag، SNI، Host، Path، AllowInsecure)</summary>
               <div class="two-col">
                 <div class="field">
-                  <label for="edit-inbound-mode">تغییر Inbound Tag</label>
+                  <label for="edit-inbound-mode" data-i18n="inboundModeLabel">تغییر Inbound Tag</label>
                   <select id="edit-inbound-mode">
-                    <option value="keep">تغییر نده</option>
-                    <option value="set">تنظیم مقدار جدید</option>
-                    <option value="replace_text">جایگزینی متنی</option>
+                    <option value="keep" data-i18n="keep">تغییر نده</option>
+                    <option value="set" data-i18n="setNew">تنظیم مقدار جدید</option>
+                    <option value="replace_text" data-i18n="repText">جایگزینی متنی</option>
                   </select>
                 </div>
                 <div class="field" id="edit-inbound-val-wrap" hidden>
-                  <label for="edit-inbound-val">Inbound Tag جدید</label>
+                  <label for="edit-inbound-val" data-i18n="inboundNewLabel">Inbound Tag جدید</label>
                   <input type="text" id="edit-inbound-val" class="ltr"
                          autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
                 <div class="two-col" id="edit-inbound-rep-wrap" hidden>
                   <div class="field">
-                    <label for="edit-inbound-find">متن قبلی Inbound</label>
+                    <label for="edit-inbound-find" data-i18n="oldTextLabel">متن قبلی</label>
                     <input type="text" id="edit-inbound-find" class="ltr" autocorrect="off" autocapitalize="none" spellcheck="false">
                   </div>
                   <div class="field">
-                    <label for="edit-inbound-replace">متن جدید Inbound</label>
+                    <label for="edit-inbound-replace" data-i18n="newTextLabel">متن جدید</label>
                     <input type="text" id="edit-inbound-replace" class="ltr" autocorrect="off" autocapitalize="none" spellcheck="false">
                   </div>
                 </div>
                 <div class="field">
                   <label for="edit-allowinsecure">AllowInsecure</label>
                   <select id="edit-allowinsecure">
-                    <option value="keep">تغییر نده</option>
+                    <option value="keep" data-i18n="keep">تغییر نده</option>
                     <option value="true">True</option>
                     <option value="false">False</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="edit-sni-val">SNI جدید (با کاما جدا کنید)</label>
-                  <input type="text" id="edit-sni-val" class="ltr" placeholder="خالی = بدون تغییر"
+                  <label for="edit-sni-val" data-i18n="sniLabel">SNI جدید (با کاما جدا کنید)</label>
+                  <input type="text" id="edit-sni-val" class="ltr" data-i18n-placeholder="optionalEmpty" placeholder="خالی = بدون تغییر"
                          autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
                 <div class="field">
-                  <label for="edit-host-val">Host Header جدید (با کاما جدا کنید)</label>
-                  <input type="text" id="edit-host-val" class="ltr" placeholder="خالی = بدون تغییر"
+                  <label for="edit-host-val" data-i18n="hostHeaderLabel">Host Header جدید (با کاما جدا کنید)</label>
+                  <input type="text" id="edit-host-val" class="ltr" data-i18n-placeholder="optionalEmpty" placeholder="خالی = بدون تغییر"
                          autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
                 <div class="field">
-                  <label for="edit-path-val">Path جدید</label>
-                  <input type="text" id="edit-path-val" class="ltr" placeholder="خالی = بدون تغییر"
+                  <label for="edit-path-val" data-i18n="pathLabel">Path جدید</label>
+                  <input type="text" id="edit-path-val" class="ltr" data-i18n-placeholder="optionalEmpty" placeholder="خالی = بدون تغییر"
                          autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
               </div>
             </details>
 
             <div class="btn-group">
-              <button type="submit" class="primary" id="stage-edit-btn">اعمال در پیش‌نویس</button>
-              <button type="button" id="reset-edit-form-btn" class="ghost">پاک کردن فرم</button>
+              <button type="submit" class="primary" id="stage-edit-btn">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="stageEditBtn">اعمال در پیش‌نویس</span>
+              </button>
+              <button type="button" id="reset-edit-form-btn" class="ghost" data-i18n="resetFormBtn">پاک کردن فرم</button>
             </div>
           </form>
         </div>
 
-        <!-- Minimal Clone Panel -->
+        <!-- Clone Panel -->
         <div id="panel-clone" role="tabpanel" aria-labelledby="tab-clone" hidden>
           <form id="bulk-clone-form" class="form-stack">
             <div class="two-col">
               <div class="op-group">
                 <div class="field">
-                  <label for="clone-remark-suffix">پسوند نام کلون جدید (Suffix)</label>
+                  <label for="clone-remark-suffix" data-i18n="cloneSuffixLabel">پسوند نام کلون جدید (Suffix)</label>
                   <input type="text" id="clone-remark-suffix" class="ltr" placeholder=" (Server 2)"
                          autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
                 <div class="field">
-                  <label for="clone-address-mode">آدرس در کلون‌ها</label>
+                  <label for="clone-address-mode" data-i18n="cloneAddrModeLabel">آدرس در کلون‌ها</label>
                   <select id="clone-address-mode">
-                    <option value="set">تنظیم آدرس جدید</option>
-                    <option value="replace_text">جایگزینی متنی داخل آدرس</option>
-                    <option value="keep">مثل هاست اصلی بماند</option>
+                    <option value="set" data-i18n="cloneAddrSet">تنظیم آدرس جدید</option>
+                    <option value="replace_text" data-i18n="addrRepOpt">جایگزینی متن داخل آدرس</option>
+                    <option value="keep" data-i18n="keepLikeOrig">مثل هاست اصلی بماند</option>
                   </select>
                 </div>
               </div>
 
               <div class="op-group">
                 <div class="field" id="clone-address-val-wrap">
-                  <label for="clone-address-val">آدرس یا متغیر جدید</label>
+                  <label for="clone-address-val" data-i18n="cloneAddrValLabel">آدرس یا متغیر جدید</label>
                   <input type="text" id="clone-address-val" class="ltr" placeholder="{TUN2DOMAIN}"
                          autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
                 <div class="two-col" id="clone-address-rep-wrap" hidden>
                   <div class="field">
-                    <label for="clone-address-find">متن قبلی آدرس</label>
+                    <label for="clone-address-find" data-i18n="oldTextLabel">متن قبلی</label>
                     <input type="text" id="clone-address-find" class="ltr" autocorrect="off" autocapitalize="none" spellcheck="false">
                   </div>
                   <div class="field">
-                    <label for="clone-address-replace">متن جدید آدرس</label>
+                    <label for="clone-address-replace" data-i18n="newTextLabel">متن جدید</label>
                     <input type="text" id="clone-address-replace" class="ltr" autocorrect="off" autocapitalize="none" spellcheck="false">
                   </div>
                 </div>
                 <div class="field">
-                  <label for="clone-disabled">وضعیت اولیه کلون</label>
+                  <label for="clone-disabled" data-i18n="cloneStateLabel">وضعیت اولیه کلون</label>
                   <select id="clone-disabled">
-                    <option value="keep">مثل هاست اصلی</option>
-                    <option value="false">فعال (Enabled)</option>
-                    <option value="true">غیرفعال (Disabled)</option>
+                    <option value="keep" data-i18n="keepLikeOrig">مثل هاست اصلی</option>
+                    <option value="false" data-i18n="enabledOpt">فعال (Enabled)</option>
+                    <option value="true" data-i18n="disabledOpt">غیرفعال (Disabled)</option>
                   </select>
                 </div>
               </div>
             </div>
 
             <details class="subtle-details">
-              <summary>تنظیمات اختیاری کلون (جایگزینی متن نام، Inbound Tag، پورت)</summary>
+              <summary data-i18n="advancedCloneSummary">تنظیمات اختیاری کلون (جایگزینی متن نام، Inbound Tag، پورت)</summary>
               <div class="two-col">
                 <div class="field">
-                  <label for="clone-remark-find">پیدا کردن متن در نام (اختیاری)</label>
+                  <label for="clone-remark-find" data-i18n="findLabel">پیدا کن</label>
                   <input type="text" id="clone-remark-find" class="ltr" autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
                 <div class="field">
-                  <label for="clone-remark-replace">جایگزین در نام</label>
+                  <label for="clone-remark-replace" data-i18n="replaceLabel">جایگزین</label>
                   <input type="text" id="clone-remark-replace" class="ltr" autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
                 <div class="field">
-                  <label for="clone-remark-prefix">پیشوند نام (Prefix)</label>
+                  <label for="clone-remark-prefix" data-i18n="prefixLabel">پیشوند</label>
                   <input type="text" id="clone-remark-prefix" class="ltr" autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
                 <div class="field">
-                  <label for="clone-port">پورت جدید (خالی = مثل اصلی، یا null)</label>
-                  <input type="text" id="clone-port" class="ltr" inputmode="numeric" placeholder="خالی یا null">
+                  <label for="clone-port" data-i18n="clonePortLabel">پورت جدید (خالی یا null)</label>
+                  <input type="text" id="clone-port" class="ltr" inputmode="numeric" placeholder="null">
                 </div>
                 <div class="field">
-                  <label for="clone-inbound-find">متن قبلی Inbound</label>
+                  <label for="clone-inbound-find" data-i18n="oldInboundLabel">متن قبلی Inbound</label>
                   <input type="text" id="clone-inbound-find" class="ltr" autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
                 <div class="field">
-                  <label for="clone-inbound-replace">جایگزین Inbound</label>
+                  <label for="clone-inbound-replace" data-i18n="newInboundLabel">جایگزین Inbound</label>
                   <input type="text" id="clone-inbound-replace" class="ltr" autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
               </div>
             </details>
 
             <div class="btn-group">
-              <button type="submit" class="primary" id="stage-clone-btn">ساخت کلون در پیش‌نویس</button>
+              <button type="submit" class="primary" id="stage-clone-btn">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-i18n="stageCloneBtn">ساخت کلون در پیش‌نویس</span>
+              </button>
             </div>
           </form>
         </div>
       </section>
     </main>
 
-    <!-- Sticky Staging Bar (only appears when there are staged changes) -->
+    <!-- Floating Review & Save Bar -->
     <div class="staging-bar" id="staging-bar" hidden>
       <div class="btn-group">
-        <span class="pill edited" id="edited-count-pill">ویرایش‌شده: ۰</span>
-        <span class="pill new" id="new-count-pill">کلون جدید: ۰</span>
+        <span class="pill edited" id="edited-count-pill"></span>
+        <span class="pill new" id="new-count-pill"></span>
       </div>
       <div class="btn-group">
-        <button type="button" id="preview-diff-btn">پیش‌نمایش (Diff)</button>
-        <button type="button" id="export-changes-json-btn">خروجی JSON</button>
-        <button type="button" id="reset-all-btn" class="ghost">لغو همه</button>
-        <button type="button" class="primary" id="apply-panel-btn">ذخیره نهایی روی پنل</button>
+        <button type="button" id="preview-diff-btn" data-i18n="previewDiffBtn">پیش‌نمایش (Diff)</button>
+        <button type="button" id="export-changes-json-btn" data-i18n="exportJsonBtn">خروجی JSON</button>
+        <button type="button" id="reset-all-btn" class="ghost" data-i18n="resetAllBtn">لغو همه</button>
+        <button type="button" class="primary" id="apply-panel-btn">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span data-i18n="applyPanelBtn">ذخیره روی پنل</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Documentation & Field Reference Dialog -->
+  <!-- Documentation Dialog -->
   <dialog id="docs-dialog" closedby="any" aria-labelledby="docs-dialog-title">
     <div class="dialog-header">
-      <h2 id="docs-dialog-title">مستندات و راهنمای PasarGuard</h2>
-      <a class="external-link" href="https://pasarguard.github.io/fa/panel/host" target="_blank" rel="noopener noreferrer">داکیومنت رسمی پاسارگارد ↗</a>
+      <h2 id="docs-dialog-title" data-i18n="docsTitle">مستندات و راهنمای PasarGuard</h2>
+      <a id="official-docs-link" class="external-link" href="https://pasarguard.github.io/fa/panel/host" target="_blank" rel="noopener noreferrer" data-i18n="officialDocsLink">داکیومنت رسمی پاسارگارد ↗</a>
     </div>
 
-    <div class="tablist" role="tablist" aria-label="بخش‌های مستندات">
-      <button type="button" role="tab" id="docs-tab-guide" aria-selected="true">راهنمای سریع</button>
-      <button type="button" role="tab" id="docs-tab-fields" aria-selected="false">فیلدها و اولویت</button>
-      <button type="button" role="tab" id="docs-tab-vars" aria-selected="false">متغیرهای فرمت</button>
-      <button type="button" role="tab" id="docs-tab-errors" aria-selected="false">عیب‌یابی</button>
+    <div class="tablist" role="tablist" aria-label="Docs sections">
+      <button type="button" role="tab" id="docs-tab-guide" aria-selected="true" data-i18n="docsTabGuide">راهنمای سریع</button>
+      <button type="button" role="tab" id="docs-tab-fields" aria-selected="false" data-i18n="docsTabFields">فیلدها و اولویت</button>
+      <button type="button" role="tab" id="docs-tab-vars" aria-selected="false" data-i18n="docsTabVars">متغیرهای فرمت</button>
+      <button type="button" role="tab" id="docs-tab-errors" aria-selected="false" data-i18n="docsTabErrors">عیب‌یابی</button>
     </div>
 
     <div class="docs-body" style="margin-block-start:0.85rem;">
       <div id="docs-panel-guide" role="tabpanel" aria-labelledby="docs-tab-guide">
         <div class="docs-grid">
           <div class="docs-card">
-            <h3>حالت مستقیم (GitHub Pages)</h3>
-            <p>درخواست‌ها مستقیماً از مرورگر به پنل <code>https://</code> می‌روند و هیچ سروری در میان نیست.</p>
+            <h3 data-i18n="docDirectTitle">حالت مستقیم (GitHub Pages)</h3>
+            <p data-i18n="docDirectBody">درخواست‌ها مستقیماً از مرورگر به پنل HTTPS می‌روند و هیچ سروری در میان نیست.</p>
           </div>
           <div class="docs-card">
-            <h3>پروکسی لوکال (server.py)</h3>
-            <p>برای پنل‌های پشت کلودفلر یا CORS بسته، <code>python server.py</code> را روی سیستم خود اجرا کرده و <code>http://127.0.0.1:8787</code> را باز کنید.</p>
+            <h3 data-i18n="docProxyTitle">پروکسی لوکال (server.py)</h3>
+            <p data-i18n="docProxyBody">برای پنل‌های پشت کلودفلر یا CORS بسته، python server.py را روی سیستم اجرا و http://127.0.0.1:8787 را باز کنید.</p>
           </div>
           <div class="docs-card">
-            <h3>حالت JSON آفلاین</h3>
-            <p>خروجی <code>GET /api/hosts</code> را از Swagger پنل (<code>/docs</code>) اینجا وارد کنید و خروجی تغییرات را در <code>PUT /api/hosts</code> قرار دهید.</p>
+            <h3 data-i18n="docOfflineTitle">حالت JSON آفلاین</h3>
+            <p data-i18n="docOfflineBody">خروجی GET /api/hosts را از Swagger پنل (/docs) اینجا وارد و خروجی تغییرات را در PUT /api/hosts پیست کنید.</p>
           </div>
         </div>
       </div>
 
       <div id="docs-panel-fields" role="tabpanel" aria-labelledby="docs-tab-fields" hidden>
-        <p class="hint" style="margin-block-end:0.65rem;">
-          <strong>قانون اولویت:</strong> مقدار هاست همیشه مقدار Inbound را بازنویسی (Override) می‌کند. اگر فیلد خالی یا <code>null</code> باشد، از Inbound خوانده می‌شود.
+        <p class="hint" style="margin-block-end:0.65rem;" data-i18n="docPriorityNote">
+          قانون اولویت: مقدار تنظیم‌شده روی هاست همیشه مقدار Inbound را بازنویسی (Override) می‌کند. مقدار null یا خالی از Inbound خوانده می‌شود.
         </p>
         <div class="docs-table-wrap">
           <table class="docs-table">
-            <thead><tr><th>فیلد</th><th>توضیح</th></tr></thead>
+            <thead><tr><th data-i18n="docFieldCol">فیلد</th><th data-i18n="docDescCol">توضیح</th></tr></thead>
             <tbody>
-              <tr><td class="mono">remark</td><td>نام نمایشی در اشتراک کاربر (پشتیبانی از متغیرها).</td></tr>
-              <tr><td class="mono">inbound_tag</td><td>تگ inbound در هسته XRay (باید به گروه کاربر متصل باشد).</td></tr>
-              <tr><td class="mono">address</td><td>لیست IP یا دامنه (جداشده با کاما)؛ در هر درخواست یکی تصادفی انتخاب می‌شود.</td></tr>
-              <tr><td class="mono">port</td><td>عدد پورت یا <code>null</code> (ارث‌بری از Inbound).</td></tr>
-              <tr><td class="mono">is_disabled</td><td>با <code>true</code> هاست بدون حذف از ساب پنهان می‌شود.</td></tr>
-              <tr><td class="mono">priority</td><td>عدد کمتر = نمایش بالاتر در ساب. کلون‌ها خودکار افزایش می‌یابند.</td></tr>
+              <tr><td class="mono">remark</td><td data-i18n="docRemarkDesc">نام نمایشی در اشتراک کاربر (پشتیبانی از متغیرها).</td></tr>
+              <tr><td class="mono">inbound_tag</td><td data-i18n="docInboundDesc">تگ inbound در هسته XRay (باید به گروه کاربر متصل باشد).</td></tr>
+              <tr><td class="mono">address</td><td data-i18n="docAddrDesc">لیست IP یا دامنه (جداشده با کاما)؛ در هر درخواست یکی تصادفی انتخاب می‌شود.</td></tr>
+              <tr><td class="mono">port</td><td data-i18n="docPortDesc">عدد پورت یا null (ارث‌بری از Inbound).</td></tr>
+              <tr><td class="mono">is_disabled</td><td data-i18n="docDisableDesc">با true هاست بدون حذف از ساب پنهان می‌شود.</td></tr>
+              <tr><td class="mono">priority</td><td data-i18n="docPriDesc">عدد کمتر = نمایش بالاتر در ساب. کلون‌ها خودکار افزایش می‌یابند.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1354,16 +1401,16 @@
       <div id="docs-panel-vars" role="tabpanel" aria-labelledby="docs-tab-vars" hidden>
         <div class="docs-table-wrap">
           <table class="docs-table">
-            <thead><tr><th>متغیر</th><th>کاربرد</th><th>مثال</th></tr></thead>
+            <thead><tr><th data-i18n="docVarCol">متغیر</th><th data-i18n="docVarUsageCol">کاربرد</th><th data-i18n="docExampleCol">مثال</th></tr></thead>
             <tbody>
-              <tr><td class="mono">{SERVER_IP}</td><td>IPv4 سرور</td><td class="mono">1.2.3.4</td></tr>
-              <tr><td class="mono">{SERVER_IPV6}</td><td>IPv6 سرور</td><td class="mono">2001:db8::1</td></tr>
-              <tr><td class="mono">{USERNAME}</td><td>نام کاربری</td><td class="mono">ali_vpn</td></tr>
-              <tr><td class="mono">{PROTOCOL}</td><td>پروتکل</td><td class="mono">vless</td></tr>
-              <tr><td class="mono">{TRANSPORT}</td><td>ترنسپورت شبکه</td><td class="mono">ws / grpc</td></tr>
-              <tr><td class="mono">{DATA_LEFT}</td><td>حجم باقیمانده</td><td class="mono">42.5 GB</td></tr>
-              <tr><td class="mono">{JALALI_EXPIRE_DATE}</td><td>تاریخ انقضای شمسی</td><td class="mono">1405-09-20</td></tr>
-              <tr><td class="mono">{STATUS_EMOJI}</td><td>ایموجی وضعیت کاربر</td><td class="mono">✅ ⌛️ 🪫 ❌</td></tr>
+              <tr><td class="mono">{SERVER_IP}</td><td data-i18n="varIp">IPv4 عمومی سرور</td><td class="mono">1.2.3.4</td></tr>
+              <tr><td class="mono">{SERVER_IPV6}</td><td data-i18n="varIpv6">IPv6 عمومی سرور</td><td class="mono">2001:db8::1</td></tr>
+              <tr><td class="mono">{USERNAME}</td><td data-i18n="varUser">نام کاربری</td><td class="mono">ali_vpn</td></tr>
+              <tr><td class="mono">{PROTOCOL}</td><td data-i18n="varProto">پروتکل کانفیگ</td><td class="mono">vless</td></tr>
+              <tr><td class="mono">{TRANSPORT}</td><td data-i18n="varTrans">نوع ترنسپورت شبکه</td><td class="mono">ws / grpc</td></tr>
+              <tr><td class="mono">{DATA_LEFT}</td><td data-i18n="varLeft">حجم باقیمانده</td><td class="mono">42.5 GB</td></tr>
+              <tr><td class="mono">{JALALI_EXPIRE_DATE}</td><td data-i18n="varJalali">تاریخ انقضای شمسی</td><td class="mono">1405-09-20</td></tr>
+              <tr><td class="mono">{STATUS_EMOJI}</td><td data-i18n="varEmoji">ایموجی وضعیت کاربر</td><td class="mono">✅ ⌛️ 🪫 ❌</td></tr>
             </tbody>
           </table>
         </div>
@@ -1372,82 +1419,713 @@
       <div id="docs-panel-errors" role="tabpanel" aria-labelledby="docs-tab-errors" hidden>
         <div class="docs-grid">
           <div class="docs-card">
-            <h3>CORS یا Mixed Content</h3>
-            <p>در آدرس HTTPS پنل هم باید HTTPS باشد. در صورت محدودیت CORS از <code>python server.py</code> یا JSON آفلاین استفاده کنید.</p>
+            <h3>CORS / Mixed Content</h3>
+            <p data-i18n="errCors">در صفحه HTTPS پنل هم باید HTTPS باشد. در صورت محدودیت CORS از python server.py یا JSON آفلاین استفاده کنید.</p>
           </div>
           <div class="docs-card">
-            <h3>Cloudflare error code: 1010</h3>
-            <p>بررسی مرورگر کلودفلر است؛ با پروکسی لوکال <code>server.py</code> یا اتصال مستقیم مرورگر حل می‌شود.</p>
+            <h3>Cloudflare error 1010</h3>
+            <p data-i18n="errCf">بررسی مرورگر کلودفلر است؛ با اتصال مستقیم مرورگر یا server.py رفع می‌شود.</p>
           </div>
           <div class="docs-card">
-            <h3>401 Could not validate credentials</h3>
-            <p>کلیدهای <code>pg_key_...</code> با هدر <code>X-Api-Key</code> ارسال می‌شوند (تشخیص خودکار در تب «توکن»).</p>
+            <h3>401 Invalid Credentials</h3>
+            <p data-i18n="errAuth">کلیدهای pg_key_... با هدر X-Api-Key ارسال می‌شوند و به‌طور خودکار تشخیص داده می‌شوند.</p>
           </div>
         </div>
       </div>
     </div>
 
     <form method="dialog" class="dialog-actions">
-      <button value="close" class="primary" autofocus>بستن</button>
+      <button value="close" class="primary" autofocus data-i18n="closeBtn">بستن</button>
     </form>
   </dialog>
 
   <!-- Diff Preview Dialog -->
   <dialog id="diff-dialog" closedby="any" aria-labelledby="diff-dialog-title">
     <div class="dialog-header">
-      <h2 id="diff-dialog-title">پیش‌نمایش تغییرات</h2>
+      <h2 id="diff-dialog-title" data-i18n="diffTitle">پیش‌نمایش تغییرات</h2>
     </div>
     <p id="diff-dialog-summary" style="color:var(--muted); font-size:0.86rem; margin-block-end:0.75rem;"></p>
     <div class="diff-list" id="diff-list"></div>
     <form method="dialog" class="dialog-actions">
-      <button value="close" autofocus>بستن</button>
-      <button value="apply" class="primary">تأیید و ارسال به پنل</button>
+      <button value="close" autofocus data-i18n="closeBtn">بستن</button>
+      <button value="apply" class="primary" data-i18n="confirmApplyBtn">تأیید و ارسال به پنل</button>
     </form>
   </dialog>
 
   <!-- JSON Import / Export Offline Dialog -->
   <dialog id="json-dialog" closedby="any" aria-labelledby="json-dialog-title">
     <div class="dialog-header">
-      <h2 id="json-dialog-title">ورود و خروجی JSON (آفلاین / Swagger)</h2>
+      <h2 id="json-dialog-title" data-i18n="jsonTitle">ورود و خروجی JSON (آفلاین / Swagger)</h2>
     </div>
-    <p class="hint" style="margin-block-end:0.65rem;">
-      خروجی <code>GET /api/hosts</code> را از Swagger پنل (<code>/docs</code>) اینجا بگذارید یا خروجی تغییرات را برای <code>PUT /api/hosts</code> بردارید.
+    <p class="hint" style="margin-block-end:0.65rem;" data-i18n="jsonHint">
+      خروجی GET /api/hosts را از Swagger پنل (/docs) اینجا بگذارید یا خروجی تغییرات را برای PUT /api/hosts بردارید.
     </p>
     <div class="field">
-      <label for="json-import-file">یا انتخاب فایل JSON:</label>
+      <label for="json-import-file" data-i18n="jsonFileLabel">یا انتخاب فایل JSON:</label>
       <input type="file" id="json-import-file" accept=".json,application/json">
     </div>
     <div class="field" style="margin-block-start:0.65rem;">
-      <label for="json-io-textarea">محتوای JSON:</label>
+      <label for="json-io-textarea" data-i18n="jsonAreaLabel">محتوای JSON:</label>
       <textarea id="json-io-textarea" class="ltr" placeholder='[{"id": 1, "remark": "...", ...}]'
                 autocorrect="off" autocapitalize="none" spellcheck="false"></textarea>
     </div>
     <div class="btn-group" style="margin-block-start:0.75rem;">
-      <button type="button" class="primary" id="json-load-btn">بارگذاری در جدول</button>
-      <button type="button" id="json-fill-changes-btn">نمایش تغییرات آماده</button>
-      <button type="button" id="json-copy-btn">کپی متن</button>
-      <button type="button" id="json-download-btn">دانلود فایل</button>
+      <button type="button" class="primary" id="json-load-btn" data-i18n="jsonLoadBtn">بارگذاری در جدول</button>
+      <button type="button" id="json-fill-changes-btn" data-i18n="jsonFillBtn">نمایش تغییرات آماده</button>
+      <button type="button" id="json-copy-btn" data-i18n="jsonCopyBtn">کپی متن</button>
+      <button type="button" id="json-download-btn" data-i18n="jsonDownloadBtn">دانلود فایل</button>
     </div>
     <form method="dialog" class="dialog-actions">
-      <button value="close" autofocus>بستن</button>
+      <button value="close" autofocus data-i18n="closeBtn">بستن</button>
     </form>
   </dialog>
 
   <!-- Destructive Bulk Delete Confirmation Dialog -->
   <dialog id="delete-dialog" aria-labelledby="delete-dialog-title">
     <div class="dialog-header">
-      <h2 id="delete-dialog-title" style="color:var(--danger);">تأیید حذف گروهی</h2>
+      <h2 id="delete-dialog-title" style="color:var(--danger);" data-i18n="deleteTitle">تأیید حذف گروهی</h2>
     </div>
     <p id="delete-dialog-desc" style="font-size:0.9rem;"></p>
     <form method="dialog" class="dialog-actions">
-      <button value="cancel" autofocus>انصراف</button>
-      <button value="delete" class="danger">بله، حذف شود</button>
+      <button value="cancel" autofocus data-i18n="cancelBtn">انصراف</button>
+      <button value="delete" class="danger" data-i18n="confirmDeleteBtn">بله، حذف شود</button>
     </form>
   </dialog>
 
   <script>
     (() => {
       'use strict';
+
+      // ---------- Tri-lingual I18N (fa / en / ru) ----------
+      const I18N = {
+        fa: {
+          dir: 'rtl',
+          docsUrl: 'https://pasarguard.github.io/fa/panel/host',
+          langAria: 'انتخاب زبان',
+          themeAria: 'تغییر تم روشن و تیره',
+          brandSubtitle: 'مدیریت گروهی و کلون امن هاست‌ها',
+          navDocs: 'راهنما',
+          navBackup: 'بکاپ',
+          navReload: 'بروزرسانی',
+          switchPanel: 'تغییر پنل',
+          offlineLabel: 'حالت آفلاین JSON',
+          connectTitle: 'اتصال به پنل پاسارگارد',
+          connectSubtitle: 'آدرس پنل و مشخصات ورود را وارد کنید.',
+          tipConnect: 'اطلاعات ورود فقط در حافظه مرورگر می‌مانند. اگر پنل CORS بسته دارد، از Swagger دکمه «ورود با JSON» یا پروکسی لوکال server.py استفاده کنید.',
+          authPassword: 'نام کاربری و رمز',
+          authToken: 'توکن یا pg_key_',
+          panelUrlLabel: 'آدرس پنل',
+          usernameLabel: 'نام کاربری',
+          passwordLabel: 'رمز عبور',
+          showBtn: 'نمایش',
+          hideBtn: 'مخفی',
+          tokenLabel: 'Bearer Token یا API Key (pg_key_...)',
+          advancedConnSummary: 'تنظیمات پیشرفته (پروکسی لوکال / SSL)',
+          transportLabel: 'حالت ارسال درخواست',
+          transportAuto: 'خودکار (تشخیص server.py / مستقیم)',
+          transportDirect: 'مستقیم از مرورگر',
+          transportProxy: 'پروکسی لوکال (server.py)',
+          insecureSslLabel: 'نادیده گرفتن خطای SSL (فقط در پروکسی لوکال)',
+          connectBtn: 'اتصال و دریافت هاست‌ها',
+          orText: 'یا',
+          offlineSwaggerBtn: 'ورود با JSON (آفلاین / Swagger)',
+          hostsListTitle: 'هاست‌های پنل',
+          hostsListSubtitle: 'ردیف‌های دلخواه را انتخاب کنید و در کادر پایین تغییر یا کلون بسازید.',
+          bulkDeleteBtn: 'حذف',
+          searchPlaceholder: 'جستجو در نام، آدرس، SNI یا Inbound...',
+          allInbounds: 'همه Inboundها',
+          filterAll: 'همه وضعیت‌ها',
+          filterEnabled: 'فقط فعال',
+          filterDisabled: 'فقط غیرفعال',
+          filterChanged: 'تغییریافته / جدید',
+          clearFiltersBtn: 'پاک کردن',
+          selectAllBtn: 'انتخاب همه',
+          clearSelBtn: 'لغو انتخاب',
+          invertSelBtn: 'معکوس',
+          colorLegend: 'زرد = ویرایش پیش‌نویس · سبز = کلون جدید',
+          tableCaption: 'لیست هاست‌های بارگذاری‌شده',
+          colSelect: 'انتخاب',
+          colStatus: 'وضعیت',
+          colRemark: 'نام (Remark)',
+          colAddress: 'آدرس (Address)',
+          colPort: 'پورت',
+          colPriority: 'اولویت',
+          colActions: 'عملیات',
+          bulkTitle: 'تغییر یا کلون دسته‌جمعی',
+          bulkSubtitle: 'تغییرات ابتدا در پیش‌نویس آماده می‌شوند و فقط بعد از تأیید نهایی به پنل ارسال می‌شوند.',
+          tabEdit: 'ویرایش گروهی',
+          tabClone: 'ساخت کلون (کپی جدید)',
+          remarkGroup: 'نام هاست (Remark)',
+          keep: 'تغییر نده',
+          remarkReplaceOpt: 'جایگزینی متن (Find ← Replace)',
+          remarkAffixOpt: 'افزودن پیشوند / پسوند',
+          findLabel: 'پیدا کن',
+          replaceLabel: 'جایگزین',
+          prefixLabel: 'پیشوند',
+          suffixLabel: 'پسوند',
+          addressGroup: 'آدرس (Address)',
+          tipAddress: 'می‌توانید دامنه، IP یا متغیرهایی مثل {TUN1DOMAIN} و {SERVER_IP} بگذارید. چند آدرس را با کاما جدا کنید.',
+          addrSetOpt: 'جایگزینی کل آدرس',
+          addrRepOpt: 'جایگزینی متن داخل آدرس',
+          addrAddOpt: 'افزودن به لیست آدرس‌ها',
+          addrRemOpt: 'حذف از لیست آدرس‌ها',
+          addrValLabel: 'مقدار آدرس',
+          oldTextLabel: 'متن قبلی',
+          newTextLabel: 'متن جدید',
+          portStatusGroup: 'پورت و وضعیت',
+          tipPort: 'گزینه null (⚙️) باعث می‌شود هاست پورت را خودکار از Inbound به ارث ببرد.',
+          portKeep: 'پورت: تغییر نده',
+          portSet: 'تنظیم پورت عددی',
+          portNull: 'پیش‌فرض اینباند (null / ⚙️)',
+          portValLabel: 'شماره پورت (1 تا 65535)',
+          statusKeep: 'وضعیت: تغییر نده',
+          statusEnable: 'فعال کن (Enable)',
+          statusDisable: 'غیرفعال کن (Disable)',
+          advancedEditSummary: 'تنظیمات پیشرفته (Inbound Tag، SNI، Host، Path، AllowInsecure)',
+          inboundModeLabel: 'تغییر Inbound Tag',
+          setNew: 'تنظیم مقدار جدید',
+          repText: 'جایگزینی متنی',
+          inboundNewLabel: 'Inbound Tag جدید',
+          sniLabel: 'SNI جدید (با کاما جدا کنید)',
+          hostHeaderLabel: 'Host Header جدید (با کاما جدا کنید)',
+          pathLabel: 'Path جدید',
+          optionalEmpty: 'خالی = بدون تغییر',
+          stageEditBtn: 'اعمال در پیش‌نویس',
+          resetFormBtn: 'پاک کردن فرم',
+          cloneSuffixLabel: 'پسوند نام کلون جدید (Suffix)',
+          cloneAddrModeLabel: 'آدرس در کلون‌ها',
+          cloneAddrSet: 'تنظیم آدرس جدید',
+          keepLikeOrig: 'مثل هاست اصلی',
+          cloneAddrValLabel: 'آدرس یا متغیر جدید',
+          cloneStateLabel: 'وضعیت اولیه کلون',
+          enabledOpt: 'فعال (Enabled)',
+          disabledOpt: 'غیرفعال (Disabled)',
+          advancedCloneSummary: 'تنظیمات اختیاری کلون (جایگزینی متن نام، Inbound Tag، پورت)',
+          clonePortLabel: 'پورت جدید (خالی یا null)',
+          oldInboundLabel: 'متن قبلی Inbound',
+          newInboundLabel: 'جایگزین Inbound',
+          stageCloneBtn: 'ساخت کلون در پیش‌نویس',
+          previewDiffBtn: 'پیش‌نمایش (Diff)',
+          exportJsonBtn: 'خروجی JSON',
+          resetAllBtn: 'لغو همه',
+          applyPanelBtn: 'ذخیره روی پنل',
+          docsTitle: 'مستندات و راهنمای PasarGuard',
+          officialDocsLink: 'داکیومنت رسمی پاسارگارد ↗',
+          docsTabGuide: 'راهنمای سریع',
+          docsTabFields: 'فیلدها و اولویت',
+          docsTabVars: 'متغیرهای فرمت',
+          docsTabErrors: 'عیب‌یابی',
+          docDirectTitle: 'حالت مستقیم (GitHub Pages)',
+          docDirectBody: 'درخواست‌ها مستقیماً از مرورگر به پنل HTTPS می‌روند و هیچ سروری در میان نیست.',
+          docProxyTitle: 'پروکسی لوکال (server.py)',
+          docProxyBody: 'برای پنل‌های پشت کلودفلر یا CORS بسته، python server.py را روی سیستم اجرا و http://127.0.0.1:8787 را باز کنید.',
+          docOfflineTitle: 'حالت JSON آفلاین',
+          docOfflineBody: 'خروجی GET /api/hosts را از Swagger پنل (/docs) اینجا وارد و خروجی تغییرات را در PUT /api/hosts پیست کنید.',
+          docPriorityNote: 'قانون اولویت: مقدار هاست همیشه Inbound را بازنویسی می‌کند. مقدار null یا خالی از Inbound خوانده می‌شود.',
+          docFieldCol: 'فیلد',
+          docDescCol: 'توضیح',
+          docRemarkDesc: 'نام نمایشی در اشتراک کاربر (پشتیبانی از متغیرها).',
+          docInboundDesc: 'تگ inbound در هسته XRay (باید به گروه کاربر متصل باشد).',
+          docAddrDesc: 'لیست IP یا دامنه (جداشده با کاما)؛ در هر درخواست یکی تصادفی انتخاب می‌شود.',
+          docPortDesc: 'عدد پورت یا null (ارث‌بری از Inbound).',
+          docDisableDesc: 'با true هاست بدون حذف از ساب پنهان می‌شود.',
+          docPriDesc: 'عدد کمتر = نمایش بالاتر در ساب. کلون‌ها خودکار افزایش می‌یابند.',
+          docVarCol: 'متغیر',
+          docVarUsageCol: 'کاربرد',
+          docExampleCol: 'مثال',
+          varIp: 'IPv4 عمومی سرور',
+          varIpv6: 'IPv6 عمومی سرور',
+          varUser: 'نام کاربری',
+          varProto: 'پروتکل کانفیگ',
+          varTrans: 'نوع ترنسپورت شبکه',
+          varLeft: 'حجم باقیمانده',
+          varJalali: 'تاریخ انقضای شمسی',
+          varEmoji: 'ایموجی وضعیت کاربر',
+          errCors: 'در صفحه HTTPS پنل هم باید HTTPS باشد. در صورت محدودیت CORS از python server.py یا JSON آفلاین استفاده کنید.',
+          errCf: 'بررسی مرورگر کلودفلر است؛ با اتصال مستقیم مرورگر یا server.py رفع می‌شود.',
+          errAuth: 'کلیدهای pg_key_... با هدر X-Api-Key ارسال می‌شوند و به‌طور خودکار تشخیص داده می‌شوند.',
+          closeBtn: 'بستن',
+          diffTitle: 'پیش‌نمایش تغییرات',
+          confirmApplyBtn: 'تأیید و ارسال به پنل',
+          jsonTitle: 'ورود و خروجی JSON (آفلاین / Swagger)',
+          jsonHint: 'خروجی GET /api/hosts را از Swagger پنل (/docs) اینجا بگذارید یا خروجی تغییرات را برای PUT /api/hosts بردارید.',
+          jsonFileLabel: 'یا انتخاب فایل JSON:',
+          jsonAreaLabel: 'محتوای JSON:',
+          jsonLoadBtn: 'بارگذاری در جدول',
+          jsonFillBtn: 'نمایش تغییرات آماده',
+          jsonCopyBtn: 'کپی متن',
+          jsonDownloadBtn: 'دانلود فایل',
+          deleteTitle: 'تأیید حذف گروهی',
+          cancelBtn: 'انصراف',
+          confirmDeleteBtn: 'بله، حذف شود',
+          selectedCount: (n) => `انتخاب‌شده: ${n}`,
+          editedCount: (n) => `ویرایش‌شده: ${n}`,
+          newCount: (n) => `کلون جدید: ${n}`,
+          hostCountSummary: (total, shown) => `${total} هاست (${shown} نمایش‌داده‌شده)`,
+          noFilterMatch: 'موردی مطابق فیلتر پیدا نشد.',
+          badgeEnabled: 'فعال',
+          badgeDisabled: 'غیرفعال',
+          badgeClone: 'کلون',
+          badgeEdited: 'ویرایش',
+          rowDeleteClone: 'حذف کلون',
+          rowRevert: 'برگشت',
+          msgFetching: 'در حال دریافت لیست هاست‌ها...',
+          msgLoaded: (n) => `${n} هاست با موفقیت بارگذاری شد.`,
+          msgInvalidUrl: 'آدرس پنل معتبر نیست.',
+          msgMissingToken: 'لطفاً توکن یا API Key را وارد کنید.',
+          msgMissingCreds: 'نام کاربری و رمز عبور الزامی است.',
+          msgAuth: 'در حال احراز هویت...',
+          msgNoTokenResp: 'توکن از سرور دریافت نشد.',
+          msgErrPrefix: (m) => `خطا: ${m}`,
+          msgReloadErr: (m) => `خطا در بارگذاری مجدد: ${m}`,
+          msgBackupDone: 'فایل بکاپ JSON دانلود شد.',
+          msgJsonLoaded: (n) => `${n} هاست از JSON بارگذاری شد.`,
+          msgJsonErr: (m) => `خطا در خواندن JSON: ${m}`,
+          msgCopied: 'محتوای JSON کپی شد.',
+          msgSelectCopy: 'متن انتخاب شد؛ با Ctrl+C کپی کنید.',
+          msgInvalidJson: 'متن داخل کادر JSON معتبر نیست.',
+          msgSelectFirst: 'ابتدا از جدول بالا حداقل یک هاست را تیک بزنید.',
+          msgBadPort: 'شماره پورت باید بین ۱ تا ۶۵۵۳۵ باشد.',
+          msgStagedEdit: (n) => `${n} هاست در پیش‌نویس ویرایش شد.`,
+          msgBadClonePort: 'پورت کلون باید بین ۱ تا ۶۵۵۳۵ یا null باشد.',
+          msgStagedClone: (n) => `${n} کلون جدید به پیش‌نویس اضافه شد.`,
+          msgResetAll: 'تمام تغییرات پیش‌نویس لغو شد.',
+          diffSummary: (m, c) => `${m} هاست ویرایش‌شده و ${c} کلون جدید آماده ارسال به PUT /api/hosts است.`,
+          diffEditTitle: (id, r) => `[ویرایش ID ${id}] ${r}`,
+          diffCloneTitle: (r) => `[کلون جدید] ${r}`,
+          diffField: (f) => `فیلد ${f}:`,
+          msgNoChanges: 'تغییری برای ارسال وجود ندارد.',
+          msgSaving: (n) => `در حال ارسال ${n} هاست به پنل...`,
+          msgSaved: (n) => `موفق! ${n} هاست روی پنل ذخیره شد.`,
+          msgSaveErr: (m) => `خطا هنگام ذخیره: ${m}`,
+          deletePrompt: (e, c) => `آیا مطمئنید می‌خواهید ${e} هاست از پنل و ${c} کلون پیش‌نویس را حذف کنید؟`,
+          msgDeleting: (n) => `در حال حذف ${n} هاست...`,
+          msgDeleted: 'حذف گروهی انجام شد.',
+          msgDeleteErr: (m) => `خطا در حذف گروهی: ${m}`,
+          msgHttpsMixed: 'روی نسخه HTTPS مرورگر اجازه اتصال به آدرس http:// را نمی‌دهد. از https:// پنل یا server.py استفاده کنید.',
+          msgCorsBlocked: 'اتصال مستقیم مرورگر مسدود شد (CORS یا SSL). از دکمه «JSON آفلاین» یا server.py استفاده کنید.',
+          msgArrayErr: 'داده هاست‌ها باید یک آرایه JSON معتبر باشد.',
+          msgUnknownErr: 'خطای نامشخص از سرور',
+        },
+        en: {
+          dir: 'ltr',
+          docsUrl: 'https://pasarguard.github.io/en/panel/host',
+          langAria: 'Select language',
+          themeAria: 'Toggle light and dark theme',
+          brandSubtitle: 'Safe browser bulk host editor & cloner',
+          navDocs: 'Docs',
+          navBackup: 'Backup',
+          navReload: 'Reload',
+          switchPanel: 'Switch Panel',
+          offlineLabel: 'Offline JSON Mode',
+          connectTitle: 'Connect to PasarGuard',
+          connectSubtitle: 'Enter your panel URL and credentials. Nothing leaves your browser.',
+          tipConnect: 'Credentials stay in browser memory. If your panel blocks CORS, use "Import JSON" from Swagger (/docs) or run server.py locally.',
+          authPassword: 'Username & Password',
+          authToken: 'Token / pg_key_',
+          panelUrlLabel: 'Panel URL',
+          usernameLabel: 'Admin Username',
+          passwordLabel: 'Password',
+          showBtn: 'Show',
+          hideBtn: 'Hide',
+          tokenLabel: 'Bearer Token or API Key (pg_key_...)',
+          advancedConnSummary: 'Advanced (Local Proxy / SSL)',
+          transportLabel: 'Transport Mode',
+          transportAuto: 'Auto (Detect server.py / Direct)',
+          transportDirect: 'Direct Browser Fetch',
+          transportProxy: 'Local Proxy (server.py)',
+          insecureSslLabel: 'Ignore SSL verification errors (local proxy only)',
+          connectBtn: 'Connect & Load Hosts',
+          orText: 'OR',
+          offlineSwaggerBtn: 'Import JSON (Offline / Swagger)',
+          hostsListTitle: 'Panel Hosts',
+          hostsListSubtitle: 'Select rows below to batch edit or clone in the form underneath.',
+          bulkDeleteBtn: 'Delete',
+          searchPlaceholder: 'Search remark, address, SNI, or inbound...',
+          allInbounds: 'All Inbounds',
+          filterAll: 'All Statuses',
+          filterEnabled: 'Enabled only',
+          filterDisabled: 'Disabled only',
+          filterChanged: 'Modified / New',
+          clearFiltersBtn: 'Clear',
+          selectAllBtn: 'Select All',
+          clearSelBtn: 'Deselect',
+          invertSelBtn: 'Invert',
+          colorLegend: 'Amber = Staged Edit · Green = New Clone',
+          tableCaption: 'Loaded Hosts Inventory',
+          colSelect: 'Select',
+          colStatus: 'Status',
+          colRemark: 'Remark',
+          colAddress: 'Address',
+          colPort: 'Port',
+          colPriority: 'Priority',
+          colActions: 'Actions',
+          bulkTitle: 'Bulk Edit or Clone',
+          bulkSubtitle: 'Changes are staged locally first and only written when you confirm.',
+          tabEdit: 'Bulk Edit',
+          tabClone: 'Bulk Clone',
+          remarkGroup: 'Host Remark',
+          keep: 'No change',
+          remarkReplaceOpt: 'Find & Replace text',
+          remarkAffixOpt: 'Add Prefix / Suffix',
+          findLabel: 'Find',
+          replaceLabel: 'Replace',
+          prefixLabel: 'Prefix',
+          suffixLabel: 'Suffix',
+          addressGroup: 'Address',
+          tipAddress: 'Use IPs, domains, or variables like {TUN1DOMAIN} and {SERVER_IP}. Separate multiple entries with commas.',
+          addrSetOpt: 'Replace full address list',
+          addrRepOpt: 'Replace text inside address',
+          addrAddOpt: 'Append to address list',
+          addrRemOpt: 'Remove from address list',
+          addrValLabel: 'Address value',
+          oldTextLabel: 'Find text',
+          newTextLabel: 'New text',
+          portStatusGroup: 'Port & Status',
+          tipPort: 'Setting port to null (⚙️) inherits the port automatically from the inbound.',
+          portKeep: 'Port: No change',
+          portSet: 'Set numeric port',
+          portNull: 'Inbound default (null / ⚙️)',
+          portValLabel: 'Port (1–65535)',
+          statusKeep: 'Status: No change',
+          statusEnable: 'Enable',
+          statusDisable: 'Disable',
+          advancedEditSummary: 'Advanced fields (Inbound Tag, SNI, Host, Path, AllowInsecure)',
+          inboundModeLabel: 'Change Inbound Tag',
+          setNew: 'Set new value',
+          repText: 'Replace text',
+          inboundNewLabel: 'New Inbound Tag',
+          sniLabel: 'New SNI (comma-separated)',
+          hostHeaderLabel: 'New Host Header (comma-separated)',
+          pathLabel: 'New Path',
+          optionalEmpty: 'Empty = keep unchanged',
+          stageEditBtn: 'Apply to Draft',
+          resetFormBtn: 'Reset Form',
+          cloneSuffixLabel: 'Clone Remark Suffix',
+          cloneAddrModeLabel: 'Clone Address Mode',
+          cloneAddrSet: 'Set new address',
+          keepLikeOrig: 'Keep like original',
+          cloneAddrValLabel: 'New Address or Variable',
+          cloneStateLabel: 'Initial Clone State',
+          enabledOpt: 'Enabled',
+          disabledOpt: 'Disabled',
+          advancedCloneSummary: 'Optional clone overrides (Remark replace, Inbound Tag, Port)',
+          clonePortLabel: 'New Port (empty or null)',
+          oldInboundLabel: 'Find Inbound text',
+          newInboundLabel: 'Replace Inbound text',
+          stageCloneBtn: 'Stage Clones',
+          previewDiffBtn: 'Preview Diff',
+          exportJsonBtn: 'Export JSON',
+          resetAllBtn: 'Discard All',
+          applyPanelBtn: 'Save to Panel',
+          docsTitle: 'PasarGuard Docs & Quick Reference',
+          officialDocsLink: 'Official PasarGuard Docs ↗',
+          docsTabGuide: 'Quick Guide',
+          docsTabFields: 'Fields & Precedence',
+          docsTabVars: 'Format Variables',
+          docsTabErrors: 'Troubleshooting',
+          docDirectTitle: 'Direct Browser Mode (GitHub Pages)',
+          docDirectBody: 'Requests go straight from your browser to your HTTPS panel with zero intermediate backend.',
+          docProxyTitle: 'Local Proxy (server.py)',
+          docProxyBody: 'For panels behind Cloudflare 1010 or strict CORS, run python server.py locally and open http://127.0.0.1:8787.',
+          docOfflineTitle: 'Offline JSON Mode',
+          docOfflineBody: 'Paste GET /api/hosts output from your panel Swagger UI (/docs), edit here, then copy changes back to PUT /api/hosts.',
+          docPriorityNote: 'Override order: Host values override Inbound defaults. Empty or null values fall back to the Inbound.',
+          docFieldCol: 'Field',
+          docDescCol: 'Description',
+          docRemarkDesc: 'Display name shown in user subscriptions (supports format variables).',
+          docInboundDesc: 'XRay core inbound tag (must belong to the user group).',
+          docAddrDesc: 'Comma-separated domains/IPs; one is picked at random per subscription fetch.',
+          docPortDesc: 'Numeric port or null to inherit from Inbound.',
+          docDisableDesc: 'When true, temporarily hides the host from subscriptions.',
+          docPriDesc: 'Lower number renders higher in subscriptions. Clones auto-increment priority.',
+          docVarCol: 'Variable',
+          docVarUsageCol: 'Meaning',
+          docExampleCol: 'Example',
+          varIp: 'Server public IPv4',
+          varIpv6: 'Server public IPv6',
+          varUser: 'Subscription username',
+          varProto: 'Protocol name',
+          varTrans: 'Network transport',
+          varLeft: 'Remaining traffic',
+          varJalali: 'Jalali expiration date',
+          varEmoji: 'User status emoji',
+          errCors: 'GitHub Pages requires an HTTPS panel with CORS enabled. Otherwise run python server.py or use Offline JSON.',
+          errCf: 'Cloudflare Bot/Browser Integrity Check triggered. Solved by direct browser mode or local server.py.',
+          errAuth: 'PasarGuard pg_key_... API keys require the X-Api-Key header (handled automatically here).',
+          closeBtn: 'Close',
+          diffTitle: 'Preview Staged Changes',
+          confirmApplyBtn: 'Confirm & Save to Panel',
+          jsonTitle: 'JSON Import / Export (Offline / Swagger)',
+          jsonHint: 'Paste GET /api/hosts output from Swagger (/docs) or copy staged payload for PUT /api/hosts.',
+          jsonFileLabel: 'Or choose a JSON file:',
+          jsonAreaLabel: 'JSON Payload:',
+          jsonLoadBtn: 'Load into Table',
+          jsonFillBtn: 'Show Staged Payload',
+          jsonCopyBtn: 'Copy Text',
+          jsonDownloadBtn: 'Download JSON',
+          deleteTitle: 'Confirm Bulk Delete',
+          cancelBtn: 'Cancel',
+          confirmDeleteBtn: 'Yes, Delete',
+          selectedCount: (n) => `Selected: ${n}`,
+          editedCount: (n) => `Edited: ${n}`,
+          newCount: (n) => `Clones: ${n}`,
+          hostCountSummary: (total, shown) => `${total} hosts (${shown} shown)`,
+          noFilterMatch: 'No hosts match the current filters.',
+          badgeEnabled: 'Enabled',
+          badgeDisabled: 'Disabled',
+          badgeClone: 'Clone',
+          badgeEdited: 'Edited',
+          rowDeleteClone: 'Remove clone',
+          rowRevert: 'Revert',
+          msgFetching: 'Fetching hosts from panel...',
+          msgLoaded: (n) => `Loaded ${n} hosts successfully.`,
+          msgInvalidUrl: 'Invalid Panel URL.',
+          msgMissingToken: 'Please enter a token or API key.',
+          msgMissingCreds: 'Username and password are required.',
+          msgAuth: 'Authenticating...',
+          msgNoTokenResp: 'No access token returned by server.',
+          msgErrPrefix: (m) => `Error: ${m}`,
+          msgReloadErr: (m) => `Reload failed: ${m}`,
+          msgBackupDone: 'JSON backup file downloaded.',
+          msgJsonLoaded: (n) => `Loaded ${n} hosts from JSON.`,
+          msgJsonErr: (m) => `Invalid JSON: ${m}`,
+          msgCopied: 'JSON copied to clipboard.',
+          msgSelectCopy: 'Text selected — press Ctrl+C to copy.',
+          msgInvalidJson: 'Textarea does not contain valid JSON.',
+          msgSelectFirst: 'Select at least one host row from the table first.',
+          msgBadPort: 'Port must be an integer between 1 and 65535.',
+          msgStagedEdit: (n) => `Staged edits for ${n} host(s).`,
+          msgBadClonePort: 'Clone port must be 1–65535 or null.',
+          msgStagedClone: (n) => `Staged ${n} new cloned host(s).`,
+          msgResetAll: 'All staged changes discarded.',
+          diffSummary: (m, c) => `${m} modified host(s) and ${c} new clone(s) ready for PUT /api/hosts.`,
+          diffEditTitle: (id, r) => `[Edit ID ${id}] ${r}`,
+          diffCloneTitle: (r) => `[New Clone] ${r}`,
+          diffField: (f) => `Field ${f}:`,
+          msgNoChanges: 'No staged changes to apply.',
+          msgSaving: (n) => `Saving ${n} host(s) to panel...`,
+          msgSaved: (n) => `Success! Synced ${n} host(s) to panel.`,
+          msgSaveErr: (m) => `Save failed: ${m}`,
+          deletePrompt: (e, c) => `Delete ${e} panel host(s) and ${c} draft clone(s)? This cannot be undone.`,
+          msgDeleting: (n) => `Deleting ${n} host(s)...`,
+          msgDeleted: 'Bulk deletion completed.',
+          msgDeleteErr: (m) => `Delete failed: ${m}`,
+          msgHttpsMixed: 'Browsers block direct http:// calls from HTTPS pages. Use an https:// panel URL or local server.py.',
+          msgCorsBlocked: 'Direct browser request blocked (CORS or SSL). Use Offline JSON or local server.py.',
+          msgArrayErr: 'Hosts payload must be a JSON array.',
+          msgUnknownErr: 'Unknown server error',
+        },
+        ru: {
+          dir: 'ltr',
+          docsUrl: 'https://pasarguard.github.io/ru/panel/host',
+          langAria: 'Выбор языка',
+          themeAria: 'Сменить светлую/тёмную тему',
+          brandSubtitle: 'Массовый редактор и клонирование хостов',
+          navDocs: 'Справка',
+          navBackup: 'Бэкап',
+          navReload: 'Обновить',
+          switchPanel: 'Сменить панель',
+          offlineLabel: 'Офлайн JSON',
+          connectTitle: 'Подключение к PasarGuard',
+          connectSubtitle: 'Введите URL панели и данные входа. Всё остаётся в браузере.',
+          tipConnect: 'Данные не покидают браузер. При ограничениях CORS используйте импорт JSON из Swagger (/docs) или локальный прокси server.py.',
+          authPassword: 'Логин и пароль',
+          authToken: 'Токен / pg_key_',
+          panelUrlLabel: 'URL панели',
+          usernameLabel: 'Логин админа',
+          passwordLabel: 'Пароль',
+          showBtn: 'Показать',
+          hideBtn: 'Скрыть',
+          tokenLabel: 'Bearer Token или API Key (pg_key_...)',
+          advancedConnSummary: 'Дополнительно (прокси / SSL)',
+          transportLabel: 'Режим подключения',
+          transportAuto: 'Авто (определение server.py / напрямую)',
+          transportDirect: 'Напрямую из браузера',
+          transportProxy: 'Локальный прокси (server.py)',
+          insecureSslLabel: 'Игнорировать ошибки SSL (только локальный прокси)',
+          connectBtn: 'Подключиться и загрузить',
+          orText: 'ИЛИ',
+          offlineSwaggerBtn: 'Импорт JSON (Офлайн / Swagger)',
+          hostsListTitle: 'Хосты панели',
+          hostsListSubtitle: 'Отметьте нужные строки и примените массовые изменения ниже.',
+          bulkDeleteBtn: 'Удалить',
+          searchPlaceholder: 'Поиск по имени, адресу, SNI или inbound...',
+          allInbounds: 'Все Inbound',
+          filterAll: 'Все статусы',
+          filterEnabled: 'Только активные',
+          filterDisabled: 'Только отключённые',
+          filterChanged: 'Изменённые / новые',
+          clearFiltersBtn: 'Сбросить',
+          selectAllBtn: 'Выбрать все',
+          clearSelBtn: 'Снять выбор',
+          invertSelBtn: 'Инвертировать',
+          colorLegend: 'Жёлтый = черновик · Зелёный = новый клон',
+          tableCaption: 'Список загруженных хостов',
+          colSelect: 'Выбор',
+          colStatus: 'Статус',
+          colRemark: 'Имя (Remark)',
+          colAddress: 'Адрес',
+          colPort: 'Порт',
+          colPriority: 'Приоритет',
+          colActions: 'Действия',
+          bulkTitle: 'Массовое редактирование и клонирование',
+          bulkSubtitle: 'Правки сначала сохраняются в черновик и отправляются только после подтверждения.',
+          tabEdit: 'Редактировать',
+          tabClone: 'Клонировать',
+          remarkGroup: 'Имя хоста (Remark)',
+          keep: 'Не менять',
+          remarkReplaceOpt: 'Найти и заменить текст',
+          remarkAffixOpt: 'Добавить префикс / суффикс',
+          findLabel: 'Найти',
+          replaceLabel: 'Заменить на',
+          prefixLabel: 'Префикс',
+          suffixLabel: 'Суффикс',
+          addressGroup: 'Адрес (Address)',
+          tipAddress: 'Можно указать IP, домен или переменные {TUN1DOMAIN} и {SERVER_IP}. Несколько адресов разделяйте запятой.',
+          addrSetOpt: 'Заменить весь список адресов',
+          addrRepOpt: 'Заменить текст в адресах',
+          addrAddOpt: 'Добавить в список адресов',
+          addrRemOpt: 'Удалить из списка адресов',
+          addrValLabel: 'Значение адреса',
+          oldTextLabel: 'Старый текст',
+          newTextLabel: 'Новый текст',
+          portStatusGroup: 'Порт и статус',
+          tipPort: 'Значение null (⚙️) автоматически наследует порт из настроек Inbound.',
+          portKeep: 'Порт: не менять',
+          portSet: 'Задать порт числом',
+          portNull: 'По умолчанию Inbound (null / ⚙️)',
+          portValLabel: 'Порт (1–65535)',
+          statusKeep: 'Статус: не менять',
+          statusEnable: 'Включить (Enable)',
+          statusDisable: 'Отключить (Disable)',
+          advancedEditSummary: 'Расширенные поля (Inbound Tag, SNI, Host, Path, AllowInsecure)',
+          inboundModeLabel: 'Изменить Inbound Tag',
+          setNew: 'Задать новое значение',
+          repText: 'Заменить текст',
+          inboundNewLabel: 'Новый Inbound Tag',
+          sniLabel: 'Новый SNI (через запятую)',
+          hostHeaderLabel: 'Новый Host Header (через запятую)',
+          pathLabel: 'Новый Path',
+          optionalEmpty: 'Пусто = без изменений',
+          stageEditBtn: 'Применить к черновику',
+          resetFormBtn: 'Очистить форму',
+          cloneSuffixLabel: 'Суффикс имени клона',
+          cloneAddrModeLabel: 'Адрес в клонах',
+          cloneAddrSet: 'Задать новый адрес',
+          keepLikeOrig: 'Как у оригинала',
+          cloneAddrValLabel: 'Новый адрес или переменная',
+          cloneStateLabel: 'Начальный статус клона',
+          enabledOpt: 'Включён (Enabled)',
+          disabledOpt: 'Отключён (Disabled)',
+          advancedCloneSummary: 'Дополнительные настройки клона (замена имени, Inbound Tag, порт)',
+          clonePortLabel: 'Новый порт (пусто или null)',
+          oldInboundLabel: 'Найти в Inbound',
+          newInboundLabel: 'Заменить в Inbound',
+          stageCloneBtn: 'Создать клоны в черновике',
+          previewDiffBtn: 'Предпросмотр (Diff)',
+          exportJsonBtn: 'Экспорт JSON',
+          resetAllBtn: 'Сбросить всё',
+          applyPanelBtn: 'Сохранить в панель',
+          docsTitle: 'Документация и справка PasarGuard',
+          officialDocsLink: 'Официальная документация ↗',
+          docsTabGuide: 'Краткий гид',
+          docsTabFields: 'Поля и приоритет',
+          docsTabVars: 'Переменные',
+          docsTabErrors: 'Ошибки',
+          docDirectTitle: 'Прямой режим (GitHub Pages)',
+          docDirectBody: 'Запросы идут напрямую из браузера на ваш HTTPS-сервер панели без посредников.',
+          docProxyTitle: 'Локальный прокси (server.py)',
+          docProxyBody: 'При ошибках Cloudflare 1010 или CORS запустите python server.py локально и откройте http://127.0.0.1:8787.',
+          docOfflineTitle: 'Офлайн-режим JSON',
+          docOfflineBody: 'Скопируйте вывод GET /api/hosts из Swagger (/docs), внесите правки здесь и отправьте результат через PUT /api/hosts.',
+          docPriorityNote: 'Приоритет: настройки хоста переопределяют Inbound. Пустые значения или null берутся из Inbound.',
+          docFieldCol: 'Поле',
+          docDescCol: 'Описание',
+          docRemarkDesc: 'Отображаемое имя в подписке пользователя (поддерживает переменные).',
+          docInboundDesc: 'Тег inbound в ядре XRay (должен быть назначен группе пользователя).',
+          docAddrDesc: 'Домены или IP через запятую; выбираются случайно при выдаче подписки.',
+          docPortDesc: 'Номер порта или null (наследование из Inbound).',
+          docDisableDesc: 'При true скрывает хост из подписки без удаления.',
+          docPriDesc: 'Меньше число — выше позиция в подписке. Для клонов увеличивается автоматически.',
+          docVarCol: 'Переменная',
+          docVarUsageCol: 'Назначение',
+          docExampleCol: 'Пример',
+          varIp: 'Публичный IPv4 сервера',
+          varIpv6: 'Публичный IPv6 сервера',
+          varUser: 'Имя пользователя',
+          varProto: 'Протокол',
+          varTrans: 'Транспорт сети',
+          varLeft: 'Остаток трафика',
+          varJalali: 'Дата истечения (Джалали)',
+          varEmoji: 'Эмодзи статуса пользователя',
+          errCors: 'На GitHub Pages панель должна работать по HTTPS с включённым CORS. Иначе используйте server.py или офлайн JSON.',
+          errCf: 'Сработала защита браузера Cloudflare. Решается прямым режимом или локальным server.py.',
+          errAuth: 'Ключи pg_key_... используют заголовок X-Api-Key и определяются автоматически.',
+          closeBtn: 'Закрыть',
+          diffTitle: 'Предпросмотр изменений',
+          confirmApplyBtn: 'Подтвердить и сохранить',
+          jsonTitle: 'Импорт и экспорт JSON (Офлайн / Swagger)',
+          jsonHint: 'Вставьте ответ GET /api/hosts из Swagger (/docs) или скопируйте готовый JSON для PUT /api/hosts.',
+          jsonFileLabel: 'Или выберите JSON-файл:',
+          jsonAreaLabel: 'Содержимое JSON:',
+          jsonLoadBtn: 'Загрузить в таблицу',
+          jsonFillBtn: 'Показать изменения',
+          jsonCopyBtn: 'Копировать',
+          jsonDownloadBtn: 'Скачать JSON',
+          deleteTitle: 'Подтверждение удаления',
+          cancelBtn: 'Отмена',
+          confirmDeleteBtn: 'Да, удалить',
+          selectedCount: (n) => `Выбрано: ${n}`,
+          editedCount: (n) => `Изменено: ${n}`,
+          newCount: (n) => `Клонов: ${n}`,
+          hostCountSummary: (total, shown) => `Всего хостов: ${total} (показано: ${shown})`,
+          noFilterMatch: 'Нет хостов, подходящих под фильтр.',
+          badgeEnabled: 'Вкл',
+          badgeDisabled: 'Выкл',
+          badgeClone: 'Клон',
+          badgeEdited: 'Изм.',
+          rowDeleteClone: 'Убрать клон',
+          rowRevert: 'Сброс',
+          msgFetching: 'Загрузка списка хостов...',
+          msgLoaded: (n) => `Загружено хостов: ${n}.`,
+          msgInvalidUrl: 'Некорректный URL панели.',
+          msgMissingToken: 'Введите токен или API-ключ.',
+          msgMissingCreds: 'Необходимы логин и пароль.',
+          msgAuth: 'Авторизация...',
+          msgNoTokenResp: 'Сервер не вернул токен доступа.',
+          msgErrPrefix: (m) => `Ошибка: ${m}`,
+          msgReloadErr: (m) => `Ошибка обновления: ${m}`,
+          msgBackupDone: 'Резервная копия JSON скачана.',
+          msgJsonLoaded: (n) => `Загружено из JSON: ${n} хостов.`,
+          msgJsonErr: (m) => `Ошибка чтения JSON: ${m}`,
+          msgCopied: 'JSON скопирован в буфер обмена.',
+          msgSelectCopy: 'Текст выделен — нажмите Ctrl+C.',
+          msgInvalidJson: 'Некорректный JSON в поле ввода.',
+          msgSelectFirst: 'Сначала выберите хотя бы один хост в таблице.',
+          msgBadPort: 'Порт должен быть числом от 1 до 65535.',
+          msgStagedEdit: (n) => `Подготовлены правки для ${n} хост(ов).`,
+          msgBadClonePort: 'Порт клона должен быть от 1 до 65535 или null.',
+          msgStagedClone: (n) => `Добавлено клонов в черновик: ${n}.`,
+          msgResetAll: 'Все черновые изменения отменены.',
+          diffSummary: (m, c) => `Изменено: ${m}, новых клонов: ${c} — готово для PUT /api/hosts.`,
+          diffEditTitle: (id, r) => `[Правка ID ${id}] ${r}`,
+          diffCloneTitle: (r) => `[Новый клон] ${r}`,
+          diffField: (f) => `Поле ${f}:`,
+          msgNoChanges: 'Нет изменений для отправки.',
+          msgSaving: (n) => `Отправка ${n} хостов на панель...`,
+          msgSaved: (n) => `Готово! Сохранено хостов: ${n}.`,
+          msgSaveErr: (m) => `Ошибка сохранения: ${m}`,
+          deletePrompt: (e, c) => `Удалить ${e} хостов с панели и ${c} черновых клонов? Действие необратимо.`,
+          msgDeleting: (n) => `Удаление ${n} хостов...`,
+          msgDeleted: 'Массовое удаление выполнено.',
+          msgDeleteErr: (m) => `Ошибка удаления: ${m}`,
+          msgHttpsMixed: 'Браузеры блокируют http:// запросы с HTTPS-страниц. Используйте https:// или локальный server.py.',
+          msgCorsBlocked: 'Прямой запрос заблокирован (CORS или SSL). Используйте офлайн JSON или server.py.',
+          msgArrayErr: 'JSON должен содержать массив хостов.',
+          msgUnknownErr: 'Неизвестная ошибка сервера',
+        },
+      };
 
       // ---------- Feature-detected Popover & Tooltip Accessibility (modern-web-guidance) ----------
       const ownedTooltipTriggers = new Set();
@@ -1515,10 +2193,9 @@
         import('https://unpkg.com/interestfor@latest').catch(() => {});
       }
 
-      syncTooltipAria();
-
       // ---------- State ----------
       const state = {
+        lang: 'fa',
         baseUrl: '',
         token: '',
         insecureSsl: false,
@@ -1529,8 +2206,20 @@
         showingConnectOverride: false,
       };
 
+      try {
+        const savedLang = localStorage.getItem('pgbhe_lang');
+        if (savedLang && I18N[savedLang]) state.lang = savedLang;
+      } catch {}
+
+      const t = () => I18N[state.lang] || I18N.fa;
+
       // ---------- DOM Refs ----------
       const el = (id) => document.getElementById(id);
+      const langSelect = el('lang-select');
+      const themeIconMoon = el('theme-icon-moon');
+      const themeIconSun = el('theme-icon-sun');
+      const officialDocsLink = el('official-docs-link');
+
       const connectSection = el('connect-section');
       const connectedBar = el('connected-bar');
       const connectedPanelLabel = el('connected-panel-label');
@@ -1562,7 +2251,7 @@
 
       const statusBanner = el('status-banner');
       const statusText = el('status-text');
-      const statusSub = el('status-sub');
+      const statusCloseBtn = el('status-close-btn');
 
       const searchInput = el('search-input');
       const inboundFilter = el('inbound-filter');
@@ -1598,16 +2287,58 @@
       const deleteDialog = el('delete-dialog');
       const deleteDialogDesc = el('delete-dialog-desc');
 
+      // ---------- Language Application ----------
+      function applyLanguage(lang) {
+        if (!I18N[lang]) lang = 'fa';
+        state.lang = lang;
+        try { localStorage.setItem('pgbhe_lang', lang); } catch {}
+        langSelect.value = lang;
+
+        const dict = t();
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dict.dir;
+        langSelect.setAttribute('aria-label', dict.langAria);
+        themeToggleBtn.setAttribute('aria-label', dict.themeAria);
+        themeToggleBtn.title = dict.themeAria;
+        officialDocsLink.href = dict.docsUrl;
+
+        document.querySelectorAll('[data-i18n]').forEach((node) => {
+          const key = node.dataset.i18n;
+          if (typeof dict[key] === 'string') {
+            node.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
+          const key = node.dataset.i18nPlaceholder;
+          if (typeof dict[key] === 'string') {
+            node.setAttribute('placeholder', dict[key]);
+          }
+        });
+
+        togglePasswordBtn.textContent = passwordInput.type === 'text' ? dict.hideBtn : dict.showBtn;
+        populateInboundFilter();
+        syncLayoutVisibility();
+        if (state.rows.length > 0) renderAll();
+        syncTooltipAria();
+      }
+
+      langSelect.addEventListener('change', () => applyLanguage(langSelect.value));
+
       // ---------- Helpers ----------
       function deepClone(obj) {
         return structuredClone(obj);
       }
 
-      function setStatus(message, kind = 'info', sub = '') {
+      function setStatus(message, kind = 'info') {
+        statusBanner.hidden = false;
         statusBanner.dataset.kind = kind;
         statusText.textContent = message;
-        statusSub.textContent = sub;
       }
+
+      statusCloseBtn.addEventListener('click', () => {
+        statusBanner.hidden = true;
+      });
 
       function parseCsvList(raw) {
         return raw.split(',').map((item) => item.trim()).filter(Boolean);
@@ -1625,7 +2356,7 @@
       }
 
       function formatErrorDetail(detail) {
-        if (!detail) return 'خطای نامشخص از سرور';
+        if (!detail) return t().msgUnknownErr;
         if (typeof detail === 'string') return detail;
         if (Array.isArray(detail)) {
           return detail.map((d) => `${(d.loc || []).join('.')}: ${d.msg || JSON.stringify(d)}`).join(' | ');
@@ -1666,7 +2397,7 @@
         if (hasData && !state.showingConnectOverride) {
           connectSection.hidden = true;
           connectedBar.hidden = false;
-          connectedPanelLabel.textContent = state.baseUrl ? state.baseUrl : 'حالت آفلاین JSON';
+          connectedPanelLabel.textContent = state.baseUrl ? state.baseUrl : t().offlineLabel;
         } else {
           connectSection.hidden = false;
           connectedBar.hidden = !hasData;
@@ -1676,7 +2407,6 @@
       async function detectLocalProxy() {
         if (window.location.protocol === 'file:') {
           state.proxyAvailable = false;
-          setStatus('آماده اتصال مستقیم به پنل یا ورود با JSON.', 'info');
           return;
         }
         const controller = new AbortController();
@@ -1690,12 +2420,6 @@
         } finally {
           clearTimeout(timer);
         }
-        setStatus(
-          state.proxyAvailable
-            ? 'پروکسی لوکال (server.py) فعال و آماده است.'
-            : 'آماده اتصال مستقیم از مرورگر (برای CORS بسته، از JSON آفلاین یا server.py استفاده کنید).',
-          'info',
-        );
       }
 
       async function apiRequest({ method, path, body = null, bodyType = 'json', useAuth = true }) {
@@ -1720,7 +2444,7 @@
         }
 
         if (window.location.protocol === 'https:' && state.baseUrl.startsWith('http://')) {
-          throw new Error('روی نسخه HTTPS مرورگر اجازه اتصال به آدرس http:// را نمی‌دهد. از https:// پنل یا server.py استفاده کنید.');
+          throw new Error(t().msgHttpsMixed);
         }
 
         const fetchOpts = { method, headers: { ...headers } };
@@ -1738,7 +2462,7 @@
         try {
           res = await fetch(`${state.baseUrl}${path}`, fetchOpts);
         } catch {
-          throw new Error('اتصال مستقیم مرورگر مسدود شد (CORS یا SSL). از دکمه «JSON آفلاین» یا server.py استفاده کنید.');
+          throw new Error(t().msgCorsBlocked);
         }
         return parseApiResponse(res);
       }
@@ -1762,7 +2486,7 @@
 
       function loadHostsArray(hosts) {
         if (!Array.isArray(hosts)) {
-          throw new Error('داده هاست‌ها باید یک آرایه JSON معتبر باشد.');
+          throw new Error(t().msgArrayErr);
         }
         state.rows = hosts.map((host) => ({
           key: `row-${state.nextClientId++}`,
@@ -1788,14 +2512,31 @@
           });
       }
 
-      // ---------- Theme Toggle ----------
+      // ---------- Theme Toggle & Icon Sync ----------
+      function updateThemeUI() {
+        const root = document.documentElement;
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = root.dataset.theme ? root.dataset.theme === 'dark' : prefersDark;
+        themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+        themeIconMoon.hidden = isDark;
+        themeIconSun.hidden = !isDark;
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('pgbhe_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {}
+
       themeToggleBtn.addEventListener('click', () => {
         const root = document.documentElement;
-        const current = root.dataset.theme;
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const next = current ? (current === 'dark' ? 'light' : 'dark') : (prefersDark ? 'light' : 'dark');
+        const isDark = root.dataset.theme ? root.dataset.theme === 'dark' : prefersDark;
+        const next = isDark ? 'light' : 'dark';
         root.dataset.theme = next;
-        themeToggleBtn.setAttribute('aria-pressed', String(next === 'dark'));
+        try { localStorage.setItem('pgbhe_theme', next); } catch {}
+        updateThemeUI();
       });
 
       // ---------- Auth Switch & Toggle ----------
@@ -1820,10 +2561,10 @@
         const show = passwordInput.type === 'password';
         passwordInput.type = show ? 'text' : 'password';
         togglePasswordBtn.setAttribute('aria-pressed', String(show));
-        togglePasswordBtn.textContent = show ? 'مخفی' : 'نمایش';
+        togglePasswordBtn.textContent = show ? t().hideBtn : t().showBtn;
       });
 
-      // ---------- Tabs (Bulk & Docs) ----------
+      // ---------- Tabs ----------
       function setupTabGroup(tabIds, panelIds) {
         const groupTabs = tabIds.map(el);
         const groupPanels = panelIds.map(el);
@@ -1859,9 +2600,7 @@
         ['docs-panel-guide', 'docs-panel-fields', 'docs-panel-vars', 'docs-panel-errors'],
       );
 
-      openDocsBtn.addEventListener('click', () => {
-        docsDialog.showModal();
-      });
+      openDocsBtn.addEventListener('click', () => docsDialog.showModal());
 
       // ---------- Progressive Disclosure Form Visibility ----------
       function syncEditFieldVisibility() {
@@ -1891,10 +2630,10 @@
 
       // ---------- Load & Connect ----------
       async function loadHostsFromPanel() {
-        setStatus('در حال دریافت لیست هاست‌ها...', 'info');
+        setStatus(t().msgFetching, 'info');
         const hosts = await apiRequest({ method: 'GET', path: '/api/hosts' });
         loadHostsArray(hosts);
-        setStatus(`${state.rows.length} هاست با موفقیت از پنل بارگذاری شد.`, 'success');
+        setStatus(t().msgLoaded(state.rows.length), 'success');
       }
 
       connectForm.addEventListener('submit', async (e) => {
@@ -1904,7 +2643,7 @@
         try {
           state.baseUrl = normalizeBaseUrl(panelUrlInput.value);
         } catch {
-          setStatus('آدرس پنل معتبر نیست.', 'error');
+          setStatus(t().msgInvalidUrl, 'error');
           panelUrlInput.focus();
           return;
         }
@@ -1914,13 +2653,13 @@
         try {
           if (authModeInput.value === 'token') {
             const rawTok = bearerTokenInput.value.trim();
-            if (!rawTok) throw new Error('لطفاً توکن یا API Key را وارد کنید.');
+            if (!rawTok) throw new Error(t().msgMissingToken);
             state.token = rawTok;
           } else {
             const username = usernameInput.value.trim();
             const password = passwordInput.value;
-            if (!username || !password) throw new Error('نام کاربری و رمز عبور الزامی است.');
-            setStatus('در حال احراز هویت...', 'info');
+            if (!username || !password) throw new Error(t().msgMissingCreds);
+            setStatus(t().msgAuth, 'info');
             const tokenResp = await apiRequest({
               method: 'POST',
               path: '/api/admin/token',
@@ -1929,13 +2668,13 @@
               useAuth: false,
             });
             if (!tokenResp || !tokenResp.access_token) {
-              throw new Error('توکن از سرور دریافت نشد.');
+              throw new Error(t().msgNoTokenResp);
             }
             state.token = tokenResp.access_token;
           }
           await loadHostsFromPanel();
         } catch (err) {
-          setStatus(`خطا: ${err.message}`, 'error');
+          setStatus(t().msgErrPrefix(err.message), 'error');
         } finally {
           connectBtn.disabled = false;
         }
@@ -1946,7 +2685,7 @@
         try {
           await loadHostsFromPanel();
         } catch (err) {
-          setStatus(`خطا در بارگذاری مجدد: ${err.message}`, 'error');
+          setStatus(t().msgReloadErr(err.message), 'error');
         } finally {
           reloadBtn.disabled = false;
         }
@@ -1955,7 +2694,7 @@
       backupBtn.addEventListener('click', () => {
         const originals = state.rows.filter((r) => !r.isNew).map((r) => r.originalHost);
         downloadJsonFile(originals, `pasarguard-hosts-backup-${new Date().toISOString().slice(0, 10)}.json`);
-        setStatus('فایل بکاپ JSON دانلود شد.', 'success');
+        setStatus(t().msgBackupDone, 'success');
       });
 
       function downloadJsonFile(data, filename) {
@@ -2002,9 +2741,9 @@
           const parsed = JSON.parse(jsonIoTextarea.value);
           loadHostsArray(parsed);
           jsonDialog.close();
-          setStatus(`${state.rows.length} هاست از JSON بارگذاری شد (حالت آفلاین).`, 'success');
+          setStatus(t().msgJsonLoaded(state.rows.length), 'success');
         } catch (err) {
-          setStatus(`خطا در خواندن JSON: ${err.message}`, 'error');
+          setStatus(t().msgJsonErr(err.message), 'error');
         }
       });
 
@@ -2017,10 +2756,10 @@
         if (!jsonIoTextarea.value.trim()) return;
         try {
           await navigator.clipboard.writeText(jsonIoTextarea.value);
-          setStatus('محتوای JSON کپی شد.', 'success');
+          setStatus(t().msgCopied, 'success');
         } catch {
           jsonIoTextarea.select();
-          setStatus('متن انتخاب شد؛ با Ctrl+C کپی کنید.', 'info');
+          setStatus(t().msgSelectCopy, 'info');
         }
       });
 
@@ -2031,7 +2770,7 @@
           const parsed = JSON.parse(raw);
           downloadJsonFile(parsed, `pasarguard-hosts-changes-${new Date().toISOString().slice(0, 10)}.json`);
         } catch {
-          setStatus('متن داخل کادر JSON معتبر نیست.', 'error');
+          setStatus(t().msgInvalidJson, 'error');
         }
       });
 
@@ -2042,7 +2781,7 @@
         inboundFilter.replaceChildren();
         const allOpt = document.createElement('option');
         allOpt.value = '';
-        allOpt.textContent = 'همه Inboundها';
+        allOpt.textContent = t().allInbounds;
         inboundFilter.appendChild(allOpt);
         for (const tag of tags) {
           const opt = document.createElement('option');
@@ -2080,6 +2819,7 @@
       }
 
       function renderTable() {
+        const dict = t();
         const filtered = getFilteredRows();
         hostsTbody.replaceChildren();
 
@@ -2090,7 +2830,7 @@
           td.style.textAlign = 'center';
           td.style.padding = '1.5rem';
           td.style.color = 'var(--muted)';
-          td.textContent = 'موردی مطابق فیلتر پیدا نشد.';
+          td.textContent = dict.noFilterMatch;
           tr.appendChild(td);
           hostsTbody.appendChild(tr);
           headerSelectAll.checked = false;
@@ -2106,11 +2846,12 @@
           else if (row.isDirty) tr.className = 'row-edited';
 
           const tdCheck = document.createElement('td');
+          tdCheck.dataset.label = dict.colSelect;
           const cb = document.createElement('input');
           cb.type = 'checkbox';
           cb.checked = state.selectedKeys.has(row.key);
           if (cb.checked) checkedInFiltered++;
-          cb.setAttribute('aria-label', `انتخاب ${h.remark || row.key}`);
+          cb.setAttribute('aria-label', h.remark || row.key);
           cb.addEventListener('change', () => {
             if (cb.checked) state.selectedKeys.add(row.key);
             else state.selectedKeys.delete(row.key);
@@ -2120,26 +2861,28 @@
           tr.appendChild(tdCheck);
 
           const tdId = document.createElement('td');
+          tdId.dataset.label = 'ID';
           tdId.className = 'mono';
           tdId.textContent = row.isNew ? 'NEW' : String(h.id ?? '-');
           tr.appendChild(tdId);
 
           const tdStatus = document.createElement('td');
+          tdStatus.dataset.label = dict.colStatus;
           const statusBadge = document.createElement('span');
           statusBadge.className = `badge ${h.is_disabled ? 'badge-off' : 'badge-on'}`;
-          statusBadge.textContent = h.is_disabled ? 'غیرفعال' : 'فعال';
+          statusBadge.textContent = h.is_disabled ? dict.badgeDisabled : dict.badgeEnabled;
           tdStatus.appendChild(statusBadge);
           if (row.isNew) {
             const b = document.createElement('span');
             b.className = 'badge badge-new';
             b.style.marginInlineStart = '4px';
-            b.textContent = 'کلون';
+            b.textContent = dict.badgeClone;
             tdStatus.appendChild(b);
           } else if (row.isDirty) {
             const b = document.createElement('span');
             b.className = 'badge badge-edited';
             b.style.marginInlineStart = '4px';
-            b.textContent = 'ویرایش';
+            b.textContent = dict.badgeEdited;
             tdStatus.appendChild(b);
           }
           tr.appendChild(tdStatus);
@@ -2152,36 +2895,42 @@
           tr.appendChild(thRemark);
 
           const tdAddr = document.createElement('td');
+          tdAddr.dataset.label = dict.colAddress;
           tdAddr.className = 'mono';
           tdAddr.textContent = Array.isArray(h.address) ? h.address.join(', ') : (h.address || '');
           tr.appendChild(tdAddr);
 
           const tdPort = document.createElement('td');
+          tdPort.dataset.label = dict.colPort;
           tdPort.className = 'mono';
           tdPort.textContent = h.port === null || h.port === undefined ? '⚙️ default' : String(h.port);
           tr.appendChild(tdPort);
 
           const tdInb = document.createElement('td');
+          tdInb.dataset.label = 'Inbound';
           tdInb.className = 'mono';
           tdInb.textContent = h.inbound_tag || '-';
           tr.appendChild(tdInb);
 
           const tdSni = document.createElement('td');
+          tdSni.dataset.label = 'SNI';
           tdSni.className = 'mono';
           tdSni.textContent = Array.isArray(h.sni) ? h.sni.join(', ') : (h.sni || '');
           tr.appendChild(tdSni);
 
           const tdPri = document.createElement('td');
+          tdPri.dataset.label = dict.colPriority;
           tdPri.className = 'mono';
           tdPri.textContent = String(h.priority ?? 0);
           tr.appendChild(tdPri);
 
           const tdAct = document.createElement('td');
+          tdAct.dataset.label = dict.colActions;
           if (row.isNew || row.isDirty) {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'small';
-            btn.textContent = row.isNew ? 'حذف کلون' : 'برگشت';
+            btn.textContent = row.isNew ? dict.rowDeleteClone : dict.rowRevert;
             btn.addEventListener('click', () => {
               if (row.isNew) {
                 state.rows = state.rows.filter((r) => r.key !== row.key);
@@ -2207,7 +2956,7 @@
       }
 
       function updateSelectionSummary() {
-        selectedPill.textContent = `انتخاب‌شده: ${state.selectedKeys.size}`;
+        selectedPill.textContent = t().selectedCount(state.selectedKeys.size);
         bulkDeleteBtn.disabled = state.selectedKeys.size === 0 || !state.token;
 
         const filtered = getFilteredRows();
@@ -2219,12 +2968,12 @@
       function updateStagingBar() {
         const editedCount = state.rows.filter((r) => !r.isNew && r.isDirty).length;
         const newCount = state.rows.filter((r) => r.isNew).length;
-        editedCountPill.textContent = `ویرایش‌شده: ${editedCount}`;
-        newCountPill.textContent = `کلون جدید: ${newCount}`;
+        editedCountPill.textContent = t().editedCount(editedCount);
+        newCountPill.textContent = t().newCount(newCount);
         stagingBar.hidden = editedCount === 0 && newCount === 0;
         applyPanelBtn.disabled = !state.token || !state.baseUrl;
         hostCountsText.textContent = state.rows.length
-          ? `${state.rows.length} هاست (${getFilteredRows().length} نمایش‌داده‌شده)`
+          ? t().hostCountSummary(state.rows.length, getFilteredRows().length)
           : '';
       }
 
@@ -2281,7 +3030,7 @@
         e.preventDefault();
         const selectedRows = state.rows.filter((r) => state.selectedKeys.has(r.key));
         if (selectedRows.length === 0) {
-          setStatus('ابتدا از جدول بالا حداقل یک هاست را تیک بزنید.', 'warn');
+          setStatus(t().msgSelectFirst, 'warn');
           return;
         }
 
@@ -2302,7 +3051,7 @@
         if (portMode === 'set') {
           parsedPort = Number.parseInt(portValRaw, 10);
           if (!Number.isInteger(parsedPort) || parsedPort < 1 || parsedPort > 65535) {
-            setStatus('شماره پورت باید بین ۱ تا ۶۵۵۳۵ باشد.', 'error');
+            setStatus(t().msgBadPort, 'error');
             el('edit-port-val').focus();
             return;
           }
@@ -2363,7 +3112,7 @@
 
         populateInboundFilter();
         renderAll();
-        setStatus(`${selectedRows.length} هاست در پیش‌نویس ویرایش شد (برای ثبت، دکمه ذخیره پایین صفحه را بزنید).`, 'warn');
+        setStatus(t().msgStagedEdit(selectedRows.length), 'warn');
       });
 
       // ---------- Stage Bulk Clone ----------
@@ -2371,7 +3120,7 @@
         e.preventDefault();
         const selectedRows = state.rows.filter((r) => state.selectedKeys.has(r.key));
         if (selectedRows.length === 0) {
-          setStatus('ابتدا هاست‌هایی را که می‌خواهید کلون شوند از جدول تیک بزنید.', 'warn');
+          setStatus(t().msgSelectFirst, 'warn');
           return;
         }
 
@@ -2398,7 +3147,7 @@
         } else if (portRaw !== '') {
           parsedPort = Number.parseInt(portRaw, 10);
           if (!Number.isInteger(parsedPort) || parsedPort < 1 || parsedPort > 65535) {
-            setStatus('پورت کلون باید بین ۱ تا ۶۵۵۳۵ یا null باشد.', 'error');
+            setStatus(t().msgBadClonePort, 'error');
             return;
           }
           updatePort = true;
@@ -2444,7 +3193,7 @@
         state.rows.push(...createdRows);
         populateInboundFilter();
         renderAll();
-        setStatus(`${createdRows.length} کلون جدید به پیش‌نویس اضافه شد.`, 'warn');
+        setStatus(t().msgStagedClone(createdRows.length), 'warn');
       });
 
       // ---------- Reset All Staged Changes ----------
@@ -2459,23 +3208,24 @@
         state.selectedKeys.clear();
         populateInboundFilter();
         renderAll();
-        setStatus('تمام تغییرات پیش‌نویس لغو شد.', 'info');
+        setStatus(t().msgResetAll, 'info');
       });
 
       // ---------- Diff Preview Dialog ----------
       function buildDiffDetails() {
+        const dict = t();
         const modified = state.rows.filter((r) => !r.isNew && r.isDirty);
         const created = state.rows.filter((r) => r.isNew);
         const fieldsToCompare = ['remark', 'address', 'port', 'inbound_tag', 'sni', 'host', 'path', 'is_disabled', 'allowinsecure', 'priority'];
 
         diffList.replaceChildren();
-        diffDialogSummary.textContent = `${modified.length} هاست ویرایش‌شده و ${created.length} کلون جدید آماده ارسال به PUT /api/hosts است.`;
+        diffDialogSummary.textContent = dict.diffSummary(modified.length, created.length);
 
         for (const row of modified) {
           const box = document.createElement('div');
           box.className = 'diff-item';
           const title = document.createElement('strong');
-          title.textContent = `[ویرایش ID ${row.host.id}] ${row.host.remark}`;
+          title.textContent = dict.diffEditTitle(row.host.id, row.host.remark);
           box.appendChild(title);
 
           for (const field of fieldsToCompare) {
@@ -2485,7 +3235,7 @@
               const ch = document.createElement('div');
               ch.className = 'diff-change';
               const lbl = document.createElement('span');
-              lbl.textContent = `فیلد ${field}:`;
+              lbl.textContent = dict.diffField(field);
               const o = document.createElement('span');
               o.className = 'diff-old mono';
               o.textContent = oldVal;
@@ -2503,7 +3253,7 @@
           const box = document.createElement('div');
           box.className = 'diff-item';
           const title = document.createElement('strong');
-          title.textContent = `[کلون جدید] ${row.host.remark}`;
+          title.textContent = dict.diffCloneTitle(row.host.remark);
           const meta = document.createElement('div');
           meta.className = 'mono';
           meta.style.marginBlockStart = '0.25rem';
@@ -2543,7 +3293,7 @@
       async function applyChangesToPanel() {
         const payload = getChangesPayload();
         if (payload.length === 0) {
-          setStatus('تغییری برای ارسال وجود ندارد.', 'info');
+          setStatus(t().msgNoChanges, 'info');
           return;
         }
         if (!state.token || !state.baseUrl) {
@@ -2552,13 +3302,13 @@
         }
 
         applyPanelBtn.disabled = true;
-        setStatus(`در حال ارسال ${payload.length} هاست به پنل...`, 'info');
+        setStatus(t().msgSaving(payload.length), 'info');
         try {
           await apiRequest({ method: 'PUT', path: '/api/hosts', body: payload });
           await loadHostsFromPanel();
-          setStatus(`موفق! ${payload.length} هاست روی پنل ذخیره شد.`, 'success');
+          setStatus(t().msgSaved(payload.length), 'success');
         } catch (err) {
-          setStatus(`خطا هنگام ذخیره: ${err.message}`, 'error');
+          setStatus(t().msgSaveErr(err.message), 'error');
         } finally {
           applyPanelBtn.disabled = false;
         }
@@ -2572,7 +3322,7 @@
         if (selected.length === 0) return;
         const existingCount = selected.filter((r) => !r.isNew).length;
         const cloneCount = selected.filter((r) => r.isNew).length;
-        deleteDialogDesc.textContent = `آیا مطمئنید می‌خواهید ${existingCount} هاست از پنل و ${cloneCount} کلون پیش‌نویس را حذف کنید؟`;
+        deleteDialogDesc.textContent = t().deletePrompt(existingCount, cloneCount);
         deleteDialog.showModal();
       });
 
@@ -2586,7 +3336,7 @@
 
         try {
           if (existingIds.length > 0) {
-            setStatus(`در حال حذف ${existingIds.length} هاست...`, 'info');
+            setStatus(t().msgDeleting(existingIds.length), 'info');
             await apiRequest({
               method: 'POST',
               path: '/api/hosts/bulk/delete',
@@ -2599,13 +3349,14 @@
             syncLayoutVisibility();
             renderAll();
           }
-          setStatus('حذف گروهی انجام شد.', 'success');
+          setStatus(t().msgDeleted, 'success');
         } catch (err) {
-          setStatus(`خطا در حذف گروهی: ${err.message}`, 'error');
+          setStatus(t().msgDeleteErr(err.message), 'error');
         }
       });
 
-      syncLayoutVisibility();
+      updateThemeUI();
+      applyLanguage(state.lang);
       detectLocalProxy();
     })();
   </script>

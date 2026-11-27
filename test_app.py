@@ -350,6 +350,7 @@ class BulkHostEditorTests(unittest.TestCase):
         self.assertIn('id="json-dialog"', html)
         self.assertIn('id="docs-dialog"', html)
         self.assertIn("Vazirmatn", html)
+        self.assertIn('id="lang-select"', html)
         self.assertIn('popover="hint"', html)
         self.assertIn("detectLocalProxy", html)
         self.assertIn("normalizeBaseUrl", html)
