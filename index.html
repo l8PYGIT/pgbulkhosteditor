@@ -229,6 +229,49 @@
     .lang-pill select:focus-visible { outline: none; }
     .lang-pill:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+    a.github-btn {
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      min-block-size: 38px;
+      padding: 0.4rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 110ms var(--ease-out);
+    }
+
+    a.github-btn:hover { background: var(--surface-subtle); border-color: var(--border-strong); }
+    a.github-btn:active { transform: scale(0.98); }
+    a.github-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .gh-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .gh-stars svg {
+      inline-size: 13px;
+      block-size: 13px;
+      fill: var(--warn);
+      stroke: var(--warn);
+    }
+
     /* Clean Surface Card */
     .surface-card {
       background: var(--surface);
@@ -861,6 +904,15 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           <span data-i18n="navReload">بروزرسانی</span>
         </button>
+
+        <a id="github-repo-btn" class="github-btn" href="https://github.com/l8PYGIT/pgbulkhosteditor" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor; stroke:none;"><path d="M12 0.5C5.65 0.5 0.5 5.65 0.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35 0.5 12 0.5Z"/></svg>
+          <span>GitHub</span>
+          <span class="gh-stars" id="github-stars-wrap" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span id="github-stars-count">0</span>
+          </span>
+        </a>
 
         <button type="button" id="theme-toggle-btn" class="ghost icon-only" aria-pressed="false" aria-label="تغییر تم روشن و تیره">
           <svg id="theme-icon-moon" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -3461,9 +3513,42 @@
         }
       });
 
+      async function fetchGitHubStars() {
+        const wrap = el('github-stars-wrap');
+        const countEl = el('github-stars-count');
+        if (!wrap || !countEl) return;
+
+        const formatCount = (n) => new Intl.NumberFormat('en', { notation: 'compact' }).format(n);
+        const cacheKey = 'pgbhe_gh_stars_v1';
+        try {
+          const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+          if (cached && typeof cached.count === 'number' && (Date.now() - cached.ts) < 600000) {
+            countEl.textContent = formatCount(cached.count);
+            wrap.hidden = false;
+            return;
+          }
+        } catch {}
+
+        try {
+          const res = await fetch('https://api.github.com/repos/l8PYGIT/pgbulkhosteditor', {
+            headers: { Accept: 'application/vnd.github+json' },
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (typeof data.stargazers_count === 'number') {
+            countEl.textContent = formatCount(data.stargazers_count);
+            wrap.hidden = false;
+            try {
+              sessionStorage.setItem(cacheKey, JSON.stringify({ count: data.stargazers_count, ts: Date.now() }));
+            } catch {}
+          }
+        } catch {}
+      }
+
       updateThemeUI();
       applyLanguage(state.lang);
       detectLocalProxy();
+      fetchGitHubStars();
     })();
   </script>
 </body>
