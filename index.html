@@ -4,46 +4,78 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="description" content="PasarGuard Bulk Host Editor — ویرایشگر گروهی، کلون دسته‌جمعی، پیش‌نمایش Diff و مدیریت هاست‌های پنل پاسارگارد در مرورگر">
   <title>PasarGuard Bulk Host Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap">
   <style>
     :root {
       color-scheme: light dark;
 
-      --bg-light: #f4f6f9;
-      --bg-dark: #0f131a;
+      --font-sans: "Vazirmatn", "IRANSansX", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+      --bg-light: #f1f5f9;
+      --bg-dark: #090d16;
       --surface-light: #ffffff;
-      --surface-dark: #161c26;
-      --surface-alt-light: #eef2f7;
-      --surface-alt-dark: #1d2533;
+      --surface-dark: #111827;
+      --surface-elevated-light: #f8fafc;
+      --surface-elevated-dark: #182234;
+      --surface-muted-light: #eef2f7;
+      --surface-muted-dark: #0e1422;
+
       --border-light: #cbd5e1;
-      --border-dark: #2c3749;
+      --border-dark: #263248;
+      --border-strong-light: #94a3b8;
+      --border-strong-dark: #374865;
+
       --text-light: #0f172a;
-      --text-dark: #e6edf7;
+      --text-dark: #eef2f9;
       --muted-light: #475569;
       --muted-dark: #94a3b8;
-      --brand-light: #1d4ed8;
-      --brand-dark: #60a5fa;
+
+      --brand-light: #2563eb;
+      --brand-dark: #3b82f6;
+      --brand-soft-light: #eff6ff;
+      --brand-soft-dark: rgb(59 130 246 / 0.14);
       --brand-text-light: #ffffff;
-      --brand-text-dark: #081221;
+      --brand-text-dark: #ffffff;
+
+      --step1-light: #2563eb;
+      --step1-dark: #60a5fa;
+      --step2-light: #7c3aed;
+      --step2-dark: #a78bfa;
+      --step3-light: #059669;
+      --step3-dark: #34d399;
+
       --success-light: #15803d;
       --success-dark: #4ade80;
       --warn-light: #b45309;
       --warn-dark: #fbbf24;
       --danger-light: #b91c1c;
       --danger-dark: #f87171;
-      --edited-bg-light: #fef3c7;
-      --edited-bg-dark: #2f2612;
+
+      --edited-bg-light: #fef9c3;
+      --edited-bg-dark: rgb(245 158 11 / 0.12);
       --new-bg-light: #dcfce7;
-      --new-bg-dark: #112b1f;
+      --new-bg-dark: rgb(16 185 129 / 0.12);
 
       --bg: var(--bg-light);
       --surface: var(--surface-light);
-      --surface-alt: var(--surface-alt-light);
+      --surface-alt: var(--surface-elevated-light);
+      --surface-muted: var(--surface-muted-light);
       --border: var(--border-light);
+      --border-strong: var(--border-strong-light);
       --text: var(--text-light);
       --muted: var(--muted-light);
       --accent: var(--brand-light);
+      --accent-soft: var(--brand-soft-light);
       --accent-text: var(--brand-text-light);
+      --step1: var(--step1-light);
+      --step2: var(--step2-light);
+      --step3: var(--step3-light);
       --success: var(--success-light);
       --warn: var(--warn-light);
       --danger: var(--danger-light);
@@ -51,41 +83,59 @@
       --new-bg: var(--new-bg-light);
       --scrollbar-track: #e2e8f0;
       --scrollbar-thumb: #64748b;
+      --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+      --shadow-md: 0 10px 28px rgb(15 23 42 / 0.10);
 
       @media (prefers-color-scheme: dark) {
         --bg: var(--bg-dark);
         --surface: var(--surface-dark);
-        --surface-alt: var(--surface-alt-dark);
+        --surface-alt: var(--surface-elevated-dark);
+        --surface-muted: var(--surface-muted-dark);
         --border: var(--border-dark);
+        --border-strong: var(--border-strong-dark);
         --text: var(--text-dark);
         --muted: var(--muted-dark);
         --accent: var(--brand-dark);
+        --accent-soft: var(--brand-soft-dark);
         --accent-text: var(--brand-text-dark);
+        --step1: var(--step1-dark);
+        --step2: var(--step2-dark);
+        --step3: var(--step3-dark);
         --success: var(--success-dark);
         --warn: var(--warn-dark);
         --danger: var(--danger-dark);
         --edited-bg: var(--edited-bg-dark);
         --new-bg: var(--new-bg-dark);
-        --scrollbar-track: #161c26;
-        --scrollbar-thumb: #64748b;
+        --scrollbar-track: #0e1422;
+        --scrollbar-thumb: #475569;
+        --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.35);
+        --shadow-md: 0 14px 36px rgb(0 0 0 / 0.45);
       }
 
       @supports (color: light-dark(white, black)) {
         --bg: light-dark(var(--bg-light), var(--bg-dark));
         --surface: light-dark(var(--surface-light), var(--surface-dark));
-        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --surface-alt: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
         --border: light-dark(var(--border-light), var(--border-dark));
+        --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
         --text: light-dark(var(--text-light), var(--text-dark));
         --muted: light-dark(var(--muted-light), var(--muted-dark));
         --accent: light-dark(var(--brand-light), var(--brand-dark));
+        --accent-soft: light-dark(var(--brand-soft-light), var(--brand-soft-dark));
         --accent-text: light-dark(var(--brand-text-light), var(--brand-text-dark));
+        --step1: light-dark(var(--step1-light), var(--step1-dark));
+        --step2: light-dark(var(--step2-light), var(--step2-dark));
+        --step3: light-dark(var(--step3-light), var(--step3-dark));
         --success: light-dark(var(--success-light), var(--success-dark));
         --warn: light-dark(var(--warn-light), var(--warn-dark));
         --danger: light-dark(var(--danger-light), var(--danger-dark));
         --edited-bg: light-dark(var(--edited-bg-light), var(--edited-bg-dark));
         --new-bg: light-dark(var(--new-bg-light), var(--new-bg-dark));
-        --scrollbar-track: light-dark(#e2e8f0, #161c26);
-        --scrollbar-thumb: light-dark(#64748b, #8a99ad);
+        --scrollbar-track: light-dark(#e2e8f0, #0e1422);
+        --scrollbar-thumb: light-dark(#64748b, #475569);
+        --shadow-sm: light-dark(0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(0 0 0 / 0.35));
+        --shadow-md: light-dark(0 10px 28px rgb(15 23 42 / 0.10), 0 14px 36px rgb(0 0 0 / 0.45));
       }
 
       accent-color: var(--accent);
@@ -99,37 +149,112 @@
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      font-family: var(--font-sans);
+      font-size-adjust: from-font;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 420px at 85% -8%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+        radial-gradient(760px 360px at 12% 4%, color-mix(in srgb, var(--step2) 9%, transparent), transparent 70%);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.65;
+      text-align: start;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, caption {
+      text-wrap: balance;
+      line-height: 1.35;
+    }
+
+    p { text-wrap: pretty; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size-adjust: from-font;
+      font-size: 0.84em;
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.08rem 0.38rem;
+      border-radius: 6px;
     }
 
     .container {
-      max-inline-size: 1400px;
+      max-inline-size: 1420px;
       margin-inline: auto;
-      padding: 1rem;
+      padding: 1rem 1.25rem 2.5rem;
       display: grid;
-      gap: 1rem;
+      gap: 1.25rem;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
-    }
-
+    /* Compact Header */
     header.topbar {
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.9rem 1.15rem;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
-    .title-wrap h1 { margin: 0; font-size: 1.25rem; }
-    .title-wrap p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.875rem; }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-inline-size: 0;
+    }
+
+    .brand-logo {
+      inline-size: 42px;
+      block-size: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--step2));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.03em;
+      flex: none;
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    .title-wrap { min-inline-size: 0; }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .title-wrap h1 {
+      margin: 0;
+      font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .title-wrap p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .version-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    }
 
     .topbar-actions {
       display: flex;
@@ -138,15 +263,224 @@
       align-items: center;
     }
 
-    label { font-size: 0.85rem; font-weight: 600; display: inline-block; }
+    /* Cards & Clearly Separated Workflow Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
 
-    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .step-section {
+      position: relative;
+      border-inline-start: 4px solid var(--section-color, var(--accent));
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .step-section[data-step="1"] { --section-color: var(--step1); }
+    .step-section[data-step="2"] { --section-color: var(--step2); }
+    .step-section[data-step="3"] { --section-color: var(--step3); }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.95rem 1.25rem;
+      background: var(--surface-muted);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .step-badge {
+      inline-size: 30px;
+      min-block-size: 30px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--section-color) 16%, transparent);
+      color: var(--section-color);
+      border: 1px solid color-mix(in srgb, var(--section-color) 38%, transparent);
+      display: inline-grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+      flex: none;
+    }
+
+    .section-title-group h2 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      margin: 0.1rem 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .section-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .section-body {
+      padding: 1.15rem 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    /* Collapsible Quick Guide (content-first-noise-reduction) */
+    details.quick-guide {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+      padding: 0.65rem 0.95rem;
+    }
+
+    details.quick-guide summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--text);
+      list-style-position: inside;
+      user-select: none;
+    }
+
+    details.quick-guide[open] summary { margin-block-end: 0.6rem; color: var(--accent); }
+
+    .guide-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .guide-mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.82rem;
+    }
+
+    .guide-mini-card strong { display: block; margin-block-end: 0.25rem; color: var(--text); }
+    .guide-mini-card span { color: var(--muted); }
+
+    /* Toggletips / Tooltips (interest-triggered-tooltips) */
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .label-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .tip-btn {
+      min-block-size: 22px;
+      inline-size: 22px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1;
+      flex: none;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+
+    .tip-btn:hover,
+    .tip-btn:focus-visible,
+    .tip-btn:is(:interest-source, .interest-source) {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    [interestfor] {
+      --interest-delay-start: 0.18s;
+      interest-delay-start: var(--interest-delay-start);
+      --interest-delay-end: 0.1s;
+      interest-delay-end: var(--interest-delay-end);
+    }
+
+    .container:has([interestfor]:is(:interest-source, .interest-source)) [interestfor] {
+      --interest-delay-start: 0s;
+    }
+
+    [popover].tip-popover {
+      max-inline-size: min(340px, 90vw);
+      padding: 0.7rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      box-shadow: var(--shadow-md);
+      text-align: start;
+      overflow-wrap: break-word;
+    }
+
+    [popover].tip-popover:is(:popover-open, .\:popover-open) {
+      display: block;
+    }
+
+    @supports not selector(:popover-open) {
+      [popover].tip-popover:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    @supports (position-area: block-end) {
+      [popover].tip-popover {
+        inset: auto;
+        margin: 0;
+        position-area: block-end span-inline-end;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      }
+    }
+
+    @supports not (position-area: block-end) {
+      [popover].tip-popover {
+        position: fixed;
+        inset: auto 1rem 1rem 1rem;
+        inline-size: auto;
+        max-inline-size: 520px;
+        margin-inline: auto;
+      }
+    }
+
+    /* Form Controls */
+    label { font-size: 0.83rem; font-weight: 600; display: inline-block; color: var(--text); }
+
+    .field { display: flex; flex-direction: column; gap: 0.35rem; min-inline-size: 0; }
 
     .field-inline {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      min-block-size: 44px;
+      min-block-size: 42px;
+      padding: 0.35rem 0.6rem;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
     }
 
     input[type="text"],
@@ -156,29 +490,36 @@
     select,
     textarea {
       font: inherit;
-      font-size: max(1rem, 0.92rem);
+      font-size: 0.92rem;
       color: var(--text);
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 0.5rem 0.75rem;
       min-block-size: 42px;
       inline-size: 100%;
+      transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
     }
 
-    textarea { min-block-size: 150px; resize: vertical; }
+    input:hover, select:hover, textarea:hover {
+      border-color: var(--border-strong);
+    }
+
+    textarea { min-block-size: 160px; resize: vertical; }
 
     input.ltr, select.ltr, textarea.ltr {
       direction: ltr;
       text-align: left;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 0.88rem;
+      font-family: var(--font-mono);
+      font-size-adjust: from-font;
+      font-size: 0.85rem;
     }
 
     input:focus-visible,
     select:focus-visible,
     textarea:focus-visible,
     button:focus-visible,
+    summary:focus-visible,
     .table-wrapper:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
@@ -188,11 +529,11 @@
 
     button {
       font: inherit;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
       min-block-size: 40px;
       padding: 0.45rem 0.9rem;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
@@ -201,39 +542,113 @@
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
+      transition:
+        background-color 150ms var(--ease-out),
+        border-color 150ms var(--ease-out),
+        transform 120ms var(--ease-out),
+        box-shadow 150ms var(--ease-out);
     }
 
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    button:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: color-mix(in srgb, var(--surface-alt) 75%, var(--accent) 8%);
+    }
+
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+    button.primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--accent) 88%, #000000);
+      border-color: var(--accent);
+    }
+
     button.danger { background: var(--danger); color: #ffffff; border-color: var(--danger); }
-    button.small { min-block-size: 32px; padding: 0.25rem 0.6rem; font-size: 0.8rem; }
+    button.danger:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--danger) 88%, #000000);
+    }
+
+    button.ghost {
+      background: transparent;
+      border-color: var(--border);
+    }
+
+    button.small { min-block-size: 32px; padding: 0.22rem 0.65rem; font-size: 0.79rem; border-radius: 8px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      button, input, select, textarea, .tip-btn { transition: none; }
+      button:active:not(:disabled) { transform: none; }
+    }
 
     .grid-auth {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.85rem;
       align-items: end;
     }
 
-    .password-wrap { display: flex; gap: 0.35rem; }
+    .password-wrap { display: flex; gap: 0.4rem; }
     .password-wrap input { flex: 1 1 auto; }
 
     .status-banner {
-      padding: 0.65rem 0.9rem;
-      border-radius: 8px;
+      padding: 0.7rem 0.95rem;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface-alt);
-      font-size: 0.9rem;
+      background: var(--surface-muted);
+      font-size: 0.87rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.6rem;
     }
 
-    .status-banner[data-kind="success"] { border-color: var(--success); }
-    .status-banner[data-kind="error"] { border-color: var(--danger); color: var(--danger); }
-    .status-banner[data-kind="warn"] { border-color: var(--warn); }
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      inline-size: 9px;
+      block-size: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex: none;
+    }
+
+    .status-banner[data-kind="success"] {
+      border-color: color-mix(in srgb, var(--success) 55%, transparent);
+      background: color-mix(in srgb, var(--success) 9%, var(--surface));
+    }
+    .status-banner[data-kind="success"] .status-dot { background: var(--success); }
+
+    .status-banner[data-kind="error"] {
+      border-color: color-mix(in srgb, var(--danger) 60%, transparent);
+      background: color-mix(in srgb, var(--danger) 9%, var(--surface));
+      color: var(--danger);
+    }
+    .status-banner[data-kind="error"] .status-dot { background: var(--danger); }
+
+    .status-banner[data-kind="warn"] {
+      border-color: color-mix(in srgb, var(--warn) 60%, transparent);
+      background: color-mix(in srgb, var(--warn) 10%, var(--surface));
+    }
+    .status-banner[data-kind="warn"] .status-dot { background: var(--warn); }
+
+    /* Search & Filter Strip */
+    .filter-strip {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
 
     .search-grid {
       display: grid;
@@ -252,9 +667,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-block-start: 0.75rem;
-      padding-block-start: 0.75rem;
-      border-block-start: 1px solid var(--border);
     }
 
     .btn-group { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
@@ -263,12 +675,13 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.2rem 0.65rem;
+      padding: 0.25rem 0.7rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
     .pill.edited { border-color: var(--warn); background: var(--edited-bg); }
@@ -278,22 +691,31 @@
     .tablist {
       display: flex;
       overflow-x: auto;
-      gap: 0.5rem;
+      gap: 0.35rem;
       border-block-end: 1px solid var(--border);
-      margin-block-end: 1rem;
+      padding-inline: 0.25rem;
     }
 
     [role="tab"] {
       position: relative;
       flex: none;
       border: none;
-      border-radius: 8px 8px 0 0;
+      border-radius: 10px 10px 0 0;
       background: transparent;
-      padding: 0.6rem 1rem;
+      padding: 0.65rem 1.1rem;
       color: var(--muted);
+      font-weight: 600;
     }
 
-    [role="tab"][aria-selected="true"] { color: var(--accent); }
+    [role="tab"]:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    [role="tab"][aria-selected="true"] {
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+    }
 
     [role="tab"][aria-selected="true"]::after {
       content: "";
@@ -302,34 +724,56 @@
       border-block-end: 3px solid var(--accent);
     }
 
+    .tab-intro {
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-block-end: 0.9rem;
+    }
+
     .bulk-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 0.95rem;
     }
 
     fieldset.op-box {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem;
+      border-radius: 14px;
+      background: var(--surface-muted);
+      padding: 0.85rem 0.95rem 0.95rem;
       margin: 0;
       display: grid;
-      gap: 0.5rem;
+      gap: 0.65rem;
       align-content: start;
     }
 
-    fieldset.op-box legend { font-size: 0.88rem; font-weight: 700; padding-inline: 0.35rem; }
+    fieldset.op-box legend {
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 0.18rem 0.6rem;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text);
+    }
 
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
 
     /* Responsive table */
     .table-wrapper {
       overflow: auto;
       max-inline-size: 100%;
-      max-block-size: min(560px, 72vh);
+      max-block-size: min(580px, 72vh);
       container-type: inline-size;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       background: var(--surface);
     }
 
@@ -339,33 +783,49 @@
       .table-wrapper::-webkit-scrollbar-track { background: var(--scrollbar-track); }
     }
 
-    table { inline-size: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.86rem; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+    }
 
     caption {
       text-align: start;
-      padding: 0.6rem 0.75rem;
-      font-weight: 700;
-      font-size: 0.92rem;
+      padding: 0.7rem 0.9rem;
+      font-weight: 600;
+      font-size: 0.84rem;
       color: var(--muted);
+      background: var(--surface-muted);
+      border-block-end: 1px solid var(--border);
     }
 
     thead { position: sticky; inset-block-start: 0; z-index: 2; background: var(--surface-alt); }
 
     th, td {
-      padding: 0.55rem 0.65rem;
+      padding: 0.62rem 0.75rem;
       border-block-end: 1px solid var(--border);
       text-align: start;
       vertical-align: middle;
     }
 
-    tbody tr:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+    thead th {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-muted) 45%, transparent); }
+    tbody tr:hover { background: color-mix(in srgb, var(--accent) 9%, transparent); }
     tbody tr.row-edited { background: var(--edited-bg); }
     tbody tr.row-new { background: var(--new-bg); }
 
     tbody th.row-remark {
       position: sticky;
       inset-inline-start: 0;
-      background: inherit;
+      background: var(--surface);
       font-weight: 600;
       z-index: 1;
       max-inline-size: 280px;
@@ -373,43 +833,49 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    tbody tr.row-edited th.row-remark { background: var(--edited-bg); }
+    tbody tr.row-new th.row-remark { background: var(--new-bg); }
 
     .mono {
       direction: ltr;
       text-align: left;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      font-size-adjust: from-font;
+      font-size: 0.8rem;
     }
 
     .badge {
-      display: inline-block;
-      padding: 0.12rem 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.14rem 0.5rem;
       border-radius: 6px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       border: 1px solid var(--border);
+      background: var(--surface);
     }
 
-    .badge-on { color: var(--success); border-color: var(--success); }
-    .badge-off { color: var(--danger); border-color: var(--danger); }
-    .badge-edited { color: var(--warn); border-color: var(--warn); }
-    .badge-new { color: var(--success); border-color: var(--success); }
+    .badge-on { color: var(--success); border-color: color-mix(in srgb, var(--success) 55%, transparent); background: color-mix(in srgb, var(--success) 10%, var(--surface)); }
+    .badge-off { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 55%, transparent); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); }
+    .badge-edited { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 60%, transparent); background: var(--edited-bg); }
+    .badge-new { color: var(--success); border-color: color-mix(in srgb, var(--success) 60%, transparent); background: var(--new-bg); }
 
     @container (width < 700px) {
       table, thead, tbody, tr, th, td { display: block; }
       thead { display: none; }
       tbody tr {
-        margin-block-end: 0.75rem;
+        margin: 0.65rem;
         border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 0.35rem;
+        border-radius: 12px;
+        padding: 0.45rem;
       }
       tbody th.row-remark {
         position: static;
         max-inline-size: none;
         white-space: normal;
         background: var(--surface-alt);
-        border-radius: 6px;
+        border-radius: 8px;
       }
       table {
         --label-select: "انتخاب";
@@ -435,444 +901,664 @@
 
     .staging-bar {
       position: sticky;
-      inset-block-end: 0.75rem;
+      inset-block-end: 0.85rem;
       z-index: 5;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      background: var(--surface);
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      backdrop-filter: blur(12px);
       border: 2px solid var(--accent);
-      border-radius: 12px;
-      padding: 0.75rem 1rem;
-      box-shadow: 0 10px 30px rgb(0 0 0 / 0.28);
+      border-radius: 14px;
+      padding: 0.8rem 1.1rem;
+      box-shadow: var(--shadow-md);
     }
 
+    /* Native Modals */
     dialog {
       background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      max-inline-size: min(860px, 94vw);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 1.35rem;
+      max-inline-size: min(920px, 94vw);
       inline-size: 100%;
+      box-shadow: var(--shadow-md);
     }
 
     dialog:modal { overscroll-behavior: contain; }
-    dialog::backdrop { background: rgb(0 0 0 / 0.62); overflow: hidden; overscroll-behavior: contain; }
+    dialog::backdrop { background: rgb(2 6 23 / 0.72); backdrop-filter: blur(4px); overflow: hidden; overscroll-behavior: contain; }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block-end: 0.75rem;
+      margin-block-end: 0.85rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .dialog-header h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
 
     .dialog-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 0.5rem;
+      gap: 0.55rem;
       margin-block-start: 1rem;
+      padding-block-start: 0.85rem;
+      border-block-start: 1px solid var(--border);
     }
 
     .diff-list { max-block-size: 55vh; overflow: auto; display: grid; gap: 0.65rem; }
-    .diff-item { border: 1px solid var(--border); border-radius: 8px; padding: 0.65rem; background: var(--surface-alt); font-size: 0.85rem; }
-    .diff-change { display: grid; gap: 0.25rem; margin-block-start: 0.35rem; padding-block-start: 0.35rem; border-block-start: 1px dashed var(--border); }
+    .diff-item { border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.85rem; background: var(--surface-alt); font-size: 0.85rem; }
+    .diff-change { display: grid; gap: 0.25rem; margin-block-start: 0.4rem; padding-block-start: 0.4rem; border-block-start: 1px dashed var(--border); }
     .diff-old { color: var(--danger); text-decoration: line-through; }
     .diff-new { color: var(--success); font-weight: 600; }
 
+    /* Documentation Viewer inside #docs-dialog */
+    .docs-body {
+      max-block-size: 62vh;
+      overflow: auto;
+      padding-inline-end: 0.25rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .docs-card {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+      font-size: 0.84rem;
+    }
+
+    .docs-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+
+    .docs-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .docs-table th, .docs-table td {
+      font-size: 0.82rem;
+      padding: 0.5rem 0.65rem;
+    }
+
     .hint { font-size: 0.8rem; color: var(--muted); }
+    .external-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .external-link:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="card topbar">
-      <div class="title-wrap">
-        <h1>ویرایشگر بولک هاست‌های پاسارگارد</h1>
-        <p>ویرایش گروهی، کلون دسته‌جمعی، پیش‌نمایش تغییرات و ارسال یکجا به <code>PUT /api/hosts</code> (بدون ذخیره اطلاعات روی سرور)</p>
+    <!-- Top Production Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">PG</div>
+        <div class="title-wrap">
+          <div class="title-row">
+            <h1>ویرایشگر گروهی هاست‌های پاسارگارد</h1>
+            <span class="version-badge">pgbulkhosteditor</span>
+          </div>
+          <p>ویرایش گروهی، کلون دسته‌جمعی، پیش‌نمایش Diff و خروجی JSON برای <code>PUT /api/hosts</code> بدون ارسال اطلاعات به سرور واسط</p>
+        </div>
       </div>
+
       <div class="topbar-actions">
-        <button type="button" id="theme-toggle-btn" aria-pressed="false">تغییر تم (روشن/تیره)</button>
-        <button type="button" id="json-io-btn">ورود / خروجی JSON (آفلاین)</button>
-        <button type="button" id="backup-btn" disabled>دانلود بکاپ JSON</button>
-        <button type="button" id="reload-btn" disabled>بارگذاری مجدد از پنل</button>
+        <button type="button" id="open-docs-btn" class="primary">مشاهده مستندات و راهنما</button>
+        <button type="button" id="json-io-btn">JSON آفلاین</button>
+        <button type="button" id="backup-btn" disabled>بکاپ JSON</button>
+        <button type="button" id="reload-btn" disabled>بارگذاری مجدد</button>
+        <button type="button" id="theme-toggle-btn" aria-pressed="false" aria-label="تغییر تم روشن و تیره">تم روشن/تیره</button>
       </div>
     </header>
 
-    <section class="card" aria-labelledby="auth-heading">
-      <h2 id="auth-heading" style="margin-block-start:0; font-size:1rem;">۱. اتصال به پنل پاسارگارد</h2>
-      <form id="connect-form" aria-labelledby="auth-heading">
-        <div class="grid-auth">
-          <div class="field">
-            <label for="panel-url">آدرس پنل <span aria-hidden="true">*</span></label>
-            <input type="url" id="panel-url" name="panel_url" class="ltr" required
-                   placeholder="https://panel.example.com"
-                   autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false">
+    <!-- Step 1: Connect -->
+    <section class="card step-section" data-step="1" aria-labelledby="auth-heading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="step-badge" aria-hidden="true">۱</span>
+          <div>
+            <h2 id="auth-heading">اتصال و احراز هویت پنل پاسارگارد</h2>
+            <p class="section-subtitle">به پنل وصل شوید تا لیست هاست‌ها از <code>GET /api/hosts</code> بارگذاری شود (یا از JSON آفلاین استفاده کنید).</p>
           </div>
-          <div class="field">
-            <label for="transport-mode">حالت اتصال</label>
-            <select id="transport-mode" name="transport_mode">
-              <option value="auto">خودکار (تشخیص سرور لوکال / مستقیم)</option>
-              <option value="direct">مستقیم از مرورگر (مناسب GitHub Pages)</option>
-              <option value="proxy">پروکسی لوکال (server.py)</option>
-            </select>
+        </div>
+        <div class="section-meta">
+          <button type="button" class="tip-btn" interestfor="tip-section-1" popovertarget="tip-section-1" popovertargetaction="show" aria-label="راهنمای بخش اتصال به پنل">؟</button>
+          <div id="tip-section-1" popover="hint" class="tip-popover">
+            <strong>راهنمای اتصال:</strong> روی GitHub Pages مرورگر مستقیماً به پنل <code>https://</code> وصل می‌شود. اگر پنل CORS یا کلودفلر محدودکننده دارد، فایل <code>server.py</code> را لوکال اجرا کنید یا از دکمه <strong>JSON آفلاین</strong> خروجی Swagger <code>/docs</code> را وارد کنید.
           </div>
-          <div class="field">
-            <label for="auth-mode">روش احراز هویت</label>
-            <select id="auth-mode" name="auth_mode">
-              <option value="password">نام کاربری و رمز عبور</option>
-              <option value="token">توکن / API Key (pg_key_...)</option>
-            </select>
-          </div>
-          <div class="field" id="username-field">
-            <label for="username">نام کاربری ادمین</label>
-            <input type="text" id="username" name="username" class="ltr"
-                   autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false">
-          </div>
-          <div class="field" id="password-field">
-            <label for="password">رمز عبور</label>
-            <div class="password-wrap">
-              <input type="password" id="password" name="password" class="ltr" autocomplete="current-password">
-              <button type="button" id="toggle-password-btn" aria-pressed="false" aria-label="نمایش رمز عبور">نمایش</button>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <details class="quick-guide">
+          <summary>نحوه استفاده سریع (۳ گام امن بدون تغییر مستقیم تا زمان تأیید)</summary>
+          <div class="guide-steps-grid">
+            <div class="guide-mini-card">
+              <strong>گام ۱ — دریافت لیست</strong>
+              <span>با یوزرنیم/رمز، توکن JWT یا <code>pg_key_...</code> متصل شوید. لینک‌های <code>/dashboard</code> خودکار اصلاح می‌شوند.</span>
+            </div>
+            <div class="guide-mini-card">
+              <strong>گام ۲ — ویرایش یا کلون</strong>
+              <span>هاست‌ها را در جدول تیک بزنید و از بخش ۲ تغییرات گروهی یا کلون با پسوند/آدرس جدید را روی <em>پیش‌نویس</em> بزنید.</span>
+            </div>
+            <div class="guide-mini-card">
+              <strong>گام ۳ — پیش‌نمایش و اعمال</strong>
+              <span>قبل از ذخیره، <strong>Diff دقیق قبل/بعد</strong> را ببینید، بکاپ بگیرید و با یک کلیک روی پنل اعمال کنید.</span>
             </div>
           </div>
-          <div class="field" id="token-field" hidden>
-            <label for="bearer-token">Bearer Token / API Key</label>
-            <input type="text" id="bearer-token" name="bearer_token" class="ltr"
-                   autocorrect="off" autocapitalize="none" spellcheck="false">
+        </details>
+
+        <form id="connect-form" aria-labelledby="auth-heading">
+          <div class="grid-auth">
+            <div class="field">
+              <div class="label-row">
+                <label for="panel-url">آدرس پنل <span aria-hidden="true">*</span></label>
+                <button type="button" class="tip-btn" interestfor="tip-panel-url" popovertarget="tip-panel-url" popovertargetaction="show" aria-label="راهنمای آدرس پنل">؟</button>
+                <div id="tip-panel-url" popover="hint" class="tip-popover">
+                  فقط دامنه و پورت پنل را وارد کنید، مثلاً <code>https://panel.example.com</code>. اگر آخر آن <code>/dashboard/hosts</code> باشد خودکار حذف می‌شود.
+                </div>
+              </div>
+              <input type="url" id="panel-url" name="panel_url" class="ltr" required
+                     placeholder="https://panel.example.com"
+                     autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false">
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="transport-mode">حالت اتصال</label>
+                <button type="button" class="tip-btn" interestfor="tip-transport" popovertarget="tip-transport" popovertargetaction="show" aria-label="راهنمای حالت اتصال">؟</button>
+                <div id="tip-transport" popover="hint" class="tip-popover">
+                  در حالت «خودکار» اگر <code>server.py</code> لوکال در حال اجرا باشد از پروکسی استفاده می‌شود (برای دور زدن CORS و کلودفلر 1010) و در غیاب آن مستقیم از مرورگر وصل می‌شود.
+                </div>
+              </div>
+              <select id="transport-mode" name="transport_mode">
+                <option value="auto">خودکار (تشخیص سرور لوکال / مستقیم)</option>
+                <option value="direct">مستقیم از مرورگر (مناسب GitHub Pages)</option>
+                <option value="proxy">پروکسی لوکال (server.py)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="auth-mode">روش احراز هویت</label>
+                <button type="button" class="tip-btn" interestfor="tip-auth-mode" popovertarget="tip-auth-mode" popovertargetaction="show" aria-label="راهنمای روش احراز هویت">؟</button>
+                <div id="tip-auth-mode" popover="hint" class="tip-popover">
+                  می‌توانید با نام کاربری/رمز ادمین لاگین کنید یا کلیدهای API جدید پاسارگارد (شروع‌شده با <code>pg_key_...</code>) و Bearer JWT را مستقیماً وارد کنید.
+                </div>
+              </div>
+              <select id="auth-mode" name="auth_mode">
+                <option value="password">نام کاربری و رمز عبور</option>
+                <option value="token">توکن / API Key (pg_key_...)</option>
+              </select>
+            </div>
+
+            <div class="field" id="username-field">
+              <label for="username">نام کاربری ادمین</label>
+              <input type="text" id="username" name="username" class="ltr"
+                     autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false">
+            </div>
+
+            <div class="field" id="password-field">
+              <label for="password">رمز عبور</label>
+              <div class="password-wrap">
+                <input type="password" id="password" name="password" class="ltr" autocomplete="current-password">
+                <button type="button" id="toggle-password-btn" aria-pressed="false" aria-label="نمایش رمز عبور">نمایش</button>
+              </div>
+            </div>
+
+            <div class="field" id="token-field" hidden>
+              <label for="bearer-token">Bearer Token / API Key</label>
+              <input type="text" id="bearer-token" name="bearer_token" class="ltr"
+                     placeholder="pg_key_... یا JWT"
+                     autocorrect="off" autocapitalize="none" spellcheck="false">
+            </div>
+
+            <div class="field-inline" id="insecure-ssl-wrap">
+              <input type="checkbox" id="insecure-ssl" name="insecure_ssl">
+              <label for="insecure-ssl">نادیده گرفتن SSL (فقط در پروکسی لوکال)</label>
+            </div>
+
+            <div>
+              <button type="submit" class="primary" id="connect-btn" style="inline-size:100%;">اتصال و دریافت هاست‌ها</button>
+            </div>
           </div>
-          <div class="field-inline" id="insecure-ssl-wrap">
-            <input type="checkbox" id="insecure-ssl" name="insecure_ssl">
-            <label for="insecure-ssl">نادیده گرفتن SSL (فقط در پروکسی لوکال)</label>
-          </div>
+        </form>
+
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+          <span class="status-indicator">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-text">در حال بررسی حالت اتصال...</span>
+          </span>
+          <span id="host-counts-text" class="hint"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Bulk Operations -->
+    <section class="card step-section" data-step="2" aria-labelledby="bulk-heading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="step-badge" aria-hidden="true">۲</span>
           <div>
-            <button type="submit" class="primary" id="connect-btn" style="inline-size:100%;">اتصال و دریافت هاست‌ها</button>
+            <h2 id="bulk-heading">عملیات گروهی روی هاست‌های انتخاب‌شده</h2>
+            <p class="section-subtitle">ابتدا از جدول پایین ردیف‌ها را انتخاب کنید، سپس تغییرات را در پیش‌نویس آماده کنید.</p>
           </div>
         </div>
-      </form>
-      <div id="status-banner" class="status-banner" role="status" aria-live="polite" style="margin-block-start:0.75rem;">
-        <span id="status-text">در حال بررسی حالت اتصال...</span>
-        <span id="host-counts-text" class="hint"></span>
+        <div class="section-meta">
+          <button type="button" class="tip-btn" interestfor="tip-section-2" popovertarget="tip-section-2" popovertargetaction="show" aria-label="راهنمای بخش عملیات بولک">؟</button>
+          <div id="tip-section-2" popover="hint" class="tip-popover">
+            تمام تغییرات این بخش ابتدا فقط داخل <strong>پیش‌نویس مرورگر</strong> (با رنگ زرد برای ویرایش و سبز برای کلون) ثبت می‌شوند تا قبل از ارسال به پنل بتوانید آن‌ها را بررسی و مقایسه کنید.
+          </div>
+        </div>
+      </div>
+
+      <div class="section-body">
+        <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="نوع عملیات بولک">
+          <button type="button" role="tab" id="tab-edit" aria-selected="true" focusgroupstart>ویرایش گروهی (Bulk Edit)</button>
+          <button type="button" role="tab" id="tab-clone" aria-selected="false">کلون گروهی (Bulk Clone)</button>
+        </div>
+
+        <div id="panel-edit" role="tabpanel" aria-labelledby="tab-edit">
+          <div class="tab-intro">
+            فیلدهایی که روی «تغییر نده» یا «خالی» بمانند دست‌نخورده باقی می‌مانند. برای آشنایی با متغیرها (مثل <code>{SERVER_IP}</code>) دکمه <strong>مشاهده مستندات</strong> بالای صفحه را ببینید.
+          </div>
+          <form id="bulk-edit-form">
+            <div class="bulk-grid">
+              <fieldset class="op-box">
+                <legend>
+                  <span>نام هاست (Remark)</span>
+                  <button type="button" class="tip-btn" interestfor="tip-edit-remark" popovertarget="tip-edit-remark" popovertargetaction="show" aria-label="راهنمای تغییر Remark">؟</button>
+                  <div id="tip-edit-remark" popover="hint" class="tip-popover">
+                    با Find/Replace فقط بخش خاصی از اسم (مثلاً <code>(tun2)</code> به <code>(Server 2)</code>) عوض می‌شود. Prefix به ابتدا و Suffix به انتهای نام اضافه می‌شود.
+                  </div>
+                </legend>
+                <div class="two-col">
+                  <div class="field">
+                    <label for="edit-remark-find">پیدا کن (Find)</label>
+                    <input type="text" id="edit-remark-find" name="remark_find" class="ltr" placeholder="(tun2)"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="edit-remark-replace">جایگزین کن (Replace)</label>
+                    <input type="text" id="edit-remark-replace" name="remark_replace" class="ltr" placeholder="(Server 2)"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                </div>
+                <div class="two-col">
+                  <div class="field">
+                    <label for="edit-remark-prefix">پیشوند (Prefix)</label>
+                    <input type="text" id="edit-remark-prefix" name="remark_prefix" class="ltr"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="edit-remark-suffix">پسوند (Suffix)</label>
+                    <input type="text" id="edit-remark-suffix" name="remark_suffix" class="ltr"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="op-box">
+                <legend>
+                  <span>آدرس (Address)</span>
+                  <button type="button" class="tip-btn" interestfor="tip-edit-address" popovertarget="tip-edit-address" popovertargetaction="show" aria-label="راهنمای فیلد Address">؟</button>
+                  <div id="tip-edit-address" popover="hint" class="tip-popover">
+                    آدرس می‌تواند IP، دامنه، وایلدکارد <code>*</code> یا متغیرهایی مثل <code>{SERVER_IP}</code> و <code>{TUN1DOMAIN}</code> باشد. چند آدرس را با کاما جدا کنید.
+                  </div>
+                </legend>
+                <div class="field">
+                  <label for="edit-address-mode">حالت تغییر</label>
+                  <select id="edit-address-mode" name="address_mode">
+                    <option value="keep">تغییر نده</option>
+                    <option value="set">جایگزینی کل لیست آدرس (با کاما جدا کنید)</option>
+                    <option value="replace_text">جایگزینی متن داخل آدرس‌ها</option>
+                    <option value="add">افزودن به لیست آدرس‌ها</option>
+                    <option value="remove">حذف از لیست آدرس‌ها</option>
+                  </select>
+                </div>
+                <div class="field" id="edit-address-val-wrap" hidden>
+                  <label for="edit-address-val">مقدار آدرس</label>
+                  <input type="text" id="edit-address-val" name="address_val" class="ltr" placeholder="{TUN1DOMAIN}"
+                         autocorrect="off" autocapitalize="none" spellcheck="false">
+                </div>
+                <div class="two-col" id="edit-address-rep-wrap" hidden>
+                  <div class="field">
+                    <label for="edit-address-find">متن قبلی</label>
+                    <input type="text" id="edit-address-find" name="address_find" class="ltr"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="edit-address-replace">متن جدید</label>
+                    <input type="text" id="edit-address-replace" name="address_replace" class="ltr"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="op-box">
+                <legend>
+                  <span>پورت و Inbound</span>
+                  <button type="button" class="tip-btn" interestfor="tip-edit-port" popovertarget="tip-edit-port" popovertargetaction="show" aria-label="راهنمای پورت و Inbound">؟</button>
+                  <div id="tip-edit-port" popover="hint" class="tip-popover">
+                    اگر پورت روی حالت <code>null</code> (⚙️) تنظیم شود، هاست به صورت خودکار از پورت پیکربندی‌شده در Inbound مربوطه ارث‌بری می‌کند. توجه: <code>inbound_tag</code> باید به گروه کاربری اختصاص داده شده باشد.
+                  </div>
+                </legend>
+                <div class="field">
+                  <label for="edit-port-mode">تغییر پورت</label>
+                  <select id="edit-port-mode" name="port_mode">
+                    <option value="keep">تغییر نده</option>
+                    <option value="set">تنظیم پورت عددی</option>
+                    <option value="null">پیش‌فرض اینباند (null / ⚙️)</option>
+                  </select>
+                </div>
+                <div class="field" id="edit-port-val-wrap" hidden>
+                  <label for="edit-port-val">شماره پورت (1 تا 65535)</label>
+                  <input type="text" id="edit-port-val" name="port_val" class="ltr" inputmode="numeric" pattern="\d{1,5}">
+                </div>
+                <div class="field">
+                  <label for="edit-inbound-mode">تغییر Inbound Tag</label>
+                  <select id="edit-inbound-mode" name="inbound_mode">
+                    <option value="keep">تغییر نده</option>
+                    <option value="set">تنظیم مقدار جدید</option>
+                    <option value="replace_text">جایگزینی متنی</option>
+                  </select>
+                </div>
+                <div class="field" id="edit-inbound-val-wrap" hidden>
+                  <label for="edit-inbound-val">Inbound Tag جدید</label>
+                  <input type="text" id="edit-inbound-val" name="inbound_val" class="ltr"
+                         autocorrect="off" autocapitalize="none" spellcheck="false">
+                </div>
+                <div class="two-col" id="edit-inbound-rep-wrap" hidden>
+                  <div class="field">
+                    <label for="edit-inbound-find">متن قبلی</label>
+                    <input type="text" id="edit-inbound-find" name="inbound_find" class="ltr"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="edit-inbound-replace">متن جدید</label>
+                    <input type="text" id="edit-inbound-replace" name="inbound_replace" class="ltr"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="op-box">
+                <legend>
+                  <span>SNI / Host / Path و وضعیت</span>
+                  <button type="button" class="tip-btn" interestfor="tip-edit-sni" popovertarget="tip-edit-sni" popovertargetaction="show" aria-label="راهنمای SNI و وضعیت">؟</button>
+                  <div id="tip-edit-sni" popover="hint" class="tip-popover">
+                    مقادیر SNI و Host با کاما از هم جدا می‌شوند و در هر درخواست اشتراک یکی تصادفی انتخاب می‌شود. گزینه <code>is_disabled</code> بدون حذف هاست، آن را از اشتراک مخفی می‌کند.
+                  </div>
+                </legend>
+                <div class="field">
+                  <label for="edit-sni-val">SNI جدید (اختیاری، با کاما جدا کنید)</label>
+                  <input type="text" id="edit-sni-val" name="sni_val" class="ltr" placeholder="خالی = بدون تغییر"
+                         autocorrect="off" autocapitalize="none" spellcheck="false">
+                </div>
+                <div class="field">
+                  <label for="edit-host-val">Host Header جدید (اختیاری، با کاما جدا کنید)</label>
+                  <input type="text" id="edit-host-val" name="host_val" class="ltr" placeholder="خالی = بدون تغییر"
+                         autocorrect="off" autocapitalize="none" spellcheck="false">
+                </div>
+                <div class="field">
+                  <label for="edit-path-val">Path جدید (اختیاری)</label>
+                  <input type="text" id="edit-path-val" name="path_val" class="ltr" placeholder="خالی = بدون تغییر"
+                         autocorrect="off" autocapitalize="none" spellcheck="false">
+                </div>
+                <div class="two-col">
+                  <div class="field">
+                    <label for="edit-disabled">وضعیت فعال/غیرفعال</label>
+                    <select id="edit-disabled" name="is_disabled">
+                      <option value="keep">تغییر نده</option>
+                      <option value="false">فعال (Enable)</option>
+                      <option value="true">غیرفعال (Disable)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="edit-allowinsecure">AllowInsecure</label>
+                    <select id="edit-allowinsecure" name="allowinsecure">
+                      <option value="keep">تغییر نده</option>
+                      <option value="true">True</option>
+                      <option value="false">False</option>
+                    </select>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="btn-group" style="margin-block-start:0.95rem;">
+              <button type="submit" class="primary" id="stage-edit-btn">اعمال تغییرات در پیش‌نویس (روی موارد انتخاب‌شده)</button>
+              <button type="button" id="reset-edit-form-btn">پاک کردن فرم</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="panel-clone" role="tabpanel" aria-labelledby="tab-clone" hidden>
+          <div class="tab-intro">
+            از هاست‌های تیک‌خورده یک کپی کامل (بدون <code>id</code>) می‌سازد و اولویت آن‌ها را به ترتیب افزایش می‌دهد تا در یک <code>PUT /api/hosts</code> به‌صورت هاست جدید روی پنل ثبت شوند.
+          </div>
+          <form id="bulk-clone-form">
+            <div class="bulk-grid">
+              <fieldset class="op-box">
+                <legend>
+                  <span>نام (Remark) در کلون‌ها</span>
+                  <button type="button" class="tip-btn" interestfor="tip-clone-remark" popovertarget="tip-clone-remark" popovertargetaction="show" aria-label="راهنمای نام‌گذاری کلون‌ها">؟</button>
+                  <div id="tip-clone-remark" popover="hint" class="tip-popover">
+                    مثلاً در Find بنویسید <code>(Server 1)</code> و در Replace بنویسید <code>(Server 2)</code>، یا فقط Suffix مثل <code> (Backup)</code> اضافه کنید.
+                  </div>
+                </legend>
+                <div class="two-col">
+                  <div class="field">
+                    <label for="clone-remark-find">پیدا کن (اختیاری)</label>
+                    <input type="text" id="clone-remark-find" name="clone_remark_find" class="ltr"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="clone-remark-replace">جایگزین کن</label>
+                    <input type="text" id="clone-remark-replace" name="clone_remark_replace" class="ltr"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                </div>
+                <div class="two-col">
+                  <div class="field">
+                    <label for="clone-remark-prefix">پیشوند (Prefix)</label>
+                    <input type="text" id="clone-remark-prefix" name="clone_remark_prefix" class="ltr"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="clone-remark-suffix">پسوند (Suffix)</label>
+                    <input type="text" id="clone-remark-suffix" name="clone_remark_suffix" class="ltr" placeholder=" (Server 2)"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="op-box">
+                <legend>
+                  <span>آدرس (Address) در کلون‌ها</span>
+                  <button type="button" class="tip-btn" interestfor="tip-clone-address" popovertarget="tip-clone-address" popovertargetaction="show" aria-label="راهنمای آدرس کلون‌ها">؟</button>
+                  <div id="tip-clone-address" popover="hint" class="tip-popover">
+                    مناسب انتقال روی تونل یا سرور ایران جدید: کافی است متغیر جدید (مثل <code>{TUN2DOMAIN}</code>) را بگذارید تا تمام کلون‌ها آدرس جدید بگیرند.
+                  </div>
+                </legend>
+                <div class="field">
+                  <label for="clone-address-mode">حالت آدرس</label>
+                  <select id="clone-address-mode" name="clone_address_mode">
+                    <option value="set">تنظیم آدرس جدید (جایگزینی کامل لیست)</option>
+                    <option value="replace_text">جایگزینی متنی داخل آدرس</option>
+                    <option value="keep">مثل هاست اصلی بماند</option>
+                  </select>
+                </div>
+                <div class="field" id="clone-address-val-wrap">
+                  <label for="clone-address-val">آدرس یا متغیر جدید</label>
+                  <input type="text" id="clone-address-val" name="clone_address_val" class="ltr" placeholder="{TUN2DOMAIN}"
+                         autocorrect="off" autocapitalize="none" spellcheck="false">
+                </div>
+                <div class="two-col" id="clone-address-rep-wrap" hidden>
+                  <div class="field">
+                    <label for="clone-address-find">متن قبلی</label>
+                    <input type="text" id="clone-address-find" name="clone_address_find" class="ltr"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="clone-address-replace">متن جدید</label>
+                    <input type="text" id="clone-address-replace" name="clone_address_replace" class="ltr"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="op-box">
+                <legend>
+                  <span>تنظیمات اختیاری کلون‌ها</span>
+                  <button type="button" class="tip-btn" interestfor="tip-clone-opt" popovertarget="tip-clone-opt" popovertargetaction="show" aria-label="راهنمای تنظیمات اختیاری کلون">؟</button>
+                  <div id="tip-clone-opt" popover="hint" class="tip-popover">
+                    در صورت نیاز می‌توانید هم‌زمان Inbound کلون‌ها را تغییر دهید، پورت جدید بدهید (یا <code>null</code> بنویسید) و وضعیت اولیه را تعیین کنید.
+                  </div>
+                </legend>
+                <div class="two-col">
+                  <div class="field">
+                    <label for="clone-inbound-find">تغییر Inbound (Find)</label>
+                    <input type="text" id="clone-inbound-find" name="clone_inbound_find" class="ltr"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="clone-inbound-replace">جایگزین Inbound</label>
+                    <input type="text" id="clone-inbound-replace" name="clone_inbound_replace" class="ltr"
+                           autocorrect="off" autocapitalize="none" spellcheck="false">
+                  </div>
+                </div>
+                <div class="two-col">
+                  <div class="field">
+                    <label for="clone-port">پورت جدید (خالی = مثل اصلی)</label>
+                    <input type="text" id="clone-port" name="clone_port" class="ltr" inputmode="numeric" placeholder="یا null">
+                  </div>
+                  <div class="field">
+                    <label for="clone-disabled">وضعیت اولیه کلون</label>
+                    <select id="clone-disabled" name="clone_disabled">
+                      <option value="keep">مثل هاست اصلی</option>
+                      <option value="false">فعال (Enabled)</option>
+                      <option value="true">غیرفعال (Disabled)</option>
+                    </select>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="btn-group" style="margin-block-start:0.95rem;">
+              <button type="submit" class="primary" id="stage-clone-btn">ساخت کلون‌ها در پیش‌نویس</button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 
-    <section class="card" aria-labelledby="bulk-heading">
-      <h2 id="bulk-heading" style="margin-block-start:0; font-size:1rem;">۲. عملیات بولک روی هاست‌های انتخاب‌شده</h2>
-
-      <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="نوع عملیات بولک">
-        <button type="button" role="tab" id="tab-edit" aria-selected="true" focusgroupstart>ویرایش گروهی (Bulk Edit)</button>
-        <button type="button" role="tab" id="tab-clone" aria-selected="false">کلون گروهی (Bulk Clone)</button>
-      </div>
-
-      <div id="panel-edit" role="tabpanel" aria-labelledby="tab-edit">
-        <form id="bulk-edit-form">
-          <div class="bulk-grid">
-            <fieldset class="op-box">
-              <legend>نام هاست (Remark)</legend>
-              <div class="two-col">
-                <div class="field">
-                  <label for="edit-remark-find">پیدا کن (Find)</label>
-                  <input type="text" id="edit-remark-find" name="remark_find" class="ltr" placeholder="(tun2)"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="edit-remark-replace">جایگزین کن (Replace)</label>
-                  <input type="text" id="edit-remark-replace" name="remark_replace" class="ltr" placeholder="(Server 2)"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-              </div>
-              <div class="two-col">
-                <div class="field">
-                  <label for="edit-remark-prefix">پیشوند (Prefix)</label>
-                  <input type="text" id="edit-remark-prefix" name="remark_prefix" class="ltr"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="edit-remark-suffix">پسوند (Suffix)</label>
-                  <input type="text" id="edit-remark-suffix" name="remark_suffix" class="ltr"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="op-box">
-              <legend>آدرس (Address)</legend>
-              <div class="field">
-                <label for="edit-address-mode">حالت تغییر</label>
-                <select id="edit-address-mode" name="address_mode">
-                  <option value="keep">تغییر نده</option>
-                  <option value="set">جایگزینی کل لیست آدرس (با کاما جدا کنید)</option>
-                  <option value="replace_text">جایگزینی متن داخل آدرس‌ها</option>
-                  <option value="add">افزودن به لیست آدرس‌ها</option>
-                  <option value="remove">حذف از لیست آدرس‌ها</option>
-                </select>
-              </div>
-              <div class="field" id="edit-address-val-wrap" hidden>
-                <label for="edit-address-val">مقدار آدرس</label>
-                <input type="text" id="edit-address-val" name="address_val" class="ltr" placeholder="{TUN1DOMAIN}"
-                       autocorrect="off" autocapitalize="none" spellcheck="false">
-              </div>
-              <div class="two-col" id="edit-address-rep-wrap" hidden>
-                <div class="field">
-                  <label for="edit-address-find">متن قبلی</label>
-                  <input type="text" id="edit-address-find" name="address_find" class="ltr"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="edit-address-replace">متن جدید</label>
-                  <input type="text" id="edit-address-replace" name="address_replace" class="ltr"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="op-box">
-              <legend>پورت و Inbound</legend>
-              <div class="field">
-                <label for="edit-port-mode">تغییر پورت</label>
-                <select id="edit-port-mode" name="port_mode">
-                  <option value="keep">تغییر نده</option>
-                  <option value="set">تنظیم پورت عددی</option>
-                  <option value="null">پیش‌فرض اینباند (null / ⚙️)</option>
-                </select>
-              </div>
-              <div class="field" id="edit-port-val-wrap" hidden>
-                <label for="edit-port-val">شماره پورت (1 تا 65535)</label>
-                <input type="text" id="edit-port-val" name="port_val" class="ltr" inputmode="numeric" pattern="\d{1,5}">
-              </div>
-              <div class="field">
-                <label for="edit-inbound-mode">تغییر Inbound Tag</label>
-                <select id="edit-inbound-mode" name="inbound_mode">
-                  <option value="keep">تغییر نده</option>
-                  <option value="set">تنظیم مقدار جدید</option>
-                  <option value="replace_text">جایگزینی متنی</option>
-                </select>
-              </div>
-              <div class="field" id="edit-inbound-val-wrap" hidden>
-                <label for="edit-inbound-val">Inbound Tag جدید</label>
-                <input type="text" id="edit-inbound-val" name="inbound_val" class="ltr"
-                       autocorrect="off" autocapitalize="none" spellcheck="false">
-              </div>
-              <div class="two-col" id="edit-inbound-rep-wrap" hidden>
-                <div class="field">
-                  <label for="edit-inbound-find">متن قبلی</label>
-                  <input type="text" id="edit-inbound-find" name="inbound_find" class="ltr"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="edit-inbound-replace">متن جدید</label>
-                  <input type="text" id="edit-inbound-replace" name="inbound_replace" class="ltr"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="op-box">
-              <legend>SNI / Host / Path و وضعیت</legend>
-              <div class="field">
-                <label for="edit-sni-val">SNI جدید (اختیاری، با کاما جدا کنید)</label>
-                <input type="text" id="edit-sni-val" name="sni_val" class="ltr" placeholder="خالی = بدون تغییر"
-                       autocorrect="off" autocapitalize="none" spellcheck="false">
-              </div>
-              <div class="field">
-                <label for="edit-host-val">Host Header جدید (اختیاری، با کاما جدا کنید)</label>
-                <input type="text" id="edit-host-val" name="host_val" class="ltr" placeholder="خالی = بدون تغییر"
-                       autocorrect="off" autocapitalize="none" spellcheck="false">
-              </div>
-              <div class="field">
-                <label for="edit-path-val">Path جدید (اختیاری)</label>
-                <input type="text" id="edit-path-val" name="path_val" class="ltr" placeholder="خالی = بدون تغییر"
-                       autocorrect="off" autocapitalize="none" spellcheck="false">
-              </div>
-              <div class="two-col">
-                <div class="field">
-                  <label for="edit-disabled">وضعیت فعال/غیرفعال</label>
-                  <select id="edit-disabled" name="is_disabled">
-                    <option value="keep">تغییر نده</option>
-                    <option value="false">فعال (Enable)</option>
-                    <option value="true">غیرفعال (Disable)</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="edit-allowinsecure">AllowInsecure</label>
-                  <select id="edit-allowinsecure" name="allowinsecure">
-                    <option value="keep">تغییر نده</option>
-                    <option value="true">True</option>
-                    <option value="false">False</option>
-                  </select>
-                </div>
-              </div>
-            </fieldset>
-          </div>
-          <div class="btn-group" style="margin-block-start:0.85rem;">
-            <button type="submit" class="primary" id="stage-edit-btn">اعمال تغییرات در پیش‌نویس (روی موارد انتخاب‌شده)</button>
-            <button type="button" id="reset-edit-form-btn">پاک کردن فرم</button>
-          </div>
-        </form>
-      </div>
-
-      <div id="panel-clone" role="tabpanel" aria-labelledby="tab-clone" hidden>
-        <form id="bulk-clone-form">
-          <div class="bulk-grid">
-            <fieldset class="op-box">
-              <legend>تغییر نام (Remark) در نسخه‌های کلون‌شده</legend>
-              <div class="two-col">
-                <div class="field">
-                  <label for="clone-remark-find">پیدا کن (اختیاری)</label>
-                  <input type="text" id="clone-remark-find" name="clone_remark_find" class="ltr"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="clone-remark-replace">جایگزین کن</label>
-                  <input type="text" id="clone-remark-replace" name="clone_remark_replace" class="ltr"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-              </div>
-              <div class="two-col">
-                <div class="field">
-                  <label for="clone-remark-prefix">پیشوند (Prefix)</label>
-                  <input type="text" id="clone-remark-prefix" name="clone_remark_prefix" class="ltr"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="clone-remark-suffix">پسوند (Suffix)</label>
-                  <input type="text" id="clone-remark-suffix" name="clone_remark_suffix" class="ltr" placeholder=" (tun2)"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="op-box">
-              <legend>آدرس (Address) در کلون‌ها</legend>
-              <div class="field">
-                <label for="clone-address-mode">حالت آدرس</label>
-                <select id="clone-address-mode" name="clone_address_mode">
-                  <option value="set">تنظیم آدرس جدید (جایگزینی کامل لیست)</option>
-                  <option value="replace_text">جایگزینی متنی داخل آدرس</option>
-                  <option value="keep">مثل هاست اصلی بماند</option>
-                </select>
-              </div>
-              <div class="field" id="clone-address-val-wrap">
-                <label for="clone-address-val">آدرس یا متغیر جدید</label>
-                <input type="text" id="clone-address-val" name="clone_address_val" class="ltr" placeholder="{TUN2DOMAIN}"
-                       autocorrect="off" autocapitalize="none" spellcheck="false">
-              </div>
-              <div class="two-col" id="clone-address-rep-wrap" hidden>
-                <div class="field">
-                  <label for="clone-address-find">متن قبلی</label>
-                  <input type="text" id="clone-address-find" name="clone_address_find" class="ltr"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="clone-address-replace">متن جدید</label>
-                  <input type="text" id="clone-address-replace" name="clone_address_replace" class="ltr"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="op-box">
-              <legend>تنظیمات اختیاری کلون‌ها</legend>
-              <div class="two-col">
-                <div class="field">
-                  <label for="clone-inbound-find">تغییر Inbound (Find)</label>
-                  <input type="text" id="clone-inbound-find" name="clone_inbound_find" class="ltr"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-                <div class="field">
-                  <label for="clone-inbound-replace">جایگزین Inbound</label>
-                  <input type="text" id="clone-inbound-replace" name="clone_inbound_replace" class="ltr"
-                         autocorrect="off" autocapitalize="none" spellcheck="false">
-                </div>
-              </div>
-              <div class="two-col">
-                <div class="field">
-                  <label for="clone-port">پورت جدید (خالی = مثل اصلی)</label>
-                  <input type="text" id="clone-port" name="clone_port" class="ltr" inputmode="numeric" placeholder="یا null">
-                </div>
-                <div class="field">
-                  <label for="clone-disabled">وضعیت اولیه کلون</label>
-                  <select id="clone-disabled" name="clone_disabled">
-                    <option value="keep">مثل هاست اصلی</option>
-                    <option value="false">فعال (Enabled)</option>
-                    <option value="true">غیرفعال (Disabled)</option>
-                  </select>
-                </div>
-              </div>
-            </fieldset>
-          </div>
-          <div class="btn-group" style="margin-block-start:0.85rem;">
-            <button type="submit" class="primary" id="stage-clone-btn">ساخت کلون‌ها در پیش‌نویس</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <section class="card" aria-labelledby="list-heading">
-      <h2 id="list-heading" style="margin-block-start:0; font-size:1rem;">۳. لیست هاست‌ها و فیلتر</h2>
-      <search>
-        <form id="filter-form" class="search-grid">
-          <div class="field">
-            <label for="search-input">جستجو (Remark، آدرس، Inbound، SNI، Host)</label>
-            <input type="search" id="search-input" name="q" placeholder="مثلاً: Miami یا fallback-front2 یا TUN1"
-                   autocorrect="off" autocapitalize="none" spellcheck="false">
-          </div>
-          <div class="field">
-            <label for="inbound-filter">فیلتر Inbound</label>
-            <select id="inbound-filter" name="inbound_filter">
-              <option value="">همه Inboundها</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="state-filter">فیلتر وضعیت</label>
-            <select id="state-filter" name="state_filter">
-              <option value="all">همه</option>
-              <option value="enabled">فقط فعال</option>
-              <option value="disabled">فقط غیرفعال</option>
-              <option value="changed">فقط تغییریافته / جدید</option>
-            </select>
-          </div>
+    <!-- Step 3: Filter & Host Table -->
+    <section class="card step-section" data-step="3" aria-labelledby="list-heading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="step-badge" aria-hidden="true">۳</span>
           <div>
-            <button type="button" id="clear-filters-btn">پاک کردن فیلتر</button>
+            <h2 id="list-heading">جدول هاست‌ها، فیلتر و انتخاب</h2>
+            <p class="section-subtitle">هاست‌های مورد نظر را فیلتر و تیک بزنید؛ تغییرات پیش‌نویس با رنگ زرد و کلون‌ها با رنگ سبز نشان داده می‌شوند.</p>
           </div>
-        </form>
-      </search>
-
-      <div class="selection-toolbar">
-        <div class="btn-group">
-          <button type="button" id="select-filtered-btn">انتخاب همه نتایج فیلترشده</button>
-          <button type="button" id="clear-selection-btn">لغو انتخاب</button>
-          <button type="button" id="invert-selection-btn">معکوس کردن انتخاب</button>
-          <span class="pill" id="selected-pill">انتخاب‌شده: ۰</span>
         </div>
-        <div class="btn-group">
-          <button type="button" class="danger" id="bulk-delete-btn" disabled>حذف گروهی از پنل</button>
+        <div class="section-meta">
+          <button type="button" class="tip-btn" interestfor="tip-section-3" popovertarget="tip-section-3" popovertargetaction="show" aria-label="راهنمای جدول هاست‌ها">؟</button>
+          <div id="tip-section-3" popover="hint" class="tip-popover">
+            کلیک روی «انتخاب همه نتایج فیلترشده» فقط هاست‌هایی را که الان در جدول دیده می‌شوند تیک می‌زند. دکمه «برگشت» در ستون عملیات فقط همان یک ردیف را به حالت قبل برمی‌گرداند.
+          </div>
         </div>
       </div>
 
-      <div tabindex="0" role="region" aria-labelledby="hosts-table-caption" class="table-wrapper" style="margin-block-start:0.85rem;">
-        <table>
-          <caption id="hosts-table-caption">هاست‌های بارگذاری‌شده (تغییرات پیش‌نویس با رنگ زرد و کلون‌های جدید با رنگ سبز مشخص می‌شوند)</caption>
-          <thead>
-            <tr>
-              <th scope="col"><input type="checkbox" id="header-select-all" aria-label="انتخاب همه ردیف‌های قابل مشاهده"></th>
-              <th scope="col">ID</th>
-              <th scope="col">وضعیت</th>
-              <th scope="col">نام (Remark)</th>
-              <th scope="col">آدرس (Address)</th>
-              <th scope="col">پورت</th>
-              <th scope="col">Inbound</th>
-              <th scope="col">SNI</th>
-              <th scope="col">اولویت</th>
-              <th scope="col">عملیات</th>
-            </tr>
-          </thead>
-          <tbody id="hosts-tbody">
-            <tr>
-              <td colspan="10" style="text-align:center; padding:2rem; color:var(--muted);">
-                ابتدا به پنل متصل شوید یا از دکمه «ورود / خروجی JSON (آفلاین)» خروجی <code>GET /api/hosts</code> را وارد کنید.
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="section-body">
+        <div class="filter-strip">
+          <search>
+            <form id="filter-form" class="search-grid">
+              <div class="field">
+                <label for="search-input">جستجو (Remark، آدرس، Inbound، SNI، Host)</label>
+                <input type="search" id="search-input" name="q" placeholder="مثلاً: Miami یا fallback-front2 یا TUN1"
+                       autocorrect="off" autocapitalize="none" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="inbound-filter">فیلتر Inbound</label>
+                <select id="inbound-filter" name="inbound_filter">
+                  <option value="">همه Inboundها</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="state-filter">فیلتر وضعیت</label>
+                <select id="state-filter" name="state_filter">
+                  <option value="all">همه</option>
+                  <option value="enabled">فقط فعال</option>
+                  <option value="disabled">فقط غیرفعال</option>
+                  <option value="changed">فقط تغییریافته / جدید</option>
+                </select>
+              </div>
+              <div>
+                <button type="button" id="clear-filters-btn">پاک کردن فیلتر</button>
+              </div>
+            </form>
+          </search>
+        </div>
+
+        <div class="selection-toolbar">
+          <div class="btn-group">
+            <button type="button" id="select-filtered-btn">انتخاب همه نتایج فیلترشده</button>
+            <button type="button" id="clear-selection-btn">لغو انتخاب</button>
+            <button type="button" id="invert-selection-btn">معکوس کردن انتخاب</button>
+            <span class="pill" id="selected-pill">انتخاب‌شده: ۰</span>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="danger" id="bulk-delete-btn" disabled>حذف گروهی از پنل</button>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="hosts-table-caption" class="table-wrapper">
+          <table>
+            <caption id="hosts-table-caption">هاست‌های بارگذاری‌شده (ردیف زرد = ویرایش پیش‌نویس، ردیف سبز = کلون جدید)</caption>
+            <thead>
+              <tr>
+                <th scope="col"><input type="checkbox" id="header-select-all" aria-label="انتخاب همه ردیف‌های قابل مشاهده"></th>
+                <th scope="col">ID</th>
+                <th scope="col">وضعیت</th>
+                <th scope="col">نام (Remark)</th>
+                <th scope="col">آدرس (Address)</th>
+                <th scope="col">پورت</th>
+                <th scope="col">Inbound</th>
+                <th scope="col">SNI</th>
+                <th scope="col">اولویت</th>
+                <th scope="col">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="hosts-tbody">
+              <tr>
+                <td colspan="10" style="text-align:center; padding:2.25rem; color:var(--muted);">
+                  ابتدا در بخش <strong>۱</strong> به پنل متصل شوید یا با دکمه <strong>JSON آفلاین</strong> خروجی <code>GET /api/hosts</code> را وارد کنید.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
+    <!-- Sticky Staging Bar -->
     <div class="staging-bar" id="staging-bar" hidden>
       <div class="btn-group">
         <span class="pill edited" id="edited-count-pill">ویرایش‌شده: ۰</span>
@@ -887,10 +1573,147 @@
     </div>
   </div>
 
+  <!-- Documentation & Field Reference Dialog -->
+  <dialog id="docs-dialog" closedby="any" aria-labelledby="docs-dialog-title">
+    <div class="dialog-header">
+      <h2 id="docs-dialog-title">مستندات، راهنمای فیلدها و متغیرهای PasarGuard</h2>
+      <a class="external-link" href="https://pasarguard.github.io/fa/panel/host" target="_blank" rel="noopener noreferrer">داکیومنت رسمی پاسارگارد ↗</a>
+    </div>
+
+    <div class="tablist" role="tablist" aria-label="بخش‌های مستندات">
+      <button type="button" role="tab" id="docs-tab-guide" aria-selected="true">راهنمای ابزار و اتصال</button>
+      <button type="button" role="tab" id="docs-tab-fields" aria-selected="false">فیلدهای هاست و اولویت</button>
+      <button type="button" role="tab" id="docs-tab-vars" aria-selected="false">متغیرهای فرمت (Variables)</button>
+      <button type="button" role="tab" id="docs-tab-errors" aria-selected="false">عیب‌یابی خطاها</button>
+    </div>
+
+    <div class="docs-body">
+      <div id="docs-panel-guide" role="tabpanel" aria-labelledby="docs-tab-guide">
+        <div class="docs-grid">
+          <div class="docs-card">
+            <h3>حالت وب مستقیم (GitHub Pages)</h3>
+            <p>درخواست‌ها مستقیماً از مرورگر شما به پنل می‌روند؛ هیچ اطلاعاتی به سرور ثالث فرستاده یا ذخیره نمی‌شود. آدرس پنل باید <code>https://</code> باشد و سرور پاسارگارد اجازه CORS بدهد.</p>
+          </div>
+          <div class="docs-card">
+            <h3>پروکسی لوکال (server.py)</h3>
+            <p>اگر پنل پشت کلودفلر است (خطای 1010) یا CORS را بسته، ریپو را کلون کرده و <code>python server.py</code> را اجرا کنید و <code>http://127.0.0.1:8787</code> را باز کنید.</p>
+          </div>
+          <div class="docs-card">
+            <h3>حالت JSON آفلاین (Swagger)</h3>
+            <p>از <code>/docs</code> پنل خروجی <code>GET /api/hosts</code> را کپی کرده و در دکمه <strong>JSON آفلاین</strong> قرار دهید؛ تغییرات را اینجا بزنید و خروجی نهایی را در <code>PUT /api/hosts</code> پیست کنید.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="docs-panel-fields" role="tabpanel" aria-labelledby="docs-tab-fields" hidden>
+        <p class="hint" style="margin-block-start:0;">
+          <strong>قانون اولویت در PasarGuard:</strong> مقدار تنظیم‌شده روی <strong>هاست</strong> همه‌چیز را بازنویسی (Override) می‌کند؛ اگر خالی یا <code>null</code> / <code>inbound_default</code> باشد، مقدار از <strong>Inbound</strong> خوانده می‌شود.
+        </p>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>فیلد</th>
+                <th>رفتار و نکات مهم</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">remark</td>
+                <td>نام نمایشی در اشتراک کاربر (پشتیبانی از متغیرهای فرمت).</td>
+              </tr>
+              <tr>
+                <td class="mono">inbound_tag</td>
+                <td>باید دقیقاً هم‌نام تگ inbound در هسته XRay باشد و به گروه کاربر اختصاص یافته باشد.</td>
+              </tr>
+              <tr>
+                <td class="mono">address</td>
+                <td>لیست دامنه یا IP سرور (جداشده با کاما). برای هر درخواست اشتراک یکی تصادفی انتخاب می‌شود.</td>
+              </tr>
+              <tr>
+                <td class="mono">port</td>
+                <td>شماره پورت یا <code>null</code> (در این حالت پورت از Inbound خوانده می‌شود).</td>
+              </tr>
+              <tr>
+                <td class="mono">sni / host / path</td>
+                <td>بازنویسی تنظیمات TLS / HTTP / WebSocket روی هاست؛ لیست‌ها با کاما جدا می‌شوند.</td>
+              </tr>
+              <tr>
+                <td class="mono">is_disabled</td>
+                <td>با مقدار <code>true</code> هاست موقتاً بدون حذف شدن از خروجی ساب پنهان می‌شود.</td>
+              </tr>
+              <tr>
+                <td class="mono">priority</td>
+                <td>عدد کمتر = نمایش بالاتر در لیست ساب کاربر. ابزار در کلون‌ها اولویت را خودکار افزایش می‌دهد.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="docs-panel-vars" role="tabpanel" aria-labelledby="docs-tab-vars" hidden>
+        <p class="hint" style="margin-block-start:0;">
+          این متغیرها در فیلدهای <code>remark</code> و <code>address</code> (و برخی در <code>path</code>) هنگام تولید لینک اشتراک جایگزین می‌شوند:
+        </p>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>متغیر</th>
+                <th>کاربرد</th>
+                <th>مثال خروجی</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">{SERVER_IP}</td><td>آدرس IPv4 عمومی سرور</td><td class="mono">1.2.3.4</td></tr>
+              <tr><td class="mono">{SERVER_IPV6}</td><td>آدرس IPv6 عمومی سرور</td><td class="mono">2001:db8::1</td></tr>
+              <tr><td class="mono">{USERNAME}</td><td>نام کاربری اشتراک</td><td class="mono">ali_vpn</td></tr>
+              <tr><td class="mono">{PROTOCOL}</td><td>پروتکل کانفیگ</td><td class="mono">vless</td></tr>
+              <tr><td class="mono">{TRANSPORT}</td><td>نوع ترنسپورت شبکه</td><td class="mono">ws / grpc / xhttp</td></tr>
+              <tr><td class="mono">{DATA_LEFT}</td><td>حجم باقیمانده کاربر</td><td class="mono">42.5 GB</td></tr>
+              <tr><td class="mono">{DATA_LIMIT}</td><td>کل حجم مجاز</td><td class="mono">100 GB / ∞</td></tr>
+              <tr><td class="mono">{DAYS_LEFT}</td><td>روزهای باقیمانده</td><td class="mono">18 / ∞</td></tr>
+              <tr><td class="mono">{JALALI_EXPIRE_DATE}</td><td>تاریخ انقضای شمسی</td><td class="mono">1405-09-20</td></tr>
+              <tr><td class="mono">{STATUS_EMOJI}</td><td>ایموجی وضعیت کاربر</td><td class="mono">✅ ⌛️ 🪫 ❌</td></tr>
+              <tr><td class="mono">{ADMIN_USERNAME}</td><td>نام ادمین سازنده کاربر</td><td class="mono">admin</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="docs-panel-errors" role="tabpanel" aria-labelledby="docs-tab-errors" hidden>
+        <div class="docs-grid">
+          <div class="docs-card">
+            <h3>خطای CORS یا Mixed Content</h3>
+            <p>در نسخه آنلاین <code>https://</code> باید آدرس پنل نیز <code>https://</code> باشد و در پنل <code>ALLOWED_ORIGINS</code> اجازه دسترسی بدهد. راه‌حل سریع: اجرای <code>python server.py</code> یا استفاده از JSON آفلاین.</p>
+          </div>
+          <div class="docs-card">
+            <h3>Cloudflare error code: 1010</h3>
+            <p>به علت بررسی User-Agent مرورگر توسط کلودفلر رخ می‌دهد. پروکسی لوکال <code>server.py</code> هدر مرورگر را به پنل منتقل می‌کند تا مسدود نشود.</p>
+          </div>
+          <div class="docs-card">
+            <h3>405 Method Not Allowed</h3>
+            <p>معمولاً وقتی لینک با <code>/dashboard</code> تمام شود یا ریدایرکت HTTP به HTTPS درخواست POST را GET کند رخ می‌دهد؛ ابزار به‌طور خودکار <code>/dashboard</code> را پاک می‌کند.</p>
+          </div>
+          <div class="docs-card">
+            <h3>401 Could not validate credentials</h3>
+            <p>کلیدهای <code>pg_key_...</code> باید با هدر <code>X-Api-Key</code> ارسال شوند نه <code>Bearer</code>؛ ابزار این تشخیص را خودکار انجام می‌دهد.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form method="dialog" class="dialog-actions">
+      <button value="close" class="primary" autofocus>بستن راهنما</button>
+    </form>
+  </dialog>
+
   <!-- Non-destructive Diff Preview Dialog -->
   <dialog id="diff-dialog" closedby="any" aria-labelledby="diff-dialog-title">
-    <h2 id="diff-dialog-title" style="margin-block-start:0; font-size:1.1rem;">پیش‌نمایش تغییرات قبل از ارسال به پنل</h2>
-    <p id="diff-dialog-summary" style="color:var(--muted); font-size:0.88rem;"></p>
+    <div class="dialog-header">
+      <h2 id="diff-dialog-title">پیش‌نمایش تغییرات قبل از ارسال به پنل</h2>
+    </div>
+    <p id="diff-dialog-summary" style="color:var(--muted); font-size:0.86rem; margin-block-start:0;"></p>
     <div class="diff-list" id="diff-list"></div>
     <form method="dialog" class="dialog-actions">
       <button value="close" autofocus>بستن</button>
@@ -900,9 +1723,11 @@
 
   <!-- JSON Import / Export Offline Dialog -->
   <dialog id="json-dialog" closedby="any" aria-labelledby="json-dialog-title">
-    <h2 id="json-dialog-title" style="margin-block-start:0; font-size:1.1rem;">ورود و خروجی JSON (مناسب وقتی CORS بسته است)</h2>
+    <div class="dialog-header">
+      <h2 id="json-dialog-title">ورود و خروجی JSON (مناسب حالت آفلاین / CORS بسته)</h2>
+    </div>
     <p class="hint" style="margin-block-start:0;">
-      اگر پنل شما دسترسی مستقیم مرورگر (CORS) را بسته است، از Swagger پنل (<code>/docs</code> → <code>GET /api/hosts</code>) خروجی JSON را کپی و اینجا بارگذاری کنید، تغییرات بولک را بزنید و خروجی نهایی را در <code>PUT /api/hosts</code> پیست کنید.
+      اگر پنل دسترسی مستقیم مرورگر (CORS) را بسته است، از Swagger پنل (<code>/docs</code> ← <code>GET /api/hosts</code>) خروجی JSON را کپی و اینجا بارگذاری کنید؛ تغییرات بولک را بزنید و خروجی نهایی را در <code>PUT /api/hosts</code> پیست کنید.
     </p>
     <div class="field">
       <label for="json-import-file">یا انتخاب فایل JSON:</label>
@@ -926,8 +1751,10 @@
 
   <!-- Destructive Bulk Delete Confirmation Dialog -->
   <dialog id="delete-dialog" aria-labelledby="delete-dialog-title">
-    <h2 id="delete-dialog-title" style="margin-block-start:0; font-size:1.1rem; color:var(--danger);">تأیید حذف گروهی هاست‌ها</h2>
-    <p id="delete-dialog-desc" style="font-size:0.92rem;"></p>
+    <div class="dialog-header">
+      <h2 id="delete-dialog-title" style="color:var(--danger);">تأیید حذف گروهی هاست‌ها</h2>
+    </div>
+    <p id="delete-dialog-desc" style="font-size:0.9rem; margin-block-start:0;"></p>
     <form method="dialog" class="dialog-actions">
       <button value="cancel" autofocus>انصراف</button>
       <button value="delete" class="danger">بله، حذف شود</button>
@@ -937,6 +1764,75 @@
   <script>
     (() => {
       'use strict';
+
+      // ---------- Feature-detected Popover & Tooltip Accessibility (modern-web-guidance) ----------
+      const ownedTooltipTriggers = new Set();
+
+      function syncTooltipAria() {
+        document.querySelectorAll('[interestfor]').forEach((trigger) => {
+          const targetId = trigger.getAttribute('interestfor');
+          if (!targetId) return;
+          const hint = document.getElementById(targetId);
+          if (!hint || hint.getAttribute('popover') !== 'hint') return;
+
+          const name = (
+            trigger.getAttribute('aria-label') ||
+            trigger.textContent ||
+            trigger.getAttribute('title') ||
+            ''
+          ).replace(/\s+/g, ' ').trim();
+          const hintText = hint.textContent.replace(/\s+/g, ' ').trim();
+          if (name && name === hintText) return;
+
+          if (!hint.hasAttribute('role')) hint.setAttribute('role', 'tooltip');
+          const invokerTarget = trigger.getAttribute('popovertarget') || trigger.getAttribute('commandfor');
+          if (!name && !trigger.hasAttribute('aria-labelledby')) {
+            trigger.setAttribute('aria-labelledby', targetId);
+          } else if (invokerTarget === targetId) {
+            if (!trigger.hasAttribute('aria-expanded')) {
+              trigger.setAttribute('aria-expanded', String(hint.matches(':popover-open') || hint.classList.contains(':popover-open')));
+              ownedTooltipTriggers.add(trigger);
+            }
+          } else if (!trigger.hasAttribute('aria-describedby')) {
+            trigger.setAttribute('aria-describedby', targetId);
+          }
+        });
+      }
+
+      document.addEventListener('toggle', (e) => {
+        const pop = e.target;
+        if (!(pop instanceof HTMLElement) || !pop.id) return;
+        const isOpen = e.newState === 'open';
+        document.querySelectorAll(`[interestfor="${CSS.escape(pop.id)}"]`).forEach((trigger) => {
+          if (ownedTooltipTriggers.has(trigger)) {
+            trigger.setAttribute('aria-expanded', String(isOpen));
+          }
+        });
+      }, true);
+
+      // Fallback when popover="hint" is unsupported so toggletips switch to auto cleanly
+      if (Object.hasOwn(HTMLElement.prototype, 'popover')) {
+        const probe = document.createElement('div');
+        probe.popover = 'hint';
+        if (probe.popover !== 'hint') {
+          document.addEventListener('beforetoggle', ({ target, newState }) => {
+            if (!(target instanceof HTMLElement) || !target.id) return;
+            const isToggletip = target.getAttribute('popover') === 'hint'
+              && document.querySelector(`[popovertarget="${CSS.escape(target.id)}"]`);
+            if (newState === 'open' && isToggletip) {
+              target.popover = 'auto';
+            }
+          }, true);
+        }
+      } else {
+        import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js').catch(() => {});
+      }
+
+      if (!('interestForElement' in HTMLButtonElement.prototype)) {
+        import('https://unpkg.com/interestfor@latest').catch(() => {});
+      }
+
+      syncTooltipAria();
 
       // ---------- State ----------
       const state = {
@@ -967,6 +1863,7 @@
       const backupBtn = el('backup-btn');
       const reloadBtn = el('reload-btn');
       const jsonIoBtn = el('json-io-btn');
+      const openDocsBtn = el('open-docs-btn');
       const themeToggleBtn = el('theme-toggle-btn');
 
       const statusBanner = el('status-banner');
@@ -993,6 +1890,7 @@
       const resetAllBtn = el('reset-all-btn');
       const applyPanelBtn = el('apply-panel-btn');
 
+      const docsDialog = el('docs-dialog');
       const diffDialog = el('diff-dialog');
       const diffDialogSummary = el('diff-dialog-summary');
       const diffList = el('diff-list');
@@ -1065,7 +1963,7 @@
       async function detectLocalProxy() {
         if (window.location.protocol === 'file:') {
           state.proxyAvailable = false;
-          setStatus('حالت مستقیم فعال است (برای اتصال مستقیم یا استفاده از ورود/خروجی JSON آماده است).', 'info');
+          setStatus('حالت مستقیم فعال است (برای اتصال مستقیم یا استفاده از JSON آفلاین آماده است).', 'info');
           return;
         }
         const controller = new AbortController();
@@ -1082,7 +1980,7 @@
         setStatus(
           state.proxyAvailable
             ? 'پروکسی لوکال (server.py) شناسایی شد و آماده اتصال است.'
-            : 'حالت وب مستقیم فعال است. در صورت محدودیت CORS پنل، از «ورود/خروجی JSON» یا اجرای لوکال server.py استفاده کنید.',
+            : 'حالت وب مستقیم فعال است. در صورت محدودیت CORS پنل، از دکمه «JSON آفلاین» یا اجرای لوکال server.py استفاده کنید.',
           'info',
         );
       }
@@ -1108,7 +2006,6 @@
           return parseApiResponse(res);
         }
 
-        // Direct browser fetch (for GitHub Pages / static web hosting)
         if (window.location.protocol === 'https:' && state.baseUrl.startsWith('http://')) {
           throw new Error('صفحه روی HTTPS باز شده و مرورگر اجازه اتصال مستقیم به آدرس http:// را نمی‌دهد. از آدرس https:// پنل یا پروکسی لوکال server.py استفاده کنید.');
         }
@@ -1128,7 +2025,7 @@
         try {
           res = await fetch(`${state.baseUrl}${path}`, fetchOpts);
         } catch {
-          throw new Error('اتصال مستقیم مرورگر به پنل مسدود شد (احتمالاً به دلیل CORS یا فایروال/SSL). می‌توانید از دکمه «ورود / خروجی JSON» یا اجرای لوکال server.py استفاده کنید.');
+          throw new Error('اتصال مستقیم مرورگر به پنل مسدود شد (احتمالاً به دلیل CORS یا فایروال/SSL). می‌توانید از دکمه «JSON آفلاین» یا اجرای لوکال server.py استفاده کنید.');
         }
         return parseApiResponse(res);
       }
@@ -1202,32 +2099,44 @@
         togglePasswordBtn.textContent = show ? 'مخفی' : 'نمایش';
       });
 
-      // ---------- Tabs (accessible + arrow key fallback) ----------
-      const tabs = [el('tab-edit'), el('tab-clone')];
-      const tabPanels = [el('panel-edit'), el('panel-clone')];
+      // ---------- Tab Helper (for both Bulk Tabs & Docs Tabs) ----------
+      function setupTabGroup(tabIds, panelIds) {
+        const groupTabs = tabIds.map(el);
+        const groupPanels = panelIds.map(el);
 
-      function activateTab(selectedTab) {
-        tabs.forEach((tab, idx) => {
-          const active = tab === selectedTab;
-          tab.setAttribute('aria-selected', String(active));
-          tab.toggleAttribute('focusgroupstart', active);
-          const panel = tabPanels[idx];
-          panel.hidden = !active;
-          if (active) panel.setAttribute('tabindex', '0');
-          else panel.removeAttribute('tabindex');
+        function activate(selectedTab) {
+          groupTabs.forEach((tab, idx) => {
+            const active = tab === selectedTab;
+            tab.setAttribute('aria-selected', String(active));
+            tab.toggleAttribute('focusgroupstart', active);
+            const panel = groupPanels[idx];
+            panel.hidden = !active;
+            if (active) panel.setAttribute('tabindex', '0');
+            else panel.removeAttribute('tabindex');
+          });
+        }
+
+        groupTabs.forEach((tab, idx) => {
+          tab.addEventListener('click', () => activate(tab));
+          tab.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+              e.preventDefault();
+              const nextIdx = (idx + 1) % groupTabs.length;
+              groupTabs[nextIdx].focus();
+              activate(groupTabs[nextIdx]);
+            }
+          });
         });
       }
 
-      tabs.forEach((tab, idx) => {
-        tab.addEventListener('click', () => activateTab(tab));
-        tab.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-            e.preventDefault();
-            const nextIdx = (idx + 1) % tabs.length;
-            tabs[nextIdx].focus();
-            activateTab(tabs[nextIdx]);
-          }
-        });
+      setupTabGroup(['tab-edit', 'tab-clone'], ['panel-edit', 'panel-clone']);
+      setupTabGroup(
+        ['docs-tab-guide', 'docs-tab-fields', 'docs-tab-vars', 'docs-tab-errors'],
+        ['docs-panel-guide', 'docs-panel-fields', 'docs-panel-vars', 'docs-panel-errors'],
+      );
+
+      openDocsBtn.addEventListener('click', () => {
+        docsDialog.showModal();
       });
 
       // ---------- Dynamic Form Mode Visibility ----------
@@ -1450,9 +2359,9 @@
           const td = document.createElement('td');
           td.colSpan = 10;
           td.style.textAlign = 'center';
-          td.style.padding = '2rem';
+          td.style.padding = '2.25rem';
           td.style.color = 'var(--muted)';
-          td.textContent = 'ابتدا به پنل متصل شوید یا از دکمه «ورود / خروجی JSON (آفلاین)» خروجی GET /api/hosts را وارد کنید.';
+          td.textContent = 'ابتدا در بخش ۱ به پنل متصل شوید یا از دکمه «JSON آفلاین» خروجی GET /api/hosts را وارد کنید.';
           tr.appendChild(td);
           hostsTbody.appendChild(tr);
           headerSelectAll.checked = false;
@@ -1910,7 +2819,7 @@
           const r = dialog.getBoundingClientRect();
           return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
         };
-        for (const dlg of [diffDialog, jsonDialog]) {
+        for (const dlg of [diffDialog, jsonDialog, docsDialog]) {
           let pressedOutside = false;
           dlg.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dlg); });
           dlg.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dlg)) dlg.close(); });
